@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://6e6bf2ed.transhoist-export.pages.dev
+- **Snapshot URL**: https://e2f36ecf.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -150,6 +150,15 @@
 - **Fix & Guard**: Injected dynamic `data-locale-prefixes` from `NON_DEFAULT_LOCALES` + `while`-loop prefix stripping + query/hash preservation in `BaseLayout.astro` & `src/i18n/config.ts`, plus permanent `audit-site.mjs` Section 9 guard (`285` dist HTML/sitemap files → `0` double-prefix hits).
 - **Live E2E**: `100/100` 5×5 matrix across home/category/product/contact + `4/4` Arabic click-through switchbacks (`ar → fr/en/es/ru`, HTTP `200`, `dir="ltr"`) + `?query#hash` preservation ALL **PASS** (`21_LOCALE_SWITCH_FIX_LOG.{txt,json}`, IndexNow `220` URLs `HTTP 200`).
 
+| 89 | `22_CACHE_AND_SWITCHBACK_FIX_LOG.txt` | 9.2 KB | HTML 缓存头改前/改后原文 + 老访客/bfcache 自愈 + `/ar/` 与 `/ar/products/` 8/8 切回实测日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/22_CACHE_AND_SWITCHBACK_FIX_LOG.txt) | [live](https://export.transhoists.com/ar/products/) |
+| 90 | `22_CACHE_AND_SWITCHBACK_FIX_LOG.json` | 12.0 KB | 缓存头与老访客回归结构化 JSON（含全套响应头原文） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/22_CACHE_AND_SWITCHBACK_FIX_LOG.json) | [live](https://export.transhoists.com/ar/products/) |
+| 91 | `06_shots/56_cache_ar_products_popover_v2.jpg` | 135 KB | `/ar/products/` v2 顶栏语言切换浮窗实测截图（无双前缀） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/56_cache_ar_products_popover_v2.jpg) | [live](https://export.transhoists.com/ar/products/) |
+| 92 | `06_shots/57_cache_ar_products_to_fr_200.jpg` | 130 KB | `/ar/products/` 点击切回法语产品总览 `/fr/products/`（HTTP 200, `dir="ltr"`） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/57_cache_ar_products_to_fr_200.jpg) | [live](https://export.transhoists.com/fr/products/) |
+
+## HTML Cache & Returning-Visitor Hardening (Snapshot `e2f36ecf` — PASS)
+- **HTML Cache Headers**: Enforced `Cache-Control: public, max-age=0, no-cache, must-revalidate`, `CDN-Cache-Control: max-age=0, must-revalidate`, `Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate`, `Vary: Accept-Encoding` in `functions/_middleware.js` for all HTML docs (`/_astro/*` hashed JS/CSS remain `immutable`, all 6 security headers intact).
+- **Returning-Visitor State & bfcache**: Bumped `transition:persist` to `site-header-v2-${lang}`, added versioned `th_state_ver='20261230-v2'` migration, clean listener detach (`window.__thChromeListeners`), `pageshow` bfcache self-heal, and click-time href sanitization; verified `8/8` live switchbacks from `/ar/` & `/ar/products/` → `en/fr/es/ru` (`HTTP 200`, `dir="ltr"`).
+
 ## Key Visual Evidence Previews
 
 ### Dual-Region Form E / Standard CO Separation (`en` Gantry Category)
@@ -227,3 +236,7 @@
 ![AR Switcher Popover](06_shots/53_lang_switch_ar_popover_fixed.jpg)
 ![AR to FR Home 200](06_shots/54_lang_switch_ar_to_fr_200.jpg)
 ![AR Product to EN 200](06_shots/55_lang_switch_ar_prod_to_en_200.jpg)
+
+### Returning-Visitor Cache Fix (`/ar/products/` Popover & Switchback to `/fr/products/`)
+![AR Products Popover v2](06_shots/56_cache_ar_products_popover_v2.jpg)
+![AR Products to FR 200](06_shots/57_cache_ar_products_to_fr_200.jpg)

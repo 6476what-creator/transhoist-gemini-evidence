@@ -1,0 +1,223 @@
+=========================================================================================
+TRANSHOIST EXPORT — HTML CACHE & RETURNING-VISITOR AR SWITCHBACK FIX (22_CACHE_FIX_LOG)
+=========================================================================================
+Timestamp (UTC):   2026-12-30T05:06:37Z
+Production Origin: https://export.transhoists.com
+Snapshot URL:      https://e2f36ecf.transhoist-export.pages.dev
+Overall Status:    PASS
+
+=== 1. ROOT CAUSE LAYERS ===
+  - Layer 1 (Browser / Edge / bfcache HTML Caching): HTML responses previously relied on default 'Cache-Control: public, max-age=0, must-revalidate' without 'no-cache' or 'CDN-Cache-Control', allowing returning visitors' browser cache / proxy / bfcache to keep serving pre-fix /ar/ and /ar/products/ HTML.
+  - Layer 2 (Astro ClientRouter Persisted Header & Unversioned Listeners): Returning visitors with an existing pre-fix tab retained the old 'transition:persist="site-header-ar"' header DOM (missing data-locale-prefixes & data-astro-reload) and old unversioned 'astro:after-swap' / 'astro:page-load' listeners across soft navigations.
+  - Layer 3 (Service Worker Check): Verified 0 Service Workers registered or present in codebase.
+
+=== 2. CACHE HEADERS BEFORE vs AFTER ===
+  HTML BEFORE: Cache-Control: public, max-age=0, must-revalidate (no no-cache, no CDN-Cache-Control, no Cloudflare-CDN-Cache-Control)
+  HTML AFTER:  Cache-Control: public, max-age=0, no-cache, must-revalidate | CDN-Cache-Control: max-age=0, must-revalidate | Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate | Vary: Accept-Encoding
+  JS/CSS:      Cache-Control: public, max-age=31536000, immutable (content-hashed filename unchanged) (verified on /_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js)
+
+=== 3. RETURNING-VISITOR & BFCACHE SIMULATION RESULTS ===
+  State Migration (old th_pref_lang='id', no th_state_ver -> reload): PASS=True | {"th_state_ver": "20261230-v2", "th_pref_lang": null, "chrome_ver": "20261230-v2", "shell_ver": "20261230-v2", "prefixes": "fr,es,ar,ru,zh-cn,id,vi,th"}
+  bfcache pageshow(persisted=true) poisoned '/fr/ar/products/' self-heal: PASS=True
+  /ar/ & /ar/products/ Live Switchback to en/fr/es/ru: 8/8 PASS
+    /ar/            -> en | href=/              | landed=https://export.transhoists.com/              | HTTP 200 | dir=ltr | PASS
+    /ar/            -> fr | href=/fr/           | landed=https://export.transhoists.com/fr/           | HTTP 200 | dir=ltr | PASS
+    /ar/            -> es | href=/es/           | landed=https://export.transhoists.com/es/           | HTTP 200 | dir=ltr | PASS
+    /ar/            -> ru | href=/ru/           | landed=https://export.transhoists.com/ru/           | HTTP 200 | dir=ltr | PASS
+    /ar/products/   -> en | href=/products/     | landed=https://export.transhoists.com/products/     | HTTP 200 | dir=ltr | PASS
+    /ar/products/   -> fr | href=/fr/products/  | landed=https://export.transhoists.com/fr/products/  | HTTP 200 | dir=ltr | PASS
+    /ar/products/   -> es | href=/es/products/  | landed=https://export.transhoists.com/es/products/  | HTTP 200 | dir=ltr | PASS
+    /ar/products/   -> ru | href=/ru/products/  | landed=https://export.transhoists.com/ru/products/  | HTTP 200 | dir=ltr | PASS
+
+=== 4. LIVE VERBATIM HTTP RESPONSE HEADERS (AFTER DEPLOY) ===
+--- [ar_home_html] https://export.transhoists.com/ar/ (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:06:40 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, no-cache, must-revalidate
+ETag: "f3651879c4ed38f77bdca381de0f4481"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Accept-Encoding
+CDN-Cache-Control: max-age=0, must-revalidate
+Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3ACWd%2BfQEowDOSe0dcJr3ER9O2NmhqDWXnVAkSZFbev%2FFS9rbnYZA8pflWJXh0QKyd%2FrNlOQOrUozLmySXd6BQ0VYc9a0N3RhorGxpLyawSkDS92tZLglu2YqHS3e1S1mmX069pDto0K34"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e8438dc5bcc9f-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [ar_products_html] https://export.transhoists.com/ar/products/ (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:06:41 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, no-cache, must-revalidate
+ETag: "2a9ad301a40d5cc6074046d09945fc5b"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Accept-Encoding
+CDN-Cache-Control: max-age=0, must-revalidate
+Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A3TKhIetXjcZ%2FmqCcgi00eL0m5SVZRmkuF9%2BHQBAHGWSlV%2F4V6mZux6gOaUJvum2fYf9Z9LPws%2FXzNc%2FM%2F%2Fz0ZIlG%2FhW4r9rE1%2Bv14O7rPiQwPcQ3Vnsj9Q0yXggVqWv0x9E4jOdpVANi"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e843e3e6219ff-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [en_home_html] https://export.transhoists.com/ (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:06:42 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, no-cache, must-revalidate
+ETag: "09f4f51b43603b924946e76a7ad99dd8"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Accept-Encoding
+CDN-Cache-Control: max-age=0, must-revalidate
+Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3Ak0HntBpdNhdxka5yJi8VX6ABow060ZujedxvHpQFNHFqQHM1L%2F4jMiV4IsgUCEgw5qAqm4bxd8NmZPegM9mcW7mJPv1oBNFQ1TLvRsD7sK49i6iPOvK2XofS9235B9EnZBjwXhugM0iY"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e84446ab44633-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [hashed_js_asset] https://export.transhoists.com/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:06:43 GMT
+Content-Type: application/javascript
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=31536000, immutable
+ETag: "1b827326c34a4bdc6a203c853f44815a"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AYDfC2yry451PtrwMkeG9x44kMeyA7lPRyxZfKsSOWX6DAWNw4yuGX1uhfCYmvD2hzHAANn6BY6GlY39uzdqygIGlcVg%2BBfNZs4bavWpG660%2BbHbTYaXt4bTuBmBjV%2BDQYAaEkqYbsC6d1UESl%2Fyqlgup8gFk"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e844acf82ccff-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [hero_webp_asset] https://export.transhoists.com/images/hero/hero-crane.webp (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:06:44 GMT
+Content-Type: image/webp
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+ETag: "c75b5687af8cac8d170e9f3d39ea5a88"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AhtBW55AyJ3EXrY2deRoTvhfeQ%2F%2FA%2F5IJotqH4ive%2BVh7HrRD1wRIe%2FWpJwwv0i7npOmbgZYD1RDeHebl3%2BW%2FTnZc4k%2BHtoQhRCrdoMbsX%2BsPI%2Fh0QMBHAgndslGnv2thBhFJMvS%2FwsWf"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e84509becb589-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [sitemap_index] https://export.transhoists.com/sitemap-index.xml (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:06:49 GMT
+Content-Type: application/xml; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=3600
+ETag: "57eb1e27f44d110c827e4e8675c61d03"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A6oq4OyHO6%2Bt0gowInd5oevnpf3QzGlp5uJtHl%2FdN1BAZ1XH70AMjuzgxi%2BLk%2BDfdXeUsqvIYtGcWM4UGj448CNHkFQDTcnmSyxv%2F116QBrfEBGtgZ57xpfl52ywqj4nSULLpBINeJVtEkSDmPlT6eHbMT67j"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e84732bfbb8d4-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [zh_cn_noindex] https://export.transhoists.com/zh-cn/ (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 05:06:50 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, no-cache, must-revalidate
+ETag: "c334d912c6c8d446a00a15054af69c5e"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Accept-Encoding
+CDN-Cache-Control: max-age=0, must-revalidate
+Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-robots-tag: noindex, nofollow
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AyyYaVtLnCmzdDyWaGaD1Q%2FXvSWpP96OsycEzAJjysuqpUiadBbEIWJ1s8%2BPLe3I8eDff%2BuWTsAC3JAM4KvEKbGVt8CHlnaeBEyVRkTDW%2FtDaJZ%2FICmW8EiJBOmFm12%2BRECVmuVF0Ll%2FEC9iqVkz9%2BZ5mgX4n"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e8478ee01c135-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [legacy_apex] https://transhoists.com/ (HTTP 200) ---
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: text/html; charset=utf-8
+Vary: Accept-Encoding
+X-UA-Compatible: IE=edge,chrome=1
+X-Powered-By: PbootCMS
+Set-Cookie: lg=cn; path=/
+Set-Cookie: PbootSystem=88al4tek5585n5r948khghcmvq; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Pragma: no-cache
+Strict-Transport-Security: max-age=31536000
+Alt-Svc: quic=":443"; h3=":443"; h3-29=":443"; h3-27=":443";h3-25=":443"; h3-T050=":443"; h3-Q050=":443";h3-Q049=":443";h3-Q048=":443"; h3-Q046=":443"; h3-Q043=":443"
+Cache-Control: must-revalidate, no-cache, no-store
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Wed, 30 Dec 2026 05:06:51 GMT
+EO-LOG-UUID: 11962621435163964615
+EO-Cache-Status: MISS
+NEL: {"success_fraction":0.1,"report_to":"eo-nel","max_age":604800}
+Report-To: {"endpoints":[{"url":"https://nel.teo-rum.com/eo-cgi/nel"}],"group":"eo-nel","max_age":604800}
+

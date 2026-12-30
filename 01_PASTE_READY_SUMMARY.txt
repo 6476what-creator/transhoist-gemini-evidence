@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://6e6bf2ed.transhoist-export.pages.dev
+Snapshot URL: https://e2f36ecf.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -180,3 +180,19 @@ Date: 2026-12-30
   * Arabic (ar) dedicated click-through switchback tests (ar->fr home, ar->en product, ar->es category, ar->ru contact): 4/4 PASS (HTTP 200, dir=ltr restored cleanly).
   * Query & hash preservation (/ar/about/?ref=qa#certificates -> /fr/about/?ref=qa#certificates & /about/?ref=qa#certificates): PASS.
   * Deployed snapshot https://6e6bf2ed.transhoist-export.pages.dev + IndexNow 220 URLs HTTP 200; legacy apex transhoists.com untouched.
+
+[HTML CACHE HEADERS & RETURNING-VISITOR AR SWITCHBACK HARDENING (Snapshot e2f36ecf)]
+- Root Cause Layers:
+  1) Browser / Edge / bfcache HTML Caching: HTML docs previously returned default 'Cache-Control: public, max-age=0, must-revalidate' without 'no-cache' or 'CDN-Cache-Control', allowing returning visitors' browser/proxy/bfcache to keep serving pre-fix /ar/ & /ar/products/ HTML.
+  2) Astro ClientRouter Persisted Header & Unversioned Listeners: Existing pre-fix tabs retained 'transition:persist="site-header-ar"' DOM & unversioned 'astro:after-swap' listeners across soft navigations.
+  3) Service Worker: Confirmed 0 Service Workers exist in codebase.
+- Fix:
+  * functions/_middleware.js: Enforce 'Cache-Control: public, max-age=0, no-cache, must-revalidate', 'CDN-Cache-Control: max-age=0, must-revalidate', 'Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate', 'Vary: Accept-Encoding' on all HTML responses while keeping '/_astro/*' hashed JS/CSS immutable (max-age=31536000) & all 6 security headers intact.
+  * src/layouts/BaseLayout.astro: Bumped transition:persist -> 'site-header-v2-${lang}', added data-chrome-version='20261230-v2', versioned localStorage migration (th_state_ver='20261230-v2'), clean detach of prior listeners on window.__thChromeListeners, pageshow bfcache self-heal, and defensive click-time href sanitization.
+  * scripts/audit-site.mjs: Section 9 extended to enforce data-chrome-version='20261230-v2' & data-astro-reload.
+- Live Verification (22_CACHE_AND_SWITCHBACK_FIX_LOG.{txt,json} + 06_shots/56..57):
+  * Verbatim HTML headers: no-cache + must-revalidate + CDN-Cache-Control + 6 security headers PASS; /_astro/*.js immutable PASS.
+  * Returning-visitor state migration (stale th_pref_lang='id', missing th_state_ver -> 1 reload): PASS.
+  * bfcache pageshow(persisted=true) poisoned '/fr/ar/products/' self-heal: PASS.
+  * /ar/ & /ar/products/ -> en/fr/es/ru live switchback: 8/8 PASS (HTTP 200, dir=ltr, 0 double prefixes).
+  * Deployed snapshot https://e2f36ecf.transhoist-export.pages.dev + IndexNow 220 URLs HTTP 200; zh-cn noindex & legacy transhoists.com untouched.

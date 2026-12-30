@@ -49,11 +49,11 @@ CMD:  npm run audit
   Checked 277 pages -> Broken internal links/assets: 0
 
 === 4. DIST SIZE BREAKDOWN ===
-  dist/ total:      92.67 MB
+  dist/ total:      93.34 MB
   dist/_astro/:     0.22 MB
   dist/images/:     20.61 MB
   dist/downloads/:  16.44 MB
-  dist/**/*.html:   54.86 MB (277 pages)
+  dist/**/*.html:   55.53 MB (277 pages)
 
 === 5. GLOBAL TONNAGE CAP CHECK ===
   Checked 32 open-scope targets -> Hardcoded global range hits: 0
