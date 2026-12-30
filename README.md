@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://f72fbbb1.transhoist-export.pages.dev
+- **Snapshot URL**: https://b39878bc.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -70,8 +70,8 @@
 | 38 | `13_SCAN_LOGS.txt` | 27.4 KB | 全量线上扫描原始日志（安全头/301/meta/hreflang/GSC/老站） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.txt) | [live](https://export.transhoists.com/) |
 | 39 | `13_SCAN_LOGS.json` | 5.6 KB | 全量线上扫描结构化 JSON（含 347/347 图片结果） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.json) | [live](https://export.transhoists.com/) |
 | 40 | `14_PATENT_404_LOG.txt` | 12.2 KB | 6 张专利图逐个 curl -I 原文 + 全站 347/347 图片 200 扫描日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/14_PATENT_404_LOG.txt) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
-| 41 | `15_FORM_TEST_LOG.txt` | 2.2 KB | 表单三重防护 9/9 Mock 实测用例表 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
-| 42 | `15_FORM_TEST_LOG.json` | 3.1 KB | 表单三重防护 9/9 Mock 实测原始 JSON | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
+| 41 | `15_FORM_TEST_LOG.txt` | 3.6 KB | 表单三重防护与端到端 Mock 实测用例表（TC01–TC12，12/12 PASS） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
+| 42 | `15_FORM_TEST_LOG.json` | 4.8 KB | 表单三重防护与端到端 Mock 实测原始 JSON（TC01–TC12） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
 | 43 | `06_shots/21_patent_img_404_browser.jpg` | 35.8 KB | 浏览器访问专利图返回 HTTP 404 截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/21_patent_img_404_browser.jpg) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
 | 44 | `06_shots/22_form_timelock_error.jpg` | 126.4 KB | 表单 <3s 时间锁拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/22_form_timelock_error.jpg) | [live](https://export.transhoists.com/contact/) |
 | 45 | `06_shots/23_form_spam_blocked.jpg` | 132.4 KB | 表单垃圾词 + 双链接拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/23_form_spam_blocked.jpg) | [live](https://export.transhoists.com/contact/) |
@@ -95,6 +95,26 @@
 - **Site-Wide Image Optimization**: Pure photographic resize + WebP `method=6` re-encode (`619` files, `561` reduced, zero content alteration): **`27.57 MB → 20.61 MB` (`-6.96 MB / -25.2%`)**, key ATF images **`473.9 → 368.9 KB` (`-22.2%`)**, plus LCP `<link rel="preload" fetchpriority="high">` on product & category views and `#lightbox-img` `width/height` (`17_IMAGE_OPTIMIZATION_REPORT.{txt,json}`).
 - **Live Lighthouse Mobile 5-Page Re-Audit**: `EN Home 99`, `AR Home 97`, `FR Gantry 99 (LCP 1.5s, -0.2s)`, `EN LD Product 99 (LCP 1.9s, -0.4s)`, `EN Contact 99`; **A11y 100 / Best Practices 100 / SEO 100 / CLS 0** on all 5 pages (`12_LIGHTHOUSE_SUMMARY.{txt,json}` + updated `06_shots/19_lighthouse_mobile_scores.jpg`).
 - **Mobile 360px & AR Footer UX Polish**: Fixed `ru` `360px` country placeholder clipping, `es`/`ru` `360px` sticky bar ellipsis (`Чат WhatsApp` / `Быстрый запрос →`), and `ar` desktop footer `↑` overlap on `شروط الاستخدام` (updated shots `11`, `14`, `15`, `30`).
+
+| 56 | `18_P0_FINAL_SCAN.txt` | 15.8 KB | **P0_FINAL 终局全量扫描报告**（10/10 PASS 汇总表 + 全命令/范围/原文输出） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/18_P0_FINAL_SCAN.txt) | [live](https://export.transhoists.com/) |
+| 57 | `18_P0_FINAL_SCAN.json` | 26.5 KB | P0_FINAL 终局全量扫描结构化 JSON | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/18_P0_FINAL_SCAN.json) | [live](https://export.transhoists.com/) |
+| 58 | `06_shots/31_form_tc10_phone_only_ok.jpg` | 73.1 KB | 表单 TC10 仅电话/WhatsApp 合法提交跳 `/thank-you/` | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/31_form_tc10_phone_only_ok.jpg) | [live](https://export.transhoists.com/contact/) |
+| 59 | `06_shots/32_form_tc11_boundary_2000_ok.jpg` | 121.6 KB | 表单 TC11 最小长度+恰 2000 字边界值提交成功不误拦 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/32_form_tc11_boundary_2000_ok.jpg) | [live](https://export.transhoists.com/contact/) |
+| 60 | `06_shots/33_form_tc12_ar_thankyou.jpg` | 74.0 KB | 表单 TC12 阿拉伯语 RTL 表单合法提交跳 `/ar/thank-you/` | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/33_form_tc12_ar_thankyou.jpg) | [live](https://export.transhoists.com/ar/contact/) |
+| 61 | `06_shots/34_final_en_home_1280.jpg` | 153.9 KB | 终局截图 1/10：EN 首页 (1280×800, 0 报错) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/34_final_en_home_1280.jpg) | [live](https://export.transhoists.com/) |
+| 62 | `06_shots/35_final_fr_home_1280.jpg` | 154.4 KB | 终局截图 2/10：FR 首页 (1280×800, 0 报错) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/35_final_fr_home_1280.jpg) | [live](https://export.transhoists.com/fr/) |
+| 63 | `06_shots/36_final_es_home_1280.jpg` | 158.3 KB | 终局截图 3/10：ES 首页 (1280×800, 0 报错) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/36_final_es_home_1280.jpg) | [live](https://export.transhoists.com/es/) |
+| 64 | `06_shots/37_final_ar_home_rtl_1280.jpg` | 148.9 KB | 终局截图 4/10：AR RTL 首页 (1280×800, 0 报错) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/37_final_ar_home_rtl_1280.jpg) | [live](https://export.transhoists.com/ar/) |
+| 65 | `06_shots/38_final_ru_home_1280.jpg` | 161.9 KB | 终局截图 5/10：RU 首页 (1280×800, 0 报错) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/38_final_ru_home_1280.jpg) | [live](https://export.transhoists.com/ru/) |
+| 66 | `06_shots/39_final_ar_contact_mobile_360.jpg` | 42.6 KB | 终局截图 6/10：AR RTL 360px 手机表单 (0 溢出/0 报错) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/39_final_ar_contact_mobile_360.jpg) | [live](https://export.transhoists.com/ar/contact/) |
+| 67 | `06_shots/40_final_fr_gantry_dual_region_1280.jpg` | 154.4 KB | 终局截图 7/10：FR 分类双区域横幅 (Afrique Francophone CO) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/40_final_fr_gantry_dual_region_1280.jpg) | [live](https://export.transhoists.com/fr/products/gantry-cranes/) |
+| 68 | `06_shots/41_final_en_ld_trustcard_1280.jpg` | 133.8 KB | 终局截图 8/10：EN LD 产品信任卡 (Pre-Shipment Check / CO) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/41_final_en_ld_trustcard_1280.jpg) | [live](https://export.transhoists.com/products/ld-single-girder-overhead-crane/) |
+| 69 | `06_shots/42_final_en_deliveries_pinned_1280.jpg` | 176.9 KB | 终局截图 9/10：EN Deliveries 津巴布韦 3 条置顶 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/42_final_en_deliveries_pinned_1280.jpg) | [live](https://export.transhoists.com/deliveries/) |
+| 70 | `06_shots/43_final_en_about_6certs_1280.jpg` | 134.2 KB | 终局截图 10/10：EN About 6 证书（3 ISO + 3 ECM，零专利） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/43_final_en_about_6certs_1280.jpg) | [live](https://export.transhoists.com/about/#certificates) |
+
+## P0_FINAL Endgame Verification (Snapshot `b39878bc` — 10/10 PASS)
+- **Hotfix caught & closed before freeze**: Qualified 6 EN category Form E mentions explicitly to ASEAN / standard CO (and tightened 1 lift-platforms FAQ `"Factory test report"` → `"Pre-shipment check record"`), redeployed `b39878bc`, pushed IndexNow (`220` URLs `HTTP 200`).
+- **`18_P0_FINAL_SCAN.{txt,json}`**: **10/10 PASS** across 5-locale forbidden terms (`0/0` incl. `form_e_misuse=0/0`), residual rates (`0.00%` forbidden/placeholder), 4 local validators (`EXIT=0`), `421/421` live unique site images (`HTTP 200`), `6/6` archived patent images (`404`), `6/6` sitemaps (`220/1,320`), `6/6` security headers + `3/3` WAF `403`, `6/6` localized true `HTTP 404`, Lighthouse Mobile (`97–99 / 100 / 100 / 100 / CLS 0`), Form `TC01–TC12` (`12/12 PASS`), and `10/10` final screenshots (`0` console errors, `0px` overflow).
 
 ## Key Visual Evidence Previews
 
@@ -140,3 +160,18 @@
 ![AR RTL 404](06_shots/28_404_ar.jpg)
 ![RU 404](06_shots/29_404_ru.jpg)
 ![RU 360px Sticky Bar](06_shots/30_ru_mobile_360_sticky_bar.jpg)
+
+### Form TC10–TC12 & P0_FINAL 10 Endgame Screenshots
+![TC10 Phone Only](06_shots/31_form_tc10_phone_only_ok.jpg)
+![TC11 Boundary 2000](06_shots/32_form_tc11_boundary_2000_ok.jpg)
+![TC12 AR Thank You](06_shots/33_form_tc12_ar_thankyou.jpg)
+![Final EN Home](06_shots/34_final_en_home_1280.jpg)
+![Final FR Home](06_shots/35_final_fr_home_1280.jpg)
+![Final ES Home](06_shots/36_final_es_home_1280.jpg)
+![Final AR Home RTL](06_shots/37_final_ar_home_rtl_1280.jpg)
+![Final RU Home](06_shots/38_final_ru_home_1280.jpg)
+![Final AR Contact 360](06_shots/39_final_ar_contact_mobile_360.jpg)
+![Final FR Gantry Dual Region](06_shots/40_final_fr_gantry_dual_region_1280.jpg)
+![Final EN LD Trust Card](06_shots/41_final_en_ld_trustcard_1280.jpg)
+![Final EN Deliveries Pinned](06_shots/42_final_en_deliveries_pinned_1280.jpg)
+![Final EN About 6 Certs](06_shots/43_final_en_about_6certs_1280.jpg)

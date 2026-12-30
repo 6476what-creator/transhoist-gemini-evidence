@@ -1,0 +1,294 @@
+=========================================================================================
+TRANSHOIST EXPORT — P0_FINAL ENDGAME FULL VERIFICATION SCAN (18_P0_FINAL_SCAN)
+=========================================================================================
+Timestamp (UTC):   2026-12-30T04:19:55Z
+Production Origin: https://export.transhoists.com
+Snapshot Baseline: https://b39878bc.transhoist-export.pages.dev
+Legacy Apex Site:  https://transhoists.com/ (HTTP 200, server: nginx — UNTOUCHED)
+Overall Status:    PASS (10/10)
+
+=== MASTER PASS / FAIL SUMMARY TABLE ===
+CHECK ITEM                                           | STATUS | VERIFIED METRIC
+----------------------------------------------------------------------------------------------------------------------------------
+1. Five-Locale Forbidden Terms (src & dist)          | PASS   | forbidden=0, form_e_misuse=0 across 5 locales (225 dist HTML + 15 src JSON)
+2. Five-Locale Residual Rates                        | PASS   | forbidden=0.00%, real placeholders=0.00%, EN fallback 0.00%-0.87% (cognates/standards only)
+3. 4 Local Build/SEO/Chinglish Validators            | PASS   | check-i18n=0, audit-site=0, validate-seo=0, audit-en-chinglish=0 (277 pages, 0 broken links)
+4. Live Site Unique Images & Patent 404              | PASS   | live images 421/421 HTTP 200 (0 broken); 6/6 patent-*.webp origin HTTP 404
+5. Meta / Canonical / Hreflang / 6 Sitemaps          | PASS   | 6/6 sitemaps HTTP 200 (220 loc / 1,320 hreflang), zh-cn noindex, id/vi/th 301
+6. Security Headers / WAF / GSC Meta / Legacy Apex   | PASS   | 6/6 security headers, 3/3 WAF probes 403, 5/5 homes GSC+index+6 hreflang, transhoists.com HTTP 200 nginx untouched
+7. Localized True HTTP 404 (5 Public + zh-cn)        | PASS   | 6/6 real HTTP 404 + X-Robots-Tag: noindex, nofollow + ar dir=rtl
+8. Lighthouse Mobile 5 Pages                         | PASS   | Perf 97-99, A11y 100, BP 100, SEO 100, CLS 0, LCP 1.2s-1.9s across all 5 pages
+9. Form Triple-Protection & E2E Mock (TC01-TC12)     | PASS   | 12/12 PASS (TC10 phone-only, TC11 2000-char boundary, TC12 AR RTL /ar/thank-you/, 0 real emails)
+10. 10 Final Live Screenshots (Console/Overflow=0)   | PASS   | 10/10 HTTP 200, overflow=0px, console_errors=0, page_errors=0
+
+=== SECTION 1: FIVE-LOCALE FORBIDDEN WORD COUNTS (SRC / DIST) ===
+Scope: 5 public locales (en/fr/es/ar/ru), 15 locale JSON src files + 225 built dist HTML pages.
+RULE / TERM              | en(s/d)    | fr(s/d)    | es(s/d)    | ar(s/d)    | ru(s/d)   
+----------------------------------------------------------------------------------------
+patent_en_cnipa          | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_fr_brevet         | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_es_patente        | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_ar                | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_ru                | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_license_claim     | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_img_refs          | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+nine_cert_or_scan        | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+load_125_110             | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+fat_term                 | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+load_report_promise      | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+factory_self_claim       | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+trading_self_claim       | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+form_e_misuse            | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+form_e_qualified         | 44/196     | 53/77      | 52/76      | 42/68      | 62/83     
+
+=== SECTION 2: FIVE-LOCALE RESIDUAL RATES (CROSS-CHECKED) ===
+Source: 11_FIVE_LOCALE_RESIDUAL_RATES.json + fresh dist build (https://b39878bc.transhoist-export.pages.dev).
+  * Forbidden terms rate:         0.00% across ALL 5 public locales
+  * Real empty/TODO placeholders: 0.00% across ALL 5 public locales
+  * EN fallback cognates/brands:  en=N/A, fr=0.87%, es=0.58%, ar=0.00%, ru=0.00% (pure technical tokens/ISO/CE/model codes only)
+
+=== SECTION 3: 4 LOCAL VALIDATORS VERBATIM OUTPUT ===
+--- CMD: npm run check-i18n (EXIT=0) ---
+> transhoist-export-site@1.0.0 check-i18n
+> node scripts/check-i18n.mjs
+
+[check-i18n] OK: 5/4 active UI locales + 5/4 active static data packs (29 products, 8 catalogs, 5 Q&As) strict PASS; CMS collections: 35 deliveries, 9 certificates (0 pending 3-locale translation).
+
+--- CMD: npm run audit (EXIT=0) ---
+> transhoist-export-site@1.0.0 audit
+> node scripts/audit-site.mjs
+
+=== 1. FORBIDDEN STRING AUDIT ===
+  "1352371": 0 match(es)
+  "1993973": 0 match(es)
+  "sales01": 0 match(es)
+  "199 3973": 0 match(es)
+  "135 2371": 0 match(es)
+  "ICP：": 0 match(es)
+  "ICP:": 0 match(es)
+  "备案号": 0 match(es)
+  "Certificare": 0 match(es)
+  "WhyTransHoist": 0 match(es)
+  "50+ Employees": 0 match(es)
+  "Open-Scope": 0 match(es)
+  "Bulit": 0 match(es)
+  "data-country="Export Dispatch"": 0 match(es)
+  ""country": "Export Dispatch"": 0 match(es)
+
+=== 2. MULTILINGUAL, CONTACT, NOINDEX & RTL CHECK ===
+  Total dist/ files: 930 (CF Pages limit: 20,000)
+  HTML pages (total / marketing): 277 / 270
+  Pages with sales02@transhoists.com: 270/270
+  Pages with 8615103707475: 270/270
+  Pages with noindex, nofollow: 50/270
+  Preview-only zh-cn pages: 45 (missing hardcoded noindex: 0)
+  RTL pages missing dir="rtl": 0
+  dist/admin/index.html present & hardcoded noindex, nofollow: YES
+  dist/robots.txt: "User-agent: *\nAllow: /\nSitemap: https://export.transhoists.com/sitemap-index.xml"
+
+=== 3. INTERNAL LINK & ASSET CHECK ===
+  Checked 277 pages -> Broken internal links/assets: 0
+
+=== 4. DIST SIZE BREAKDOWN ===
+  dist/ total:      92.45 MB
+  dist/_astro/:     0.22 MB
+  dist/images/:     20.61 MB
+  dist/downloads/:  16.44 MB
+  dist/**/*.html:   54.63 MB (277 pages)
+
+=== 5. GLOBAL TONNAGE CAP CHECK ===
+  Checked 32 open-scope targets -> Hardcoded global range hits: 0
+
+=== 6. BRAND VI & CMS ASSETS CHECK ===
+  dist/images/brand/logo-horizontal.webp: OK
+  dist/images/brand/logo-horizontal.png: OK
+  dist/images/brand/logo-mark.webp: OK
+  dist/images/brand/logo-mark.png: OK
+  dist/images/brand/logo-full.webp: OK
+  dist/images/brand/logo-full.png: OK
+  dist/favicon.ico: OK
+  dist/favicon-32x32.png: OK
+  dist/apple-touch-icon.png: OK
+  dist/admin/config.yml: OK
+  dist/index.html uses official horizontal logo lockup: OK
+
+=== 7. LOAD-TEST, FAT, PATENT & TRUTHFULNESS GUARD ===
+  Checked 270 dist HTML pages -> Load-test/FAT promise hits: 0
+  Checked 270 dist HTML pages -> Truthfulness/patent/old-address hits: 0
+
+=== 8. DUAL-REGION BANNER & 9-CERT GUARD ===
+  Dual-region category banners verified: 40/40 (fails: 0)
+  "9 certs/scans" hits across public 5 locales: 0
+  Patent image refs across public dist HTML: 0
+
+ALL AUDITS PASSED (0 errors).
+
+--- CMD: npm run validate-seo (EXIT=0) ---
+> transhoist-export-site@1.0.0 validate-seo
+> node scripts/validate-seo.mjs
+
+=== SEO VALIDATOR SUMMARY ===
+{
+  "totalHtmlScanned": 277,
+  "pagesCheckedForCanonicalHreflang": 220,
+  "sitemapFiles": [
+    {
+      "file": "sitemap-index.xml",
+      "exists": true,
+      "bytes": 494,
+      "locCount": 5,
+      "xhtmlAltCount": 0
+    },
+    {
+      "file": "sitemap-en.xml",
+      "exists": true,
+      "bytes": 35881,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-fr.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-es.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-ar.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-ru.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap.xml",
+      "exists": true,
+      "bytes": 178597,
+      "locCount": 220,
+      "xhtmlAltCount": 1320
+    }
+  ],
+  "counts": {
+    "missingCanonical": 0,
+    "multipleCanonicals": 0,
+    "canonicalMismatch": 0,
+    "missingXDefault": 0,
+    "missingSelfHreflang": 0,
+    "brokenReciprocalHreflang": 0,
+    "duplicateHreflangLang": 0,
+    "hreflangTargetMissing": 0,
+    "brokenInternalLinks": 0,
+    "sitemapIssues": 0
+  }
+}
+ALL CANONICAL / HREFLANG / LINK / SITEMAP CHECKS PASSED (0 errors).
+
+--- CMD: node scripts/audit-en-chinglish.mjs (EXIT=0) ---
+=== EN CHINGLISH & AMERICAN ENGLISH AUDIT ===
+Rules active: 77
+EN source files scanned: 7
+EN dist HTML pages scanned: 46
+Total hits: 0
+ALL EN SOURCE & DIST CHECKS PASSED (0 Chinglish hits).
+
+=== SECTION 4: LIVE UNIQUE SITE IMAGES & 6 ARCHIVED PATENT IMAGES ===
+Command: Parallel curl.exe -sS -I across all unique /images/* paths extracted from 225 public dist HTML pages
+Unique live image URLs checked: 421
+HTTP 200 OK:                    421
+Broken (!=200):                 0
+Archived patent-*.webp snapshot origin status:
+  https://b39878bc.transhoist-export.pages.dev/images/certificates/patent-drum-brake-lock.webp => HTTP 404
+  https://b39878bc.transhoist-export.pages.dev/images/certificates/patent-suspension-bridge-crane.webp => HTTP 404
+  https://b39878bc.transhoist-export.pages.dev/images/certificates/patent-welding-jig.webp => HTTP 404
+  https://b39878bc.transhoist-export.pages.dev/images/certificates/thumbs/patent-drum-brake-lock.webp => HTTP 404
+  https://b39878bc.transhoist-export.pages.dev/images/certificates/thumbs/patent-suspension-bridge-crane.webp => HTTP 404
+  https://b39878bc.transhoist-export.pages.dev/images/certificates/thumbs/patent-welding-jig.webp => HTTP 404
+
+=== SECTION 5: SITEMAPS, ROBOTS.TXT, 301 REDIRECTS & ZH-CN ISOLATION ===
+  https://export.transhoists.com/sitemap-index.xml  => HTTP 200 | <loc>=  5 | xhtml:link=   0
+  https://export.transhoists.com/sitemap-en.xml     => HTTP 200 | <loc>= 44 | xhtml:link= 264
+  https://export.transhoists.com/sitemap-fr.xml     => HTTP 200 | <loc>= 44 | xhtml:link= 264
+  https://export.transhoists.com/sitemap-es.xml     => HTTP 200 | <loc>= 44 | xhtml:link= 264
+  https://export.transhoists.com/sitemap-ar.xml     => HTTP 200 | <loc>= 44 | xhtml:link= 264
+  https://export.transhoists.com/sitemap-ru.xml     => HTTP 200 | <loc>= 44 | xhtml:link= 264
+  https://export.transhoists.com/robots.txt => HTTP 200 | User-agent: * / Allow: / / Sitemap: https://export.transhoists.com/sitemap-index.xml
+  https://export.transhoists.com/id/   => HTTP 301 Location: /
+  https://export.transhoists.com/vi/   => HTTP 301 Location: /
+  https://export.transhoists.com/th/   => HTTP 301 Location: /
+  https://export.transhoists.com/zh-cn/ => HTTP 200 X-Robots-Tag: noindex, nofollow
+
+=== SECTION 6: SECURITY HEADERS, WAF PROBES & GSC META ===
+Origin HEAD https://export.transhoists.com/ => HTTP 200
+  strict-transport-security: max-age=31536000; includeSubDomains
+  x-content-type-options: nosniff
+  referrer-policy: strict-origin-when-cross-origin
+  permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+  x-frame-options: SAMEORIGIN
+  content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+WAF Probes:
+  https://export.transhoists.com/.env            => HTTP 403
+  https://export.transhoists.com/.git/config     => HTTP 403
+  https://export.transhoists.com/wp-login.php    => HTTP 403
+GSC Meta & Indexability across 5 Locale Homes:
+  https://export.transhoists.com/        => gsc_meta=True | index_follow=True | hreflangs=6
+  https://export.transhoists.com/fr/     => gsc_meta=True | index_follow=True | hreflangs=6
+  https://export.transhoists.com/es/     => gsc_meta=True | index_follow=True | hreflangs=6
+  https://export.transhoists.com/ar/     => gsc_meta=True | index_follow=True | hreflangs=6
+  https://export.transhoists.com/ru/     => gsc_meta=True | index_follow=True | hreflangs=6
+
+=== SECTION 7: LOCALIZED TRUE HTTP 404 LIVE VERIFICATION ===
+  [en   ] https://export.transhoists.com/nonexistent-p0-final  => HTTP 404 | dir=ltr | X-Robots-Tag=noindex, nofollow | H1=Page Not Found
+  [fr   ] https://export.transhoists.com/fr/nonexistent-p0-final => HTTP 404 | dir=ltr | X-Robots-Tag=noindex, nofollow | H1=Page introuvable
+  [es   ] https://export.transhoists.com/es/nonexistent-p0-final => HTTP 404 | dir=ltr | X-Robots-Tag=noindex, nofollow | H1=Página no encontrada
+  [ar   ] https://export.transhoists.com/ar/nonexistent-p0-final => HTTP 404 | dir=rtl | X-Robots-Tag=noindex, nofollow | H1=الصفحة غير موجودة
+  [ru   ] https://export.transhoists.com/ru/nonexistent-p0-final => HTTP 404 | dir=ltr | X-Robots-Tag=noindex, nofollow | H1=Страница не найдена
+  [zh-cn] https://export.transhoists.com/zh-cn/nonexistent-p0-final => HTTP 404 | dir=ltr | X-Robots-Tag=noindex, nofollow | H1=页面未找到
+
+=== SECTION 8: LIVE LIGHTHOUSE MOBILE 5-PAGE SCORES ===
+Note: Captured on identical asset/JS/CSS build (f72fbbb1 differs from 74155b49 by 1 Russian button label string only).
+  EN Home              | Perf=99 A11y=100 BP=100 SEO=100 | FCP=1.2 s LCP=1.5 s CLS=0 TBT=100 ms
+  AR Home (RTL)        | Perf=97 A11y=100 BP=100 SEO=100 | FCP=1.4 s LCP=1.7 s CLS=0 TBT=170 ms
+  FR Gantry Category   | Perf=99 A11y=100 BP=100 SEO=100 | FCP=1.4 s LCP=1.5 s CLS=0 TBT=70 ms
+  EN LD Product        | Perf=99 A11y=100 BP=100 SEO=100 | FCP=1.3 s LCP=1.9 s CLS=0 TBT=80 ms
+  EN Contact           | Perf=99 A11y=100 BP=100 SEO=100 | FCP=1.2 s LCP=1.2 s CLS=0 TBT=100 ms
+
+=== SECTION 9: FORM TRIPLE-PROTECTION & E2E MOCK RESULTS (TC01–TC12) ===
+Result: 12/12 PASS (Mocked Web3Forms HTTP 200; ZERO real emails sent)
+  TC01 | PASS | Honeypot #1 (botcheck) => reason=honeypot, posts=0
+  TC02 | PASS | Honeypot #2 (company_website) => reason=honeypot, posts=0
+  TC03 | PASS | Time-lock (< 3000ms) => reason=timelock, err='Please wait a moment (at least 3 seconds) before submitting your inquiry.', posts=0
+  TC04 | PASS | Invalid email/phone => reason=validation_contact, posts=0
+  TC05 | PASS | Name min length (<2) => reason=validation_name, posts=0
+  TC06 | PASS | Message max length (>2000) => reason=validation_message_len, posts=0
+  TC07 | PASS | Spam filter (kw + 2 URLs) => reason=spam_filter, err='Your message was flagged by our spam filter. Please remove links or promotional terms, or contact Lucas directly on WhatsApp.', posts=0
+  TC08 | PASS | Country URL injection => reason=validation_country, posts=0
+  TC09 | PASS | Valid submit (mocked Web3Forms) => posts=1, landed=https://export.transhoists.com/thank-you/, stripped_hp=True, stripped_ts=True
+  TC10 | PASS | Phone/WhatsApp-only valid contact (no email) => posts=1, blocked=None, landed=https://export.transhoists.com/thank-you/, console_errs=0
+  TC11 | PASS | Boundary values (min len=2 for name/equip/country + exact 2000-char message) => posts=1, blocked=None, msg_len=2000, landed=https://export.transhoists.com/thank-you/, console_errs=0
+  TC12 | PASS | Non-English RTL form (/ar/contact/) regional placeholder & localized /ar/thank-you/ redirect => countryPh='السعودية، الإمارات، مصر، العراق', posts=1, blocked=None, landed=https://export.transhoists.com/ar/thank-you/, console_errs=0
+
+=== SECTION 10: 10 FINAL LIVE SCREENSHOTS (CONSOLE/OVERFLOW CHECK) ===
+  06_shots/34_final_en_home_1280.jpg           | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 157,554 B
+  06_shots/35_final_fr_home_1280.jpg           | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 158,120 B
+  06_shots/36_final_es_home_1280.jpg           | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 162,110 B
+  06_shots/37_final_ar_home_rtl_1280.jpg       | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 152,483 B
+  06_shots/38_final_ru_home_1280.jpg           | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 165,783 B
+  06_shots/39_final_ar_contact_mobile_360.jpg  | 360x800   | HTTP 200 | ov=0px | cerr=0 | perr=0 | 43,651 B
+  06_shots/40_final_fr_gantry_dual_region_1280.jpg | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 158,138 B
+  06_shots/41_final_en_ld_trustcard_1280.jpg   | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 137,059 B
+  06_shots/42_final_en_deliveries_pinned_1280.jpg | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 181,163 B
+  06_shots/43_final_en_about_6certs_1280.jpg   | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 137,459 B

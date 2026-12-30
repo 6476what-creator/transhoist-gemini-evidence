@@ -1,24 +1,82 @@
-=== FORM TRIPLE-PROTECTION LIVE TEST LOG (9 CASES, MOCKED WEB3FORMS) ===
-Timestamp UTC: 2026-12-30T03:39:10Z
-Target: https://export.transhoists.com/contact/
-Mock Method: Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.
-Result: 9/9 PASS
+=== FORM TRIPLE-PROTECTION & E2E MOCK TEST LOG (TC01–TC12) ===
+Timestamp (UTC): 2026-12-30T04:10:43Z
+Targets:         https://export.transhoists.com/contact/ (TC01–TC11), https://export.transhoists.com/ar/contact/ (TC12)
+Mock Method:     Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.
+Result:          12/12 PASS
 
-ID    | TEST                           | PASS  | ACTUAL                                                       | SCREENSHOT
--------------------------------------------------------------------------------------------------------------------------------------------------
-TC01  | Honeypot #1 (botcheck)         | PASS  | reason=honeypot, posts=0                                     | -
-TC02  | Honeypot #2 (company_website)  | PASS  | reason=honeypot, posts=0                                     | -
-TC03  | Time-lock (< 3000ms)           | PASS  | reason=timelock, err='Please wait a moment (at least 3 secon | 06_shots/22_form_timelock_error.jpg
-TC04  | Invalid email/phone            | PASS  | reason=validation_contact, posts=0                           | -
-TC05  | Name min length (<2)           | PASS  | reason=validation_name, posts=0                              | -
-TC06  | Message max length (>2000)     | PASS  | reason=validation_message_len, posts=0                       | -
-TC07  | Spam filter (kw + 2 URLs)      | PASS  | reason=spam_filter, err='Your message was flagged by our spa | 06_shots/23_form_spam_blocked.jpg
-TC08  | Country URL injection          | PASS  | reason=validation_country, posts=0                           | -
-TC09  | Valid submit (mocked Web3Forms) | PASS  | posts=1, landed=https://export.transhoists.com/thank-you/, s | 06_shots/24_form_mock_thankyou.jpg
+ID    | TEST                                                 | PASS | SCREENSHOT
+------------------------------------------------------------------------------------------------------
+TC01  | Honeypot #1 (botcheck)                               | PASS | -
+TC02  | Honeypot #2 (company_website)                        | PASS | -
+TC03  | Time-lock (< 3000ms)                                 | PASS | 06_shots/22_form_timelock_error.jpg
+TC04  | Invalid email/phone                                  | PASS | -
+TC05  | Name min length (<2)                                 | PASS | -
+TC06  | Message max length (>2000)                           | PASS | -
+TC07  | Spam filter (kw + 2 URLs)                            | PASS | 06_shots/23_form_spam_blocked.jpg
+TC08  | Country URL injection                                | PASS | -
+TC09  | Valid submit (mocked Web3Forms)                      | PASS | 06_shots/24_form_mock_thankyou.jpg
+TC10  | Phone/WhatsApp-only valid contact (no email)         | PASS | 06_shots/31_form_tc10_phone_only_ok.jpg
+TC11  | Boundary values (min len=2 for name/equip/country +  | PASS | 06_shots/32_form_tc11_boundary_2000_ok.jpg
+TC12  | Non-English RTL form (/ar/contact/) regional placeho | PASS | 06_shots/33_form_tc12_ar_thankyou.jpg
 
-Existing 5-locale 360px contact form placeholder screenshots in 06_shots/:
-  - 12_en_contact_mobile_360.jpg (Indonesia, Vietnam, Zimbabwe, South Africa)
-  - 13_fr_contact_mobile_360.jpg (Algérie, Maroc, Cameroun, Sénégal)
-  - 14_es_contact_mobile_360.jpg (México, Perú, Chile, Colombia)
-  - 06_ar_contact_mobile_360.jpg (السعودية، الإمارات، مصر، العراق)
-  - 15_ru_contact_mobile_360.jpg (Казахстан, Узбекистан, Беларусь, Кыргызстан)
+--- DETAILED CASE RECORDS ---
+[TC01] Honeypot #1 (botcheck) => PASS
+  Input:      botcheck='bot-x'
+  Expected:   blocked: honeypot, posts=0
+  Actual:     reason=honeypot, posts=0
+  Screenshot: N/A
+[TC02] Honeypot #2 (company_website) => PASS
+  Input:      company_website='http://bot.tld'
+  Expected:   blocked: honeypot, posts=0
+  Actual:     reason=honeypot, posts=0
+  Screenshot: N/A
+[TC03] Time-lock (< 3000ms) => PASS
+  Input:      submit immediately after load
+  Expected:   blocked: timelock, posts=0
+  Actual:     reason=timelock, err='Please wait a moment (at least 3 seconds) before submitting your inquiry.', posts=0
+  Screenshot: 06_shots/22_form_timelock_error.jpg
+[TC04] Invalid email/phone => PASS
+  Input:      contact='abc'
+  Expected:   blocked: validation_contact, posts=0
+  Actual:     reason=validation_contact, posts=0
+  Screenshot: N/A
+[TC05] Name min length (<2) => PASS
+  Input:      name='A'
+  Expected:   blocked: validation_name, posts=0
+  Actual:     reason=validation_name, posts=0
+  Screenshot: N/A
+[TC06] Message max length (>2000) => PASS
+  Input:      2050 chars
+  Expected:   blocked: validation_message_len, posts=0
+  Actual:     reason=validation_message_len, posts=0
+  Screenshot: N/A
+[TC07] Spam filter (kw + 2 URLs) => PASS
+  Input:      casino backlinks + 2 URLs
+  Expected:   blocked: spam_filter, posts=0
+  Actual:     reason=spam_filter, err='Your message was flagged by our spam filter. Please remove links or promotional terms, or contact Lucas directly on WhatsApp.', posts=0
+  Screenshot: 06_shots/23_form_spam_blocked.jpg
+[TC08] Country URL injection => PASS
+  Input:      country='https://evil.test'
+  Expected:   blocked: validation_country, posts=0
+  Actual:     reason=validation_country, posts=0
+  Screenshot: N/A
+[TC09] Valid submit (mocked Web3Forms) => PASS
+  Input:      valid fields after 3.25s
+  Expected:   posts=1, stripped helper fields, /thank-you/
+  Actual:     posts=1, landed=https://export.transhoists.com/thank-you/, stripped_hp=True, stripped_ts=True
+  Screenshot: 06_shots/24_form_mock_thankyou.jpg
+[TC10] Phone/WhatsApp-only valid contact (no email) => PASS
+  Input:      name='Tawanda Moyo', contact='+263 77 123 4567', equipment='10T Single Girder Overhead Crane', country='Zimbabwe', waited 3.3s
+  Expected:   posts=1 (mocked), blocked=None, redirect -> /thank-you/
+  Actual:     posts=1, blocked=None, landed=https://export.transhoists.com/thank-you/, console_errs=0
+  Screenshot: 06_shots/31_form_tc10_phone_only_ok.jpg
+[TC11] Boundary values (min len=2 for name/equip/country + exact 2000-char message) => PASS
+  Input:      name='Li'(2), contact='+8613800138000'(phone), equipment='5T'(2), country='ZW'(2), message=exact 2000 chars (no spam/URLs), waited 3.3s
+  Expected:   posts=1 (mocked), NOT false-blocked, redirect -> /thank-you/
+  Actual:     posts=1, blocked=None, msg_len=2000, landed=https://export.transhoists.com/thank-you/, console_errs=0
+  Screenshot: 06_shots/32_form_tc11_boundary_2000_ok.jpg
+[TC12] Non-English RTL form (/ar/contact/) regional placeholder & localized /ar/thank-you/ redirect => PASS
+  Input:      url=/ar/contact/, Arabic fields (أحمد العتيبي / ahmed@example-industrial.sa / رافعة جسرية 10 طن / السعودية), waited 3.3s
+  Expected:   countryPh='السعودية، الإمارات، مصر، العراق', posts=1 (mocked), redirect -> /ar/thank-you/
+  Actual:     countryPh='السعودية، الإمارات، مصر، العراق', posts=1, blocked=None, landed=https://export.transhoists.com/ar/thank-you/, console_errs=0
+  Screenshot: 06_shots/33_form_tc12_ar_thankyou.jpg

@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://f72fbbb1.transhoist-export.pages.dev
+Snapshot URL: https://b39878bc.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -130,3 +130,20 @@ Date: 2026-12-30
   * ES & RU 360px bottom sticky CTA bar ("WhatsApp Directo / Cotización Rápida →" & "Чат WhatsApp / Быстрый запрос →"): 0 clip (shots 14, 15, 30).
   * AR 1280px footer back-to-top button overlap on "شروط الاستخدام": fixed via md:pe-14 (shot 11).
 - Validators & Deployment: check-i18n / audit-site / validate-seo / audit-en-chinglish ALL EXIT=0; IndexNow 220 URLs HTTP 200; legacy apex transhoists.com untouched (HTTP 200 nginx).
+
+[P0_FINAL ENDGAME SCAN + FORM TC10–TC12 + 10 FINAL SCREENSHOTS (Snapshot b39878bc — Zero URL Changes)]
+- Real-bug hotfix caught during p0_final scan: Qualified 6 EN category Form E mentions in src/data/categories-seo/en.json explicitly to ASEAN / standard CO (and tightened 1 lift-platforms FAQ "Factory test report" -> "Pre-shipment check record"), redeployed to b39878bc, pushed IndexNow (220 URLs HTTP 200).
+- 18_P0_FINAL_SCAN.{txt,json}: Master 10/10 PASS endgame audit with commands, scope, timestamps & verbatim outputs:
+  1) Five-locale forbidden terms (src & dist): 0/0 across ALL 5 locales (patents/125/110/FAT/load-report/factory-self-claim/trading-self-claim/patent-license/9-certs/patent-imgs/form_e_misuse = 0/0).
+  2) Five-locale residual rates: forbidden=0.00%, real placeholders=0.00%, EN fallback 0.00%–0.87% (cognates/standards only).
+  3) 4 local validators: check-i18n / audit-site / validate-seo / audit-en-chinglish ALL EXIT=0 (277 pages, 0 broken links).
+  4) Live unique site images: 421/421 HTTP 200 (0 broken); 6/6 archived patent-*.webp origin HTTP 404.
+  5) Meta / canonical / hreflang / 6 sitemaps: 6/6 HTTP 200 (220 <loc> / 1,320 xhtml:link), zh-cn noindex, /id/ /vi/ /th/ 301.
+  6) Security headers / WAF / GSC / Legacy apex: 6/6 security headers, 3/3 WAF probes 403, 5/5 homes GSC+index+6 hreflang, transhoists.com HTTP 200 nginx untouched.
+  7) Localized true HTTP 404: 6/6 (en/fr/es/ar RTL/ru/zh-cn) real HTTP 404 + X-Robots-Tag: noindex, nofollow.
+  8) Live Lighthouse Mobile 5 pages: Perf 97–99, A11y 100, BP 100, SEO 100, CLS 0, LCP 1.2s–1.9s.
+  9) Form TC01–TC12 (15_FORM_TEST_LOG.{txt,json}): 12/12 PASS (mocked Web3Forms HTTP 200, ZERO real emails):
+     * TC10: Phone/WhatsApp-only contact (+263 77 123 4567, no email) -> PASS, /thank-you/ (06_shots/31_form_tc10_phone_only_ok.jpg)
+     * TC11: Boundary values (min len=2 for name='Li'/equipment='5T'/country='ZW' + exact 2000-char message) -> PASS, not false-blocked, /thank-you/ (06_shots/32_form_tc11_boundary_2000_ok.jpg)
+     * TC12: Non-English RTL form (/ar/contact/) regional placeholder ('السعودية، الإمارات، مصر، العراق') + valid submit -> PASS, /ar/thank-you/ (06_shots/33_form_tc12_ar_thankyou.jpg)
+  10) 10 Final Live Screenshots (06_shots/34_final_*.jpg..43_final_*.jpg): 10/10 HTTP 200, overflow=0px, console_errors=0, page_errors=0.

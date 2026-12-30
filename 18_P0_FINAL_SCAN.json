@@ -1,0 +1,936 @@
+{
+  "report": "p0_final",
+  "timestamp_utc": "2026-12-30T04:19:55Z",
+  "production_url": "https://export.transhoists.com",
+  "snapshot_url": "https://b39878bc.transhoist-export.pages.dev",
+  "overall_status": "PASS",
+  "summary_table": [
+    {
+      "item": "1. Five-Locale Forbidden Terms (src & dist)",
+      "status": "PASS",
+      "evidence": "forbidden=0, form_e_misuse=0 across 5 locales (225 dist HTML + 15 src JSON)"
+    },
+    {
+      "item": "2. Five-Locale Residual Rates",
+      "status": "PASS",
+      "evidence": "forbidden=0.00%, real placeholders=0.00%, EN fallback 0.00%-0.87% (cognates/standards only)"
+    },
+    {
+      "item": "3. 4 Local Build/SEO/Chinglish Validators",
+      "status": "PASS",
+      "evidence": "check-i18n=0, audit-site=0, validate-seo=0, audit-en-chinglish=0 (277 pages, 0 broken links)"
+    },
+    {
+      "item": "4. Live Site Unique Images & Patent 404",
+      "status": "PASS",
+      "evidence": "live images 421/421 HTTP 200 (0 broken); 6/6 patent-*.webp origin HTTP 404"
+    },
+    {
+      "item": "5. Meta / Canonical / Hreflang / 6 Sitemaps",
+      "status": "PASS",
+      "evidence": "6/6 sitemaps HTTP 200 (220 loc / 1,320 hreflang), zh-cn noindex, id/vi/th 301"
+    },
+    {
+      "item": "6. Security Headers / WAF / GSC Meta / Legacy Apex",
+      "status": "PASS",
+      "evidence": "6/6 security headers, 3/3 WAF probes 403, 5/5 homes GSC+index+6 hreflang, transhoists.com HTTP 200 nginx untouched"
+    },
+    {
+      "item": "7. Localized True HTTP 404 (5 Public + zh-cn)",
+      "status": "PASS",
+      "evidence": "6/6 real HTTP 404 + X-Robots-Tag: noindex, nofollow + ar dir=rtl"
+    },
+    {
+      "item": "8. Lighthouse Mobile 5 Pages",
+      "status": "PASS",
+      "evidence": "Perf 97-99, A11y 100, BP 100, SEO 100, CLS 0, LCP 1.2s-1.9s across all 5 pages"
+    },
+    {
+      "item": "9. Form Triple-Protection & E2E Mock (TC01-TC12)",
+      "status": "PASS",
+      "evidence": "12/12 PASS (TC10 phone-only, TC11 2000-char boundary, TC12 AR RTL /ar/thank-you/, 0 real emails)"
+    },
+    {
+      "item": "10. 10 Final Live Screenshots (Console/Overflow=0)",
+      "status": "PASS",
+      "evidence": "10/10 HTTP 200, overflow=0px, console_errors=0, page_errors=0"
+    }
+  ],
+  "five_locale_scope": {
+    "en": {
+      "src_files": 3,
+      "dist_html_pages": 45
+    },
+    "fr": {
+      "src_files": 3,
+      "dist_html_pages": 45
+    },
+    "es": {
+      "src_files": 3,
+      "dist_html_pages": 45
+    },
+    "ar": {
+      "src_files": 3,
+      "dist_html_pages": 45
+    },
+    "ru": {
+      "src_files": 3,
+      "dist_html_pages": 45
+    }
+  },
+  "five_locale_forbidden_counts": {
+    "en": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 44,
+        "form_e_misuse": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 196,
+        "form_e_misuse": 0
+      }
+    },
+    "fr": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 53,
+        "form_e_misuse": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 77,
+        "form_e_misuse": 0
+      }
+    },
+    "es": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 52,
+        "form_e_misuse": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 76,
+        "form_e_misuse": 0
+      }
+    },
+    "ar": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 42,
+        "form_e_misuse": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 68,
+        "form_e_misuse": 0
+      }
+    },
+    "ru": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 62,
+        "form_e_misuse": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "patent_license_claim": 0,
+        "patent_img_refs": 0,
+        "nine_cert_or_scan": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "form_e_qualified": 83,
+        "form_e_misuse": 0
+      }
+    }
+  },
+  "residual_rates": {
+    "method": {
+      "denominator": "Translatable string leaf keys across src/i18n/locales/{lang}.json + src/i18n/data/{lang}.json + src/data/categories-seo/{lang}.json (excluding structural IDs/slugs/waScenario/URLs).",
+      "english_fallback_rule": "For non-en locales: leaf value === en leaf value AND NOT matching brand/contact/acronym/spec/proper-noun/exact-cognate allowlist.",
+      "placeholder_untranslated_rule": "Empty string or word-boundary TODO/TBD/FIXME/XXX/LOREM/undefined/NaN/{{template}} (note: Spanish 'Todos' is NOT 'TODO').",
+      "forbidden_rule": "Patent/CNIPA/brevet/patente/براءة/اختراع/патент, 125%/110%, FAT, factory-direct/our factory/we manufacture, trading company/middleman, 9 certs/scans."
+    },
+    "locales": {
+      "en": {
+        "total_translatable_keys": 1382,
+        "excluded_structural_keys": 37,
+        "english_fallback": {
+          "numerator": 0,
+          "denominator": 1382,
+          "pct": 0.0,
+          "samples": []
+        },
+        "forbidden_claims": {
+          "numerator": 0,
+          "denominator": 1382,
+          "pct": 0.0,
+          "samples": []
+        },
+        "placeholder_or_empty": {
+          "numerator": 1,
+          "denominator": 1382,
+          "pct": 0.07,
+          "samples": [
+            "ui:form.contactPh='+XX XXX or name@company.com'"
+          ]
+        }
+      },
+      "fr": {
+        "total_translatable_keys": 1382,
+        "excluded_structural_keys": 37,
+        "english_fallback": {
+          "numerator": 12,
+          "denominator": 1382,
+          "pct": 0.87,
+          "samples": [
+            "ui:deliveries.countries.Sri Lanka='Sri Lanka'",
+            "ui:form.message='Message'",
+            "data:products.electric-chain-hoist-1-10-ton.specs[1].label='Suspension'",
+            "data:products.floor-mounted-heavy-duty-jib-crane.specs[1].label='Rotation'",
+            "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+            "data:products.truss-double-girder-beam-launcher.specs[9].label='Structure'",
+            "data:products.drs-wheel-block-system.specs[7].value='QT700 / GJS / Polyamide / Hydropur'",
+            "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+            "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+            "cat_seo:ui.cols[5]='Action'",
+            "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+            "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+          ]
+        },
+        "forbidden_claims": {
+          "numerator": 0,
+          "denominator": 1382,
+          "pct": 0.0,
+          "samples": []
+        },
+        "placeholder_or_empty": {
+          "numerator": 1,
+          "denominator": 1382,
+          "pct": 0.07,
+          "samples": [
+            "ui:form.contactPh='+XX XXX ou nom@societe.com'"
+          ]
+        }
+      },
+      "es": {
+        "total_translatable_keys": 1382,
+        "excluded_structural_keys": 37,
+        "english_fallback": {
+          "numerator": 11,
+          "denominator": 1382,
+          "pct": 0.8,
+          "samples": [
+            "ui:deliveries.countries.Austria='Austria'",
+            "ui:deliveries.countries.Sri Lanka='Sri Lanka'",
+            "ui:deliveries.countries.Mongolia='Mongolia'",
+            "ui:deliveries.countries.China='China'",
+            "ui:legal.legalEyebrow='Legal'",
+            "data:products.truss-double-girder-beam-launcher.specs[2].value='≤ 3% / ≤ 3%'",
+            "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+            "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+            "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+            "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+            "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+          ]
+        },
+        "forbidden_claims": {
+          "numerator": 0,
+          "denominator": 1382,
+          "pct": 0.0,
+          "samples": []
+        },
+        "placeholder_or_empty": {
+          "numerator": 1,
+          "denominator": 1382,
+          "pct": 0.07,
+          "samples": [
+            "ui:form.contactPh='+XX XXX o nombre@empresa.com'"
+          ]
+        }
+      },
+      "ar": {
+        "total_translatable_keys": 1382,
+        "excluded_structural_keys": 37,
+        "english_fallback": {
+          "numerator": 6,
+          "denominator": 1382,
+          "pct": 0.43,
+          "samples": [
+            "data:products.truss-double-girder-beam-launcher.specs[2].value='≤ 3% / ≤ 3%'",
+            "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+            "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+            "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+            "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+            "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+          ]
+        },
+        "forbidden_claims": {
+          "numerator": 0,
+          "denominator": 1382,
+          "pct": 0.0,
+          "samples": []
+        },
+        "placeholder_or_empty": {
+          "numerator": 1,
+          "denominator": 1382,
+          "pct": 0.07,
+          "samples": [
+            "ui:form.contactPh='+XX XXX أو name@company.com'"
+          ]
+        }
+      },
+      "ru": {
+        "total_translatable_keys": 1382,
+        "excluded_structural_keys": 37,
+        "english_fallback": {
+          "numerator": 6,
+          "denominator": 1382,
+          "pct": 0.43,
+          "samples": [
+            "data:products.truss-double-girder-beam-launcher.specs[2].value='≤ 3% / ≤ 3%'",
+            "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+            "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+            "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+            "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+            "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+          ]
+        },
+        "forbidden_claims": {
+          "numerator": 0,
+          "denominator": 1382,
+          "pct": 0.0,
+          "samples": []
+        },
+        "placeholder_or_empty": {
+          "numerator": 1,
+          "denominator": 1382,
+          "pct": 0.07,
+          "samples": [
+            "ui:form.contactPh='+XX XXX или name@company.com'"
+          ]
+        }
+      }
+    }
+  },
+  "validators": {
+    "check-i18n": {
+      "cmd": "npm run check-i18n",
+      "exit_code": 0
+    },
+    "audit-site": {
+      "cmd": "npm run audit",
+      "exit_code": 0
+    },
+    "validate-seo": {
+      "cmd": "npm run validate-seo",
+      "exit_code": 0
+    },
+    "audit-en-chinglish": {
+      "cmd": "node scripts/audit-en-chinglish.mjs",
+      "exit_code": 0
+    }
+  },
+  "live_images": {
+    "unique_count": 421,
+    "broken_count": 0,
+    "broken": []
+  },
+  "patent_origin_404": [
+    {
+      "path": "/images/certificates/patent-drum-brake-lock.webp",
+      "snapshot_status": 404
+    },
+    {
+      "path": "/images/certificates/patent-suspension-bridge-crane.webp",
+      "snapshot_status": 404
+    },
+    {
+      "path": "/images/certificates/patent-welding-jig.webp",
+      "snapshot_status": 404
+    },
+    {
+      "path": "/images/certificates/thumbs/patent-drum-brake-lock.webp",
+      "snapshot_status": 404
+    },
+    {
+      "path": "/images/certificates/thumbs/patent-suspension-bridge-crane.webp",
+      "snapshot_status": 404
+    },
+    {
+      "path": "/images/certificates/thumbs/patent-welding-jig.webp",
+      "snapshot_status": 404
+    }
+  ],
+  "sitemaps": [
+    {
+      "file": "sitemap-index.xml",
+      "status": 200,
+      "loc_count": 5,
+      "xhtml_links": 0
+    },
+    {
+      "file": "sitemap-en.xml",
+      "status": 200,
+      "loc_count": 44,
+      "xhtml_links": 264
+    },
+    {
+      "file": "sitemap-fr.xml",
+      "status": 200,
+      "loc_count": 44,
+      "xhtml_links": 264
+    },
+    {
+      "file": "sitemap-es.xml",
+      "status": 200,
+      "loc_count": 44,
+      "xhtml_links": 264
+    },
+    {
+      "file": "sitemap-ar.xml",
+      "status": 200,
+      "loc_count": 44,
+      "xhtml_links": 264
+    },
+    {
+      "file": "sitemap-ru.xml",
+      "status": 200,
+      "loc_count": 44,
+      "xhtml_links": 264
+    }
+  ],
+  "robots_txt": {
+    "status": 200,
+    "content": "User-agent: *\nAllow: /\nSitemap: https://export.transhoists.com/sitemap-index.xml"
+  },
+  "retired_redirects_301": {
+    "/id/": {
+      "status": 301,
+      "location": "/"
+    },
+    "/vi/": {
+      "status": 301,
+      "location": "/"
+    },
+    "/th/": {
+      "status": 301,
+      "location": "/"
+    }
+  },
+  "zh_cn_isolation": {
+    "status": 200,
+    "x_robots_tag": "noindex, nofollow"
+  },
+  "security_headers": {
+    "strict-transport-security": "max-age=31536000; includeSubDomains",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "x-frame-options": "SAMEORIGIN",
+    "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests"
+  },
+  "waf_probes": {
+    "/.env": 403,
+    "/.git/config": 403,
+    "/wp-login.php": 403
+  },
+  "gsc_and_meta_5_homes": {
+    "https://export.transhoists.com/": {
+      "gsc_meta": true,
+      "index_follow": true,
+      "hreflang_count": 6
+    },
+    "https://export.transhoists.com/fr/": {
+      "gsc_meta": true,
+      "index_follow": true,
+      "hreflang_count": 6
+    },
+    "https://export.transhoists.com/es/": {
+      "gsc_meta": true,
+      "index_follow": true,
+      "hreflang_count": 6
+    },
+    "https://export.transhoists.com/ar/": {
+      "gsc_meta": true,
+      "index_follow": true,
+      "hreflang_count": 6
+    },
+    "https://export.transhoists.com/ru/": {
+      "gsc_meta": true,
+      "index_follow": true,
+      "hreflang_count": 6
+    }
+  },
+  "legacy_apex": {
+    "url": "https://transhoists.com/",
+    "status": 200,
+    "server": "nginx"
+  },
+  "localized_404_live": [
+    {
+      "locale": "en",
+      "url": "https://export.transhoists.com/nonexistent-p0-final",
+      "status": 404,
+      "x_robots_tag": "noindex, nofollow",
+      "dir": "ltr",
+      "h1": "Page Not Found"
+    },
+    {
+      "locale": "fr",
+      "url": "https://export.transhoists.com/fr/nonexistent-p0-final",
+      "status": 404,
+      "x_robots_tag": "noindex, nofollow",
+      "dir": "ltr",
+      "h1": "Page introuvable"
+    },
+    {
+      "locale": "es",
+      "url": "https://export.transhoists.com/es/nonexistent-p0-final",
+      "status": 404,
+      "x_robots_tag": "noindex, nofollow",
+      "dir": "ltr",
+      "h1": "Página no encontrada"
+    },
+    {
+      "locale": "ar",
+      "url": "https://export.transhoists.com/ar/nonexistent-p0-final",
+      "status": 404,
+      "x_robots_tag": "noindex, nofollow",
+      "dir": "rtl",
+      "h1": "الصفحة غير موجودة"
+    },
+    {
+      "locale": "ru",
+      "url": "https://export.transhoists.com/ru/nonexistent-p0-final",
+      "status": 404,
+      "x_robots_tag": "noindex, nofollow",
+      "dir": "ltr",
+      "h1": "Страница не найдена"
+    },
+    {
+      "locale": "zh-cn",
+      "url": "https://export.transhoists.com/zh-cn/nonexistent-p0-final",
+      "status": 404,
+      "x_robots_tag": "noindex, nofollow",
+      "dir": "ltr",
+      "h1": "页面未找到"
+    }
+  ],
+  "lighthouse_mobile": {
+    "form_factor": "mobile",
+    "pages": [
+      {
+        "label": "EN Home",
+        "url": "https://export.transhoists.com/",
+        "performance": 99,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100,
+        "fcp": "1.2 s",
+        "lcp": "1.5 s",
+        "cls": "0",
+        "tbt": "100 ms",
+        "si": "2.4 s"
+      },
+      {
+        "label": "AR Home (RTL)",
+        "url": "https://export.transhoists.com/ar/",
+        "performance": 97,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100,
+        "fcp": "1.4 s",
+        "lcp": "1.7 s",
+        "cls": "0",
+        "tbt": "170 ms",
+        "si": "2.7 s"
+      },
+      {
+        "label": "FR Gantry Category",
+        "url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+        "performance": 99,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100,
+        "fcp": "1.4 s",
+        "lcp": "1.5 s",
+        "cls": "0",
+        "tbt": "70 ms",
+        "si": "2.2 s"
+      },
+      {
+        "label": "EN LD Product",
+        "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+        "performance": 99,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100,
+        "fcp": "1.3 s",
+        "lcp": "1.9 s",
+        "cls": "0",
+        "tbt": "80 ms",
+        "si": "2.2 s"
+      },
+      {
+        "label": "EN Contact",
+        "url": "https://export.transhoists.com/contact/",
+        "performance": 99,
+        "accessibility": 100,
+        "best_practices": 100,
+        "seo": 100,
+        "fcp": "1.2 s",
+        "lcp": "1.2 s",
+        "cls": "0",
+        "tbt": "100 ms",
+        "si": "2.0 s"
+      }
+    ]
+  },
+  "form_tc01_tc12": {
+    "timestamp_utc": "2026-12-30T04:10:43Z",
+    "target": "https://export.transhoists.com/contact/ & https://export.transhoists.com/ar/contact/",
+    "mock_method": "Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.",
+    "patent_img_browser_404_status": 404,
+    "pass_count": 12,
+    "total_cases": 12,
+    "cases": [
+      {
+        "id": "TC01",
+        "test": "Honeypot #1 (botcheck)",
+        "input": "botcheck='bot-x'",
+        "expected": "blocked: honeypot, posts=0",
+        "actual": "reason=honeypot, posts=0",
+        "pass": true,
+        "screenshot": null
+      },
+      {
+        "id": "TC02",
+        "test": "Honeypot #2 (company_website)",
+        "input": "company_website='http://bot.tld'",
+        "expected": "blocked: honeypot, posts=0",
+        "actual": "reason=honeypot, posts=0",
+        "pass": true,
+        "screenshot": null
+      },
+      {
+        "id": "TC03",
+        "test": "Time-lock (< 3000ms)",
+        "input": "submit immediately after load",
+        "expected": "blocked: timelock, posts=0",
+        "actual": "reason=timelock, err='Please wait a moment (at least 3 seconds) before submitting your inquiry.', posts=0",
+        "pass": true,
+        "screenshot": "06_shots/22_form_timelock_error.jpg"
+      },
+      {
+        "id": "TC04",
+        "test": "Invalid email/phone",
+        "input": "contact='abc'",
+        "expected": "blocked: validation_contact, posts=0",
+        "actual": "reason=validation_contact, posts=0",
+        "pass": true,
+        "screenshot": null
+      },
+      {
+        "id": "TC05",
+        "test": "Name min length (<2)",
+        "input": "name='A'",
+        "expected": "blocked: validation_name, posts=0",
+        "actual": "reason=validation_name, posts=0",
+        "pass": true,
+        "screenshot": null
+      },
+      {
+        "id": "TC06",
+        "test": "Message max length (>2000)",
+        "input": "2050 chars",
+        "expected": "blocked: validation_message_len, posts=0",
+        "actual": "reason=validation_message_len, posts=0",
+        "pass": true,
+        "screenshot": null
+      },
+      {
+        "id": "TC07",
+        "test": "Spam filter (kw + 2 URLs)",
+        "input": "casino backlinks + 2 URLs",
+        "expected": "blocked: spam_filter, posts=0",
+        "actual": "reason=spam_filter, err='Your message was flagged by our spam filter. Please remove links or promotional terms, or contact Lucas directly on WhatsApp.', posts=0",
+        "pass": true,
+        "screenshot": "06_shots/23_form_spam_blocked.jpg"
+      },
+      {
+        "id": "TC08",
+        "test": "Country URL injection",
+        "input": "country='https://evil.test'",
+        "expected": "blocked: validation_country, posts=0",
+        "actual": "reason=validation_country, posts=0",
+        "pass": true,
+        "screenshot": null
+      },
+      {
+        "id": "TC09",
+        "test": "Valid submit (mocked Web3Forms)",
+        "input": "valid fields after 3.25s",
+        "expected": "posts=1, stripped helper fields, /thank-you/",
+        "actual": "posts=1, landed=https://export.transhoists.com/thank-you/, stripped_hp=True, stripped_ts=True",
+        "pass": true,
+        "screenshot": "06_shots/24_form_mock_thankyou.jpg"
+      },
+      {
+        "id": "TC10",
+        "test": "Phone/WhatsApp-only valid contact (no email)",
+        "input": "name='Tawanda Moyo', contact='+263 77 123 4567', equipment='10T Single Girder Overhead Crane', country='Zimbabwe', waited 3.3s",
+        "expected": "posts=1 (mocked), blocked=None, redirect -> /thank-you/",
+        "actual": "posts=1, blocked=None, landed=https://export.transhoists.com/thank-you/, console_errs=0",
+        "pass": true,
+        "screenshot": "06_shots/31_form_tc10_phone_only_ok.jpg"
+      },
+      {
+        "id": "TC11",
+        "test": "Boundary values (min len=2 for name/equip/country + exact 2000-char message)",
+        "input": "name='Li'(2), contact='+8613800138000'(phone), equipment='5T'(2), country='ZW'(2), message=exact 2000 chars (no spam/URLs), waited 3.3s",
+        "expected": "posts=1 (mocked), NOT false-blocked, redirect -> /thank-you/",
+        "actual": "posts=1, blocked=None, msg_len=2000, landed=https://export.transhoists.com/thank-you/, console_errs=0",
+        "pass": true,
+        "screenshot": "06_shots/32_form_tc11_boundary_2000_ok.jpg"
+      },
+      {
+        "id": "TC12",
+        "test": "Non-English RTL form (/ar/contact/) regional placeholder & localized /ar/thank-you/ redirect",
+        "input": "url=/ar/contact/, Arabic fields (أحمد العتيبي / ahmed@example-industrial.sa / رافعة جسرية 10 طن / السعودية), waited 3.3s",
+        "expected": "countryPh='السعودية، الإمارات، مصر، العراق', posts=1 (mocked), redirect -> /ar/thank-you/",
+        "actual": "countryPh='السعودية، الإمارات، مصر، العراق', posts=1, blocked=None, landed=https://export.transhoists.com/ar/thank-you/, console_errs=0",
+        "pass": true,
+        "screenshot": "06_shots/33_form_tc12_ar_thankyou.jpg"
+      }
+    ]
+  },
+  "final_10_screenshots": [
+    {
+      "file": "06_shots/34_final_en_home_1280.jpg",
+      "desc": "EN Home (1280x800)",
+      "url": "https://export.transhoists.com/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 157554
+    },
+    {
+      "file": "06_shots/35_final_fr_home_1280.jpg",
+      "desc": "FR Home (1280x800)",
+      "url": "https://export.transhoists.com/fr/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 158120
+    },
+    {
+      "file": "06_shots/36_final_es_home_1280.jpg",
+      "desc": "ES Home (1280x800)",
+      "url": "https://export.transhoists.com/es/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 162110
+    },
+    {
+      "file": "06_shots/37_final_ar_home_rtl_1280.jpg",
+      "desc": "AR Home RTL (1280x800)",
+      "url": "https://export.transhoists.com/ar/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 152483
+    },
+    {
+      "file": "06_shots/38_final_ru_home_1280.jpg",
+      "desc": "RU Home (1280x800)",
+      "url": "https://export.transhoists.com/ru/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 165783
+    },
+    {
+      "file": "06_shots/39_final_ar_contact_mobile_360.jpg",
+      "desc": "AR Contact RTL Mobile Form (360x800)",
+      "url": "https://export.transhoists.com/ar/contact/",
+      "viewport": "360x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 43651
+    },
+    {
+      "file": "06_shots/40_final_fr_gantry_dual_region_1280.jpg",
+      "desc": "FR Gantry Dual-Region Banner (1280x800)",
+      "url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 158138
+    },
+    {
+      "file": "06_shots/41_final_en_ld_trustcard_1280.jpg",
+      "desc": "EN LD Product Trust Card (1280x800)",
+      "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 137059
+    },
+    {
+      "file": "06_shots/42_final_en_deliveries_pinned_1280.jpg",
+      "desc": "EN Deliveries Zimbabwe Pinned (1280x800)",
+      "url": "https://export.transhoists.com/deliveries/",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 181163
+    },
+    {
+      "file": "06_shots/43_final_en_about_6certs_1280.jpg",
+      "desc": "EN About 6 Certificates Zero Patents (1280x800)",
+      "url": "https://export.transhoists.com/about/#certificates",
+      "viewport": "1280x800",
+      "http_status": 200,
+      "overflow_px": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "bytes": 137459
+    }
+  ]
+}

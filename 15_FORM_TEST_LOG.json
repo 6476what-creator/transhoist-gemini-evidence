@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-30T03:39:10Z",
-  "target": "https://export.transhoists.com/contact/",
+  "timestamp_utc": "2026-12-30T04:10:43Z",
+  "target": "https://export.transhoists.com/contact/ & https://export.transhoists.com/ar/contact/",
   "mock_method": "Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.",
   "patent_img_browser_404_status": 404,
-  "pass_count": 9,
-  "total_cases": 9,
+  "pass_count": 12,
+  "total_cases": 12,
   "cases": [
     {
       "id": "TC01",
@@ -86,6 +86,33 @@
       "actual": "posts=1, landed=https://export.transhoists.com/thank-you/, stripped_hp=True, stripped_ts=True",
       "pass": true,
       "screenshot": "06_shots/24_form_mock_thankyou.jpg"
+    },
+    {
+      "id": "TC10",
+      "test": "Phone/WhatsApp-only valid contact (no email)",
+      "input": "name='Tawanda Moyo', contact='+263 77 123 4567', equipment='10T Single Girder Overhead Crane', country='Zimbabwe', waited 3.3s",
+      "expected": "posts=1 (mocked), blocked=None, redirect -> /thank-you/",
+      "actual": "posts=1, blocked=None, landed=https://export.transhoists.com/thank-you/, console_errs=0",
+      "pass": true,
+      "screenshot": "06_shots/31_form_tc10_phone_only_ok.jpg"
+    },
+    {
+      "id": "TC11",
+      "test": "Boundary values (min len=2 for name/equip/country + exact 2000-char message)",
+      "input": "name='Li'(2), contact='+8613800138000'(phone), equipment='5T'(2), country='ZW'(2), message=exact 2000 chars (no spam/URLs), waited 3.3s",
+      "expected": "posts=1 (mocked), NOT false-blocked, redirect -> /thank-you/",
+      "actual": "posts=1, blocked=None, msg_len=2000, landed=https://export.transhoists.com/thank-you/, console_errs=0",
+      "pass": true,
+      "screenshot": "06_shots/32_form_tc11_boundary_2000_ok.jpg"
+    },
+    {
+      "id": "TC12",
+      "test": "Non-English RTL form (/ar/contact/) regional placeholder & localized /ar/thank-you/ redirect",
+      "input": "url=/ar/contact/, Arabic fields (أحمد العتيبي / ahmed@example-industrial.sa / رافعة جسرية 10 طن / السعودية), waited 3.3s",
+      "expected": "countryPh='السعودية، الإمارات، مصر، العراق', posts=1 (mocked), redirect -> /ar/thank-you/",
+      "actual": "countryPh='السعودية، الإمارات، مصر، العراق', posts=1, blocked=None, landed=https://export.transhoists.com/ar/thank-you/, console_errs=0",
+      "pass": true,
+      "screenshot": "06_shots/33_form_tc12_ar_thankyou.jpg"
     }
   ]
 }
