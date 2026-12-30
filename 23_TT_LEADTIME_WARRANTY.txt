@@ -1,0 +1,140 @@
+=== 23. UNIFIED COMMERCIAL TERMS AUDIT & VERBATIM EVIDENCE (T/T 30/70 + TIERED LEAD TIME + 12-MONTH WARRANTY) ===
+Timestamp: 2026-12-30 14:33:13 +08:00
+Production URL: https://export.transhoists.com
+Snapshot URL: https://e7b4a116.transhoist-export.pages.dev
+Legacy Apex (Untouched): {'url': 'https://transhoists.com/', 'status_line': 'HTTP/1.1 200 OK', 'server': 'Server: nginx'}
+Constraints Verified: ZERO URL/slug changes | Legacy transhoists.com untouched | zh-cn remains noindex, nofollow | Zero patent relationship copy
+
+--- 1. CONFLICTS & GAPS FOUND BEFORE FIX (AND RESOLUTIONS) ---
+[C1] Lead Time (contact.qaItems[0] & src/data/qa.json)
+  BEFORE: EN/ES/ZH-CN listed only 3 ranges (7-15 / 20-30 / 30-45 days), omitting heavy custom RMG & beam launchers (45-60+ days) and jib/winch/lift categories; FR had zero numeric day ranges; AR & RU had zero numeric day ranges and duplicated payment/inspection copy from qaItems[1].
+  AFTER:  Unified 4-tier conservative schedule across all 5 public locales (en/fr/es/ar/ru) + zh-cn + qa.json: Tier 1 Hoists & Parts 7–15 days, Tier 2 Single-Girder/Jib/Lifts/Winches 20–30 days, Tier 3 Custom Double-Girder & Gantry 30–45 days, Tier 4 Heavy Custom RMG & Beam Launchers 45–60+ days (confirmed in PI).
+[C2] Payment Terms (contact.qaItems[1] & Product/Category/Home Views)
+  BEFORE: EN qaItems[1] still used legacy 'after factory inspection' wording (instead of 'after pre-shipment check') and omitted 'other payment terms subject to contract'; payment terms were absent from all 29 product pages, 8 category pages, and Home.
+  AFTER:  Unified T/T 30/70 (30% T/T deposit by wire transfer to start production, 70% T/T balance before shipment after pre-shipment check; other payment terms subject to contract) from single source src/data/commercial-terms.ts across all 5 public locales + zh-cn on Home, 8 Categories, 29 Products (+ FAQPage JSON-LD), and Contact FAQ.
+[C3] Warranty Policy (Site-Wide Gap -> Boss Final 12-Month Standard)
+  BEFORE: Zero warranty clause existed anywhere across all 5 locales, 29 product pages, 8 category pages, Home, or Contact FAQ.
+  AFTER:  Unified 12-month (1-year) standard complete-equipment warranty against manufacturing defects under rated operating conditions across all 5 public locales + zh-cn (explicitly excluding normal wear parts & misuse/overloading/improper maintenance; exact scope governed by signed sales contract). Added contact.qaItems[5] + Product Commercial Terms Card + Product FAQ #5 + Category Strip + Home Summary.
+[C4] Overstated Ready-Stock Claim (cd-md-wire-rope-electric-hoist-1-5-ton)
+  BEFORE: src/data/products.json:982 & src/i18n/data/{en,fr,es,zh-cn}.json:690 claimed 'Ready-stock configurations' / 'disponibles en stock' / 'en stock' / '备有现货'.
+  AFTER:  Replaced across products.json and all 6 data locales with honest Tier-1 export wording ('Standardized export configurations with typical 7–15 day lead time (subject to voltage specs)').
+
+--- 2. SHARED 4-TIER LEAD TIME & UNIFIED 12-MONTH WARRANTY / T/T 30/70 TABLE (29/29 PRODUCTS) ---
+Single Source of Truth: src/data/commercial-terms.ts
+  * hoists_parts | Lead Time: 7–15 days | Payment: T/T 30/70 | Warranty: 12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract) | Count: 10
+    Scope: Standard electric hoists & crane components
+    Slugs: europe-standard-wire-rope-electric-hoist-single-girder, fem-standard-wire-rope-electric-hoist-double-girder, cd-md-wire-rope-electric-hoist-10-ton, cd-md-wire-rope-electric-hoist-1-5-ton, hc-hm-wire-rope-electric-hoist-20-32-ton, electric-chain-hoist-1-10-ton, drs-wheel-block-system, forged-crane-wheels, crane-wire-rope-drum, seamless-conductor-bar
+  * single_girder_light | Lead Time: 20–30 days | Payment: T/T 30/70 | Warranty: 12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract) | Count: 11
+    Scope: Single-girder cranes, jib cranes, scissor lifts & electric winches
+    Slugs: ld-single-girder-overhead-crane, europe-standard-single-girder-overhead-crane, europe-standard-single-girder-gantry-crane, mobile-portable-gantry-crane, adjustable-height-aluminum-gantry-crane, floor-mounted-heavy-duty-jib-crane, free-standing-360-degree-jib-crane, bx-wall-mounted-jib-crane, mobile-scissor-lift-platform, self-propelled-scissor-lift-platform, slow-speed-electric-winch
+  * double_girder_gantry | Lead Time: 30–45 days | Payment: T/T 30/70 | Warranty: 12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract) | Count: 6
+    Scope: Custom double-girder overhead & gantry cranes
+    Slugs: europe-standard-double-girder-overhead-crane, double-girder-open-winch-overhead-crane, iso-a3-double-girder-overhead-crane-hoist, double-girder-gantry-crane, double-girder-gantry-crane-without-overhang, portable-container-gantry-crane
+  * heavy_custom_project | Lead Time: 45–60+ days | Payment: T/T 30/70 | Warranty: 12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract) | Count: 2
+    Scope: Heavy-duty custom RMG container gantries & bridge beam launchers
+    Slugs: rmg-rail-mounted-container-gantry-crane, truss-double-girder-beam-launcher
+
+--- 3. VERBATIM 5-LOCALE + ZH-CN COPY (T/T 30/70, 4-TIER LEAD TIME, 12-MONTH WARRANTY, CD-MD HIGHLIGHT) ---
+[EN]
+  Q0 (Lead Time): What is the typical production lead time by equipment type?
+  A0 (Lead Time): Typical lead times depend on equipment complexity: standard electric hoists and crane components (such as DRS wheel blocks) ship in 7–15 days; single-girder cranes, jib cranes, scissor lifts, and electric winches take 20–30 days; custom double-girder overhead and gantry cranes take 30–45 days; and heavy custom RMG container gantries or bridge beam launchers take 45–60+ days. Exact delivery schedules are confirmed in your proforma invoice.
+  Q1 (Payment):   What payment terms and pre-shipment check steps do you offer?
+  A1 (Payment):   Standard payment terms are T/T 30/70: 30% T/T deposit by wire transfer to start production and 70% T/T balance before shipment after pre-shipment check (other payment terms subject to contract). We share welding, painting, and no-load electrical check photos prior to balance payment (load testing is an optional service agreed by contract), and welcome third-party inspectors (e.g., SGS/BV) at our partner manufacturing base in China.
+  Q5 (Warranty):  What is your equipment warranty policy?
+  A5 (Warranty):  Complete equipment carries a 12-month (1-year) standard warranty against manufacturing defects under rated operating conditions. Normal wear parts (such as wire ropes, brake linings, contactors, carbon brushes, and seals) and damage caused by misuse, overloading, or improper maintenance are excluded. Exact warranty terms are governed by the signed sales contract.
+  CD-MD Highlight #4 (no Ready-stock): Standardized export configurations with typical 7–15 day lead time (subject to voltage specs)
+
+[FR]
+  Q0 (Lead Time): Quel est le délai de production habituel selon le type d'équipement ?
+  A0 (Lead Time): Les délais types dépendent de la complexité de l'équipement : 7–15 jours pour les palans électriques standard et composants (blocs-roues DRS, etc.) ; 20–30 jours pour les grues monopoutres, potences, nacelles ciseaux et treuils électriques ; 30–45 jours pour les ponts roulants bipoutres et portiques sur mesure ; et 45–60+ jours pour les portiques porte-conteneurs RMG lourds ou lanceurs de poutres. Le délai définitif est confirmé dans votre facture proforma.
+  Q1 (Payment):   Quelles sont vos conditions de paiement et étapes de contrôle avant expédition ?
+  A1 (Payment):   Conditions de paiement standard : T/T 30/70 — 30 % d'acompte par virement bancaire T/T pour lancer la production et 70 % de solde par T/T avant expédition après contrôle avant expédition (autres modalités de paiement soumises au contrat). Nous transmettons les photos de soudage, peinture et contrôle électrique à vide avant le solde (les essais en charge sont un service optionnel convenu par contrat) et accueillons les inspecteurs tiers (ex. SGS/BV) à notre base de production partenaire en Chine.
+  Q5 (Warranty):  Quelle est votre politique de garantie sur les équipements ?
+  A5 (Warranty):  L'équipement complet bénéficie d'une garantie standard de 12 mois (1 an) contre les défauts de fabrication en utilisation nominale. Les pièces d'usure courante (câbles, garnitures de frein, contacteurs, balais carbone, joints) ainsi que les dommages dus à une mauvaise utilisation, surcharge ou entretien inadapté sont exclus. Les modalités exactes sont régies par le contrat de vente signé.
+  CD-MD Highlight #4 (no Ready-stock): Configurations export standardisées avec délai type de 7–15 jours (selon tension locale)
+
+[ES]
+  Q0 (Lead Time): ¿Cuál es el plazo de producción habitual según el tipo de equipo?
+  A0 (Lead Time): Los plazos habituales dependen de la complejidad del equipo: polipastos eléctricos estándar y componentes (como bloques DRS) en 7–15 días; grúas monorraíl, plumas giratorias, plataformas tijera y cabrestantes eléctricos en 20–30 días; puentes grúa birraíl y grúas pórtico a medida en 30–45 días; y pórticos RMG pesados o lanzadoras de vigas en 45–60+ días. El plazo exacto se confirma en la factura proforma.
+  Q1 (Payment):   ¿Qué condiciones de pago y control previo al envío ofrecen?
+  A1 (Payment):   Condiciones de pago estándar: T/T 30/70 — 30 % de anticipo por transferencia bancaria T/T para iniciar la producción y 70 % de saldo T/T antes del embarque tras el control previo al envío (otras condiciones de pago sujetas a contrato). Compartimos fotos de soldadura, pintura y verificación eléctrica sin carga antes del pago final (las pruebas de carga son un servicio opcional acordado por contrato) y aceptamos inspección de terceros (SGS/BV) en nuestra base de fabricación asociada en China.
+  Q5 (Warranty):  ¿Cuál es su política de garantía para los equipos?
+  A5 (Warranty):  El equipo completo cuenta con una garantía estándar de 12 meses (1 año) contra defectos de fabricación bajo operación nominal. Se excluyen piezas de desgaste normal (cables de acero, zapatas de freno, contactores, escobillas y sellos) y daños por mal uso, sobrecarga o mantenimiento inadecuado. El alcance exacto se rige por el contrato de compraventa firmado.
+  CD-MD Highlight #4 (no Ready-stock): Configuraciones estándar de exportación con plazo habitual de 7–15 días (según voltaje)
+
+[AR]
+  Q0 (Lead Time): ما مدة التصنيع المعتادة حسب نوع المعدة؟
+  A0 (Lead Time): تعتمد مدة التصنيع التقديرية على تعقيد المعدة: الونشات الكهربائية القياسية ومكونات الرافعات (مثل مجموعات عجلات DRS) خلال 7–15 يوماً؛ الرافعات أحادية العارضة والذراعية ومنصات المقص والونشات الكهربائية خلال 20–30 يوماً؛ الرافعات الجسرية والقنطرية مزدوجة العارضة المخصصة خلال 30–45 يوماً؛ ورافعات الحاويات RMG الثقيلة وقاذفات كمرات الجسور خلال 45–60+ يوماً. يُؤكد الجدول الزمني النهائي في الفاتورة المبدئية.
+  Q1 (Payment):   ما شروط الدفع وخطوات الفحص قبل الشحن؟
+  A1 (Payment):   شروط الدفع القياسية هي T/T 30/70: دفعة مقدمة 30% عبر تحويل بنكي T/T لبدء التصنيع، ورصيد 70% عبر T/T قبل الشحن بعد الفحص قبل الشحن (وتخضع شروط الدفع الأخرى للاتفاق التعاقدي). نشارك صور اللحام والطلاء والفحص الكهربائي بدون حمل قبل سداد الرصيد (اختبار الحمل خدمة اختيارية يُتفق عليها بموجب العقد)، ونرحب بمفتشي الطرف الثالث (مثل SGS/BV) في قاعدة التصنيع الشريكة في الصين.
+  Q5 (Warranty):  ما سياسة الضمان المعتمدة على المعدات؟
+  A5 (Warranty):  تشمل المعدة الكاملة ضماناً قياسياً لمدة 12 شهراً (سنة واحدة) ضد عيوب التصنيع ضمن ظروف التشغيل المقررة. لا يشمل الضمان قطع الاستهلاك العادي (الحبال السلكية، بطانات الفرامل، القواطع، الفرش الكربونية، الأختام) أو الأضرار الناتجة عن سوء الاستخدام أو التحميل الزائد أو الصيانة غير السليمة. وتخضع الشروط التفصيلية لعقد البيع الموقع.
+  CD-MD Highlight #4 (no Ready-stock): تكوينات تصدير قياسية بمدة تسليم تقديرية 7–15 يوماً (حسب الجهد الكهربائي)
+
+[RU]
+  Q0 (Lead Time): Каков ориентировочный срок изготовления по типам оборудования?
+  A0 (Lead Time): Ориентировочные сроки зависят от сложности оборудования: стандартные электротали и комплектующие (например, колёсные блоки DRS) — 7–15 дней; однобалочные и консольные краны, ножничные подъёмники и электролебёдки — 20–30 дней; двухбалочные мостовые и козловые краны на заказ — 30–45 дней; тяжёлые контейнерные краны RMG и мостовые балкоукладчики — 45–60+ дней. Точный график подтверждается в счёте-проформе.
+  Q1 (Payment):   Какие условия оплаты и этапы предгрузочной проверки вы предлагаете?
+  A1 (Payment):   Стандартные условия оплаты: T/T 30/70 — 30% предоплата банковским переводом T/T для запуска производства и 70% остаток по T/T перед отгрузкой после предгрузочной проверки (иные условия оплаты согласовываются по контракту). До оплаты остатка мы направляем фото сварки, окраски и проверки электрики на холостом ходу (испытания под нагрузкой — опциональная услуга по контракту) и приветствуем инспекцию третьей стороной (например, SGS/BV) на партнёрской производственной базе в Китае.
+  Q5 (Warranty):  Какая гарантия предоставляется на оборудование?
+  A5 (Warranty):  На комплектное оборудование предоставляется стандартная гарантия 12 месяцев (1 год) от производственных дефектов при номинальном режиме работы. Гарантия не распространяется на быстроизнашиваемые детали (канаты, тормозные накладки, контакторы, щётки, уплотнения) и повреждения из-за перегрузки, нарушений эксплуатации или ненадлежащего обслуживания. Точные условия закрепляются в подписанном контракте.
+  CD-MD Highlight #4 (no Ready-stock): Стандартные экспортные исполнения с ориентировочным сроком изготовления 7–15 дней (с учётом напряжения)
+
+[ZH-CN]
+  Q0 (Lead Time): 不同类型起重设备的常规交期是多久？
+  A0 (Lead Time): 参考交期按设备复杂度分档：标准电动葫芦与起重机配件（如 DRS 轮箱）7–15 天；单梁桥/门机、旋臂吊、剪叉平台与电动卷扬机 20–30 天；定制双梁桥式与门式起重机 30–45 天；大型定制 RMG 集装箱门机与架桥机 45–60+ 天。具体交期以正式形式发票（PI）确认为准。
+  Q1 (Payment):   标准付款方式与出厂前检查流程是什么？
+  A1 (Payment):   标准付款条件为电汇 T/T 30/70：30% T/T 定金启动生产，70% T/T 尾款在出厂前检查完成后、发货前付清（其他付款方式以合同约定为准）。发货前提供焊接、涂装及空载电气检查照片（负载测试为可选服务，按合同约定），并支持 SGS/BV 第三方赴合作制造基地检验。
+  Q5 (Warranty):  整机质保政策是什么？
+  A5 (Warranty):  整机提供 12 个月（1 年）标准质保，覆盖额定工况下的制造缺陷；不含正常易损件（钢丝绳、刹车片、接触器、碳刷、密封件等）以及因超载、人为违规操作或不当维保造成的损坏，具体质保范围以正式合同为准。
+  CD-MD Highlight #4 (no Ready-stock): 标准出口配置，参考交期 7–15 天（视当地电压规格而定）
+
+--- 4. CHANGED FILES ---
+  - src/data/commercial-terms.ts (NEW — single source of truth for T/T 30/70, 4-tier lead times, 29-product & 8-category maps, unified 12-month warranty across en/fr/es/ar/ru/zh-cn)
+  - src/views/ProductDetailView.astro (render Standard Commercial Terms Card + dynamic 5th FAQ item & FAQPage JSON-LD)
+  - src/views/CategoryView.astro (render Category Commercial Terms Strip with category lead-time range + T/T 30/70 + 12-month warranty)
+  - src/views/HomeView.astro (render Standard Commercial Terms Summary inside Inquiry section)
+  - src/data/qa.json (updated Q0 4-tier lead time, Q1 T/T 30/70 pre-shipment check, added Q5 12-month warranty)
+  - src/i18n/locales/en.json (updated qaItems[0], [1]; added qaItems[5] warranty)
+  - src/i18n/locales/fr.json (updated qaItems[0] with 4 numeric tiers, [1] T/T 30/70; added qaItems[5] warranty)
+  - src/i18n/locales/es.json (updated qaItems[0] with 4 numeric tiers, [1] T/T 30/70; added qaItems[5] warranty)
+  - src/i18n/locales/ar.json (removed duplicated copy in qaItems[0], added 4 numeric tiers, updated [1] T/T 30/70; added qaItems[5] warranty)
+  - src/i18n/locales/ru.json (removed duplicated copy in qaItems[0], added 4 numeric tiers, updated [1] T/T 30/70; added qaItems[5] warranty)
+  - src/i18n/locales/zh-cn.json (preview-only noindex parity: updated qaItems[0], [1]; added qaItems[5] warranty)
+  - src/data/products.json (replaced Ready-stock highlight on cd-md-wire-rope-electric-hoist-1-5-ton with honest Tier 1 7–15 day copy)
+  - src/i18n/data/{en,fr,es,ar,ru,zh-cn}.json (synced honest Tier 1 7–15 day highlight on cd-md-wire-rope-electric-hoist-1-5-ton)
+  - scripts/audit-site.mjs (added permanent Section 10 Commercial Terms Consistency Guard: 195 public pages parity + 0 conflicting payment/warranty/stock/factory-inspection terms across 270 HTML pages)
+
+--- 5. VALIDATOR GATE RESULTS (ALL EXIT=0) ---
+  * check_i18n: EXIT=0
+  * audit_site: EXIT=0
+  * validate_seo: EXIT=0
+  * audit_en_chinglish: EXIT=0
+  * audit-site Section 10 stdout:
+    === 10. COMMERCIAL TERMS CONSISTENCY GUARD (T/T 30/70, LEAD TIME TIERS, 12-MONTH WARRANTY) ===
+      Public 5-locale commercial parity checks (145 products + 40 categories + 5 homes + 5 contacts = 195 pages): fails = 0
+      Conflicting payment/warranty/stock/factory-inspection hits across 270 dist HTML pages: 0
+    
+    ALL AUDITS PASSED (0 errors).
+
+--- 6. LIVE PRODUCTION SPOT CHECKS (12/12 PASS) & INDEXNOW ---
+  * IndexNow: 220 URLs -> HTTP 200
+  * [PASS] en_tier1_cdmd | HTTP 200 | https://export.transhoists.com/products/cd-md-wire-rope-electric-hoist-1-5-ton/ | missing=[] | forbidden=[]
+  * [PASS] en_tier2_ld | HTTP 200 | https://export.transhoists.com/products/ld-single-girder-overhead-crane/ | missing=[] | forbidden=[]
+  * [PASS] es_tier3_dg_gantry | HTTP 200 | https://export.transhoists.com/es/products/double-girder-gantry-crane/ | missing=[] | forbidden=[]
+  * [PASS] ru_tier4_rmg | HTTP 200 | https://export.transhoists.com/ru/products/rmg-rail-mounted-container-gantry-crane/ | missing=[] | forbidden=[]
+  * [PASS] fr_cat_gantry | HTTP 200 | https://export.transhoists.com/fr/products/gantry-cranes/ | missing=[] | forbidden=[]
+  * [PASS] ar_contact_faq | HTTP 200 | https://export.transhoists.com/ar/contact/ | missing=[] | forbidden=[]
+  * [PASS] en_contact_faq | HTTP 200 | https://export.transhoists.com/contact/ | missing=[] | forbidden=[]
+  * [PASS] fr_contact_faq | HTTP 200 | https://export.transhoists.com/fr/contact/ | missing=[] | forbidden=[]
+  * [PASS] es_contact_faq | HTTP 200 | https://export.transhoists.com/es/contact/ | missing=[] | forbidden=[]
+  * [PASS] ru_contact_faq | HTTP 200 | https://export.transhoists.com/ru/contact/ | missing=[] | forbidden=[]
+  * [PASS] en_home | HTTP 200 | https://export.transhoists.com/ | missing=[] | forbidden=[]
+  * [PASS] zh_cn_preview_ld | HTTP 200 | https://export.transhoists.com/zh-cn/products/ld-single-girder-overhead-crane/ | missing=[] | forbidden=[]
+
+--- 7. LIVE SCREENSHOTS ---
+  * 06_shots/64_commercial_en_ld_product_desktop.jpg (1280x900) -> EN LD Product (Tier 2): T/T 30/70 + 20–30 days + 12 Months Warranty | https://export.transhoists.com/products/ld-single-girder-overhead-crane/
+  * 06_shots/65_commercial_ru_rmg_tier4_desktop.jpg (1280x900) -> RU RMG Product (Tier 4): T/T 30/70 + 45–60+ дней + 12 месяцев Warranty | https://export.transhoists.com/ru/products/rmg-rail-mounted-container-gantry-crane/
+  * 06_shots/66_commercial_fr_gantry_category_desktop.jpg (1280x900) -> FR Gantry Category Strip: T/T 30/70 + 20–60+ jours + 12 mois Warranty | https://export.transhoists.com/fr/products/gantry-cranes/
+  * 06_shots/67_commercial_ar_contact_faq_desktop.jpg (1280x960 (RTL)) -> AR RTL Contact FAQ: 4-tier Lead Time + T/T 30/70 + 12 شهراً Warranty | https://export.transhoists.com/ar/contact/
+  * 06_shots/68_commercial_ar_contact_faq_mobile.jpg (360x840 (RTL)) -> AR RTL 360px Mobile Contact FAQ: 0 horizontal overflow | https://export.transhoists.com/ar/contact/

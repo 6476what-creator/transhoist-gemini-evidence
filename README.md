@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://e2f36ecf.transhoist-export.pages.dev
+- **Snapshot URL**: https://e7b4a116.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -165,6 +165,20 @@
 | 96 | `06_shots/61_form_tc14_fr_validation_mobile_360.jpg` | 58.7 KB | **TC14 手机 360px**：`/fr/contact/` `equipment='A'` 拦截 + 法语报错（POSTs=0） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/61_form_tc14_fr_validation_mobile_360.jpg) | [live](https://export.transhoists.com/fr/contact/) |
 | 97 | `06_shots/62_form_tc15_ru_submit_desktop_1280.jpg` | 103.8 KB | **TC15 桌面 1280px**：`/ru/contact/` 俄语占位符 + Mock 提交跳 `/ru/thank-you/` | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/62_form_tc15_ru_submit_desktop_1280.jpg) | [live](https://export.transhoists.com/ru/contact/) |
 | 98 | `06_shots/63_form_tc15_ru_submit_mobile_360.jpg` | 115.8 KB | **TC15 手机 360px**：`/ru/contact/` 占位符无截断 + `/ru/thank-you/` 成功页 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/63_form_tc15_ru_submit_mobile_360.jpg) | [live](https://export.transhoists.com/ru/contact/) |
+| 99 | `23_TT_LEADTIME_WARRANTY.txt` | 13.5 KB | **TT 30/70 付款 + 四档交期（29/29 品）+ 统一 12 个月质保**冲突表/分档表/五语种原文/改动清单/实测日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/23_TT_LEADTIME_WARRANTY.txt) | [live](https://export.transhoists.com/contact/) |
+| 100 | `23_TT_LEADTIME_WARRANTY.json` | 18.0 KB | TT 30/70 + 四档交期 + 12 个月质保结构化 JSON（含 12/12 线上实测与 Section 10 守卫） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/23_TT_LEADTIME_WARRANTY.json) | [live](https://export.transhoists.com/contact/) |
+| 101 | `06_shots/64_commercial_en_ld_product_desktop.jpg` | 112.3 KB | EN LD 产品页（Tier 2）：T/T 30/70 + `20–30 days` + `12 Months` 质保商务条款卡 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/64_commercial_en_ld_product_desktop.jpg) | [live](https://export.transhoists.com/products/ld-single-girder-overhead-crane/) |
+| 102 | `06_shots/65_commercial_ru_rmg_tier4_desktop.jpg` | 122.0 KB | RU RMG 产品页（Tier 4）：T/T 30/70 + `45–60+ дней` + `12 месяцев` 质保商务条款卡 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/65_commercial_ru_rmg_tier4_desktop.jpg) | [live](https://export.transhoists.com/ru/products/rmg-rail-mounted-container-gantry-crane/) |
+| 103 | `06_shots/66_commercial_fr_gantry_category_desktop.jpg` | 142.4 KB | FR 门机分类页商务条款条：T/T 30/70 + `20–60+ jours` + `12 mois` | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/66_commercial_fr_gantry_category_desktop.jpg) | [live](https://export.transhoists.com/fr/products/gantry-cranes/) |
+| 104 | `06_shots/67_commercial_ar_contact_faq_desktop.jpg` | 122.3 KB | AR RTL 联系页 FAQ 桌面截图（四档交期 + T/T 30/70 + `12 شهراً` 质保） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/67_commercial_ar_contact_faq_desktop.jpg) | [live](https://export.transhoists.com/ar/contact/) |
+| 105 | `06_shots/68_commercial_ar_contact_faq_mobile.jpg` | 141.7 KB | AR RTL 联系页 FAQ 360px 手机截图（0 溢出，排版清晰） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/68_commercial_ar_contact_faq_mobile.jpg) | [live](https://export.transhoists.com/ar/contact/) |
+
+## Unified Commercial Terms — T/T 30/70 + 4-Tier Lead Time + 12-Month Warranty (Snapshot `e7b4a116`)
+- **Single Source of Truth (`src/data/commercial-terms.ts`)**: Shared across Home, 8 Category pages, all 29 Product pages (+ `FAQPage` JSON-LD), and Contact FAQ (`6` Q&As) in all 5 public locales (`en`/`fr`/`es`/`ar`/`ru`) + preview `zh-cn`.
+- **Payment Terms**: Unified **T/T 30/70** (`30% T/T deposit by wire transfer to start production, 70% T/T balance before shipment after pre-shipment check; other payment terms subject to contract`).
+- **Lead Time (4 Conservative Tiers, `29/29` Products)**: `7–15 days` (10 hoists/parts) · `20–30 days` (11 single-girder/jib/lifts/winches) · `30–45 days` (6 double-girder/gantry) · `45–60+ days` (2 heavy custom RMG/beam launchers). Removed `"Ready-stock"` overstatement on `cd-md-wire-rope-electric-hoist-1-5-ton`.
+- **Standard Warranty**: Unified **12 Months (1 Year)** on complete equipment against manufacturing defects under rated operation (wear parts & misuse/overloading excluded; governed by sales contract).
+- **Permanent Guard (`audit-site.mjs` Section 10)**: `195/195` public 5-locale pages parity PASS, `0` conflicting payment/warranty/stock/factory-inspection hits across `270` marketing HTML pages; IndexNow `220` URLs `HTTP 200`; `12/12` live spot checks PASS (`23_TT_LEADTIME_WARRANTY.{txt,json}`).
 
 ## TC13–TC15 High-Clarity Direct-Read Evidence Links (Desktop 1280px + Mobile 360px)
 - **TC13 (Duplicate-Submit Prevention · 3 clicks → disabled `Sending...` → `POSTs=1` → `/thank-you/`)**:
@@ -263,3 +277,10 @@
 ![TC14 FR Validation Mobile 360](06_shots/61_form_tc14_fr_validation_mobile_360.jpg)
 ![TC15 RU Submit Desktop](06_shots/62_form_tc15_ru_submit_desktop_1280.jpg)
 ![TC15 RU Submit Mobile 360](06_shots/63_form_tc15_ru_submit_mobile_360.jpg)
+
+### Unified Commercial Terms (T/T 30/70 · 4-Tier Lead Time · 12-Month Warranty)
+![EN LD Product Commercial Terms](06_shots/64_commercial_en_ld_product_desktop.jpg)
+![RU RMG Tier 4 Commercial Terms](06_shots/65_commercial_ru_rmg_tier4_desktop.jpg)
+![FR Gantry Category Strip](06_shots/66_commercial_fr_gantry_category_desktop.jpg)
+![AR RTL Contact FAQ Desktop](06_shots/67_commercial_ar_contact_faq_desktop.jpg)
+![AR RTL Contact FAQ Mobile](06_shots/68_commercial_ar_contact_faq_mobile.jpg)

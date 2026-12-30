@@ -1,0 +1,384 @@
+{
+  "timestamp": "2026-12-30 14:33:13 +08:00",
+  "production_url": "https://export.transhoists.com",
+  "snapshot_url": "https://e7b4a116.transhoist-export.pages.dev",
+  "legacy_apex": {
+    "url": "https://transhoists.com/",
+    "status_line": "HTTP/1.1 200 OK",
+    "server": "Server: nginx"
+  },
+  "locked_rules": {
+    "payment": "T/T 30/70 (30% T/T deposit by wire transfer to start production, 70% T/T balance before shipment after pre-shipment check; other payment terms subject to contract)",
+    "warranty": "12 Months (1 Year) unified across all 5 public locales + zh-cn on complete equipment against manufacturing defects under rated operation; excludes normal wear parts & damage from misuse/overloading/improper maintenance; exact scope governed by sales contract",
+    "lead_time_tiers": "4 conservative tiers by product complexity (7–15 / 20–30 / 30–45 / 45–60+ days; 10 + 11 + 6 + 2 = 29 products, 100% explicit map)"
+  },
+  "conflicts_resolved": [
+    {
+      "id": "C1",
+      "area": "Lead Time (contact.qaItems[0] & src/data/qa.json)",
+      "before": "EN/ES/ZH-CN listed only 3 ranges (7-15 / 20-30 / 30-45 days), omitting heavy custom RMG & beam launchers (45-60+ days) and jib/winch/lift categories; FR had zero numeric day ranges; AR & RU had zero numeric day ranges and duplicated payment/inspection copy from qaItems[1].",
+      "after": "Unified 4-tier conservative schedule across all 5 public locales (en/fr/es/ar/ru) + zh-cn + qa.json: Tier 1 Hoists & Parts 7–15 days, Tier 2 Single-Girder/Jib/Lifts/Winches 20–30 days, Tier 3 Custom Double-Girder & Gantry 30–45 days, Tier 4 Heavy Custom RMG & Beam Launchers 45–60+ days (confirmed in PI)."
+    },
+    {
+      "id": "C2",
+      "area": "Payment Terms (contact.qaItems[1] & Product/Category/Home Views)",
+      "before": "EN qaItems[1] still used legacy 'after factory inspection' wording (instead of 'after pre-shipment check') and omitted 'other payment terms subject to contract'; payment terms were absent from all 29 product pages, 8 category pages, and Home.",
+      "after": "Unified T/T 30/70 (30% T/T deposit by wire transfer to start production, 70% T/T balance before shipment after pre-shipment check; other payment terms subject to contract) from single source src/data/commercial-terms.ts across all 5 public locales + zh-cn on Home, 8 Categories, 29 Products (+ FAQPage JSON-LD), and Contact FAQ."
+    },
+    {
+      "id": "C3",
+      "area": "Warranty Policy (Site-Wide Gap -> Boss Final 12-Month Standard)",
+      "before": "Zero warranty clause existed anywhere across all 5 locales, 29 product pages, 8 category pages, Home, or Contact FAQ.",
+      "after": "Unified 12-month (1-year) standard complete-equipment warranty against manufacturing defects under rated operating conditions across all 5 public locales + zh-cn (explicitly excluding normal wear parts & misuse/overloading/improper maintenance; exact scope governed by signed sales contract). Added contact.qaItems[5] + Product Commercial Terms Card + Product FAQ #5 + Category Strip + Home Summary."
+    },
+    {
+      "id": "C4",
+      "area": "Overstated Ready-Stock Claim (cd-md-wire-rope-electric-hoist-1-5-ton)",
+      "before": "src/data/products.json:982 & src/i18n/data/{en,fr,es,zh-cn}.json:690 claimed 'Ready-stock configurations' / 'disponibles en stock' / 'en stock' / '备有现货'.",
+      "after": "Replaced across products.json and all 6 data locales with honest Tier-1 export wording ('Standardized export configurations with typical 7–15 day lead time (subject to voltage specs)')."
+    }
+  ],
+  "tiers_29_products": [
+    {
+      "tier_id": "hoists_parts",
+      "days": "7–15 days",
+      "count": 10,
+      "scope_en": "Standard electric hoists & crane components",
+      "warranty": "12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract)",
+      "payment": "T/T 30/70",
+      "products": [
+        "europe-standard-wire-rope-electric-hoist-single-girder",
+        "fem-standard-wire-rope-electric-hoist-double-girder",
+        "cd-md-wire-rope-electric-hoist-10-ton",
+        "cd-md-wire-rope-electric-hoist-1-5-ton",
+        "hc-hm-wire-rope-electric-hoist-20-32-ton",
+        "electric-chain-hoist-1-10-ton",
+        "drs-wheel-block-system",
+        "forged-crane-wheels",
+        "crane-wire-rope-drum",
+        "seamless-conductor-bar"
+      ]
+    },
+    {
+      "tier_id": "single_girder_light",
+      "days": "20–30 days",
+      "count": 11,
+      "scope_en": "Single-girder cranes, jib cranes, scissor lifts & electric winches",
+      "warranty": "12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract)",
+      "payment": "T/T 30/70",
+      "products": [
+        "ld-single-girder-overhead-crane",
+        "europe-standard-single-girder-overhead-crane",
+        "europe-standard-single-girder-gantry-crane",
+        "mobile-portable-gantry-crane",
+        "adjustable-height-aluminum-gantry-crane",
+        "floor-mounted-heavy-duty-jib-crane",
+        "free-standing-360-degree-jib-crane",
+        "bx-wall-mounted-jib-crane",
+        "mobile-scissor-lift-platform",
+        "self-propelled-scissor-lift-platform",
+        "slow-speed-electric-winch"
+      ]
+    },
+    {
+      "tier_id": "double_girder_gantry",
+      "days": "30–45 days",
+      "count": 6,
+      "scope_en": "Custom double-girder overhead & gantry cranes",
+      "warranty": "12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract)",
+      "payment": "T/T 30/70",
+      "products": [
+        "europe-standard-double-girder-overhead-crane",
+        "double-girder-open-winch-overhead-crane",
+        "iso-a3-double-girder-overhead-crane-hoist",
+        "double-girder-gantry-crane",
+        "double-girder-gantry-crane-without-overhang",
+        "portable-container-gantry-crane"
+      ]
+    },
+    {
+      "tier_id": "heavy_custom_project",
+      "days": "45–60+ days",
+      "count": 2,
+      "scope_en": "Heavy-duty custom RMG container gantries & bridge beam launchers",
+      "warranty": "12 Months (1 Year) Complete Equipment (wear parts & misuse excluded; per contract)",
+      "payment": "T/T 30/70",
+      "products": [
+        "rmg-rail-mounted-container-gantry-crane",
+        "truss-double-girder-beam-launcher"
+      ]
+    }
+  ],
+  "verbatim_locales": {
+    "en": {
+      "qa_lead_time": {
+        "q": "What is the typical production lead time by equipment type?",
+        "a": "Typical lead times depend on equipment complexity: standard electric hoists and crane components (such as DRS wheel blocks) ship in 7–15 days; single-girder cranes, jib cranes, scissor lifts, and electric winches take 20–30 days; custom double-girder overhead and gantry cranes take 30–45 days; and heavy custom RMG container gantries or bridge beam launchers take 45–60+ days. Exact delivery schedules are confirmed in your proforma invoice."
+      },
+      "qa_payment": {
+        "q": "What payment terms and pre-shipment check steps do you offer?",
+        "a": "Standard payment terms are T/T 30/70: 30% T/T deposit by wire transfer to start production and 70% T/T balance before shipment after pre-shipment check (other payment terms subject to contract). We share welding, painting, and no-load electrical check photos prior to balance payment (load testing is an optional service agreed by contract), and welcome third-party inspectors (e.g., SGS/BV) at our partner manufacturing base in China."
+      },
+      "qa_warranty": {
+        "q": "What is your equipment warranty policy?",
+        "a": "Complete equipment carries a 12-month (1-year) standard warranty against manufacturing defects under rated operating conditions. Normal wear parts (such as wire ropes, brake linings, contactors, carbon brushes, and seals) and damage caused by misuse, overloading, or improper maintenance are excluded. Exact warranty terms are governed by the signed sales contract."
+      },
+      "cdmd_highlight_4": "Standardized export configurations with typical 7–15 day lead time (subject to voltage specs)"
+    },
+    "fr": {
+      "qa_lead_time": {
+        "q": "Quel est le délai de production habituel selon le type d'équipement ?",
+        "a": "Les délais types dépendent de la complexité de l'équipement : 7–15 jours pour les palans électriques standard et composants (blocs-roues DRS, etc.) ; 20–30 jours pour les grues monopoutres, potences, nacelles ciseaux et treuils électriques ; 30–45 jours pour les ponts roulants bipoutres et portiques sur mesure ; et 45–60+ jours pour les portiques porte-conteneurs RMG lourds ou lanceurs de poutres. Le délai définitif est confirmé dans votre facture proforma."
+      },
+      "qa_payment": {
+        "q": "Quelles sont vos conditions de paiement et étapes de contrôle avant expédition ?",
+        "a": "Conditions de paiement standard : T/T 30/70 — 30 % d'acompte par virement bancaire T/T pour lancer la production et 70 % de solde par T/T avant expédition après contrôle avant expédition (autres modalités de paiement soumises au contrat). Nous transmettons les photos de soudage, peinture et contrôle électrique à vide avant le solde (les essais en charge sont un service optionnel convenu par contrat) et accueillons les inspecteurs tiers (ex. SGS/BV) à notre base de production partenaire en Chine."
+      },
+      "qa_warranty": {
+        "q": "Quelle est votre politique de garantie sur les équipements ?",
+        "a": "L'équipement complet bénéficie d'une garantie standard de 12 mois (1 an) contre les défauts de fabrication en utilisation nominale. Les pièces d'usure courante (câbles, garnitures de frein, contacteurs, balais carbone, joints) ainsi que les dommages dus à une mauvaise utilisation, surcharge ou entretien inadapté sont exclus. Les modalités exactes sont régies par le contrat de vente signé."
+      },
+      "cdmd_highlight_4": "Configurations export standardisées avec délai type de 7–15 jours (selon tension locale)"
+    },
+    "es": {
+      "qa_lead_time": {
+        "q": "¿Cuál es el plazo de producción habitual según el tipo de equipo?",
+        "a": "Los plazos habituales dependen de la complejidad del equipo: polipastos eléctricos estándar y componentes (como bloques DRS) en 7–15 días; grúas monorraíl, plumas giratorias, plataformas tijera y cabrestantes eléctricos en 20–30 días; puentes grúa birraíl y grúas pórtico a medida en 30–45 días; y pórticos RMG pesados o lanzadoras de vigas en 45–60+ días. El plazo exacto se confirma en la factura proforma."
+      },
+      "qa_payment": {
+        "q": "¿Qué condiciones de pago y control previo al envío ofrecen?",
+        "a": "Condiciones de pago estándar: T/T 30/70 — 30 % de anticipo por transferencia bancaria T/T para iniciar la producción y 70 % de saldo T/T antes del embarque tras el control previo al envío (otras condiciones de pago sujetas a contrato). Compartimos fotos de soldadura, pintura y verificación eléctrica sin carga antes del pago final (las pruebas de carga son un servicio opcional acordado por contrato) y aceptamos inspección de terceros (SGS/BV) en nuestra base de fabricación asociada en China."
+      },
+      "qa_warranty": {
+        "q": "¿Cuál es su política de garantía para los equipos?",
+        "a": "El equipo completo cuenta con una garantía estándar de 12 meses (1 año) contra defectos de fabricación bajo operación nominal. Se excluyen piezas de desgaste normal (cables de acero, zapatas de freno, contactores, escobillas y sellos) y daños por mal uso, sobrecarga o mantenimiento inadecuado. El alcance exacto se rige por el contrato de compraventa firmado."
+      },
+      "cdmd_highlight_4": "Configuraciones estándar de exportación con plazo habitual de 7–15 días (según voltaje)"
+    },
+    "ar": {
+      "qa_lead_time": {
+        "q": "ما مدة التصنيع المعتادة حسب نوع المعدة؟",
+        "a": "تعتمد مدة التصنيع التقديرية على تعقيد المعدة: الونشات الكهربائية القياسية ومكونات الرافعات (مثل مجموعات عجلات DRS) خلال 7–15 يوماً؛ الرافعات أحادية العارضة والذراعية ومنصات المقص والونشات الكهربائية خلال 20–30 يوماً؛ الرافعات الجسرية والقنطرية مزدوجة العارضة المخصصة خلال 30–45 يوماً؛ ورافعات الحاويات RMG الثقيلة وقاذفات كمرات الجسور خلال 45–60+ يوماً. يُؤكد الجدول الزمني النهائي في الفاتورة المبدئية."
+      },
+      "qa_payment": {
+        "q": "ما شروط الدفع وخطوات الفحص قبل الشحن؟",
+        "a": "شروط الدفع القياسية هي T/T 30/70: دفعة مقدمة 30% عبر تحويل بنكي T/T لبدء التصنيع، ورصيد 70% عبر T/T قبل الشحن بعد الفحص قبل الشحن (وتخضع شروط الدفع الأخرى للاتفاق التعاقدي). نشارك صور اللحام والطلاء والفحص الكهربائي بدون حمل قبل سداد الرصيد (اختبار الحمل خدمة اختيارية يُتفق عليها بموجب العقد)، ونرحب بمفتشي الطرف الثالث (مثل SGS/BV) في قاعدة التصنيع الشريكة في الصين."
+      },
+      "qa_warranty": {
+        "q": "ما سياسة الضمان المعتمدة على المعدات؟",
+        "a": "تشمل المعدة الكاملة ضماناً قياسياً لمدة 12 شهراً (سنة واحدة) ضد عيوب التصنيع ضمن ظروف التشغيل المقررة. لا يشمل الضمان قطع الاستهلاك العادي (الحبال السلكية، بطانات الفرامل، القواطع، الفرش الكربونية، الأختام) أو الأضرار الناتجة عن سوء الاستخدام أو التحميل الزائد أو الصيانة غير السليمة. وتخضع الشروط التفصيلية لعقد البيع الموقع."
+      },
+      "cdmd_highlight_4": "تكوينات تصدير قياسية بمدة تسليم تقديرية 7–15 يوماً (حسب الجهد الكهربائي)"
+    },
+    "ru": {
+      "qa_lead_time": {
+        "q": "Каков ориентировочный срок изготовления по типам оборудования?",
+        "a": "Ориентировочные сроки зависят от сложности оборудования: стандартные электротали и комплектующие (например, колёсные блоки DRS) — 7–15 дней; однобалочные и консольные краны, ножничные подъёмники и электролебёдки — 20–30 дней; двухбалочные мостовые и козловые краны на заказ — 30–45 дней; тяжёлые контейнерные краны RMG и мостовые балкоукладчики — 45–60+ дней. Точный график подтверждается в счёте-проформе."
+      },
+      "qa_payment": {
+        "q": "Какие условия оплаты и этапы предгрузочной проверки вы предлагаете?",
+        "a": "Стандартные условия оплаты: T/T 30/70 — 30% предоплата банковским переводом T/T для запуска производства и 70% остаток по T/T перед отгрузкой после предгрузочной проверки (иные условия оплаты согласовываются по контракту). До оплаты остатка мы направляем фото сварки, окраски и проверки электрики на холостом ходу (испытания под нагрузкой — опциональная услуга по контракту) и приветствуем инспекцию третьей стороной (например, SGS/BV) на партнёрской производственной базе в Китае."
+      },
+      "qa_warranty": {
+        "q": "Какая гарантия предоставляется на оборудование?",
+        "a": "На комплектное оборудование предоставляется стандартная гарантия 12 месяцев (1 год) от производственных дефектов при номинальном режиме работы. Гарантия не распространяется на быстроизнашиваемые детали (канаты, тормозные накладки, контакторы, щётки, уплотнения) и повреждения из-за перегрузки, нарушений эксплуатации или ненадлежащего обслуживания. Точные условия закрепляются в подписанном контракте."
+      },
+      "cdmd_highlight_4": "Стандартные экспортные исполнения с ориентировочным сроком изготовления 7–15 дней (с учётом напряжения)"
+    },
+    "zh-cn": {
+      "qa_lead_time": {
+        "q": "不同类型起重设备的常规交期是多久？",
+        "a": "参考交期按设备复杂度分档：标准电动葫芦与起重机配件（如 DRS 轮箱）7–15 天；单梁桥/门机、旋臂吊、剪叉平台与电动卷扬机 20–30 天；定制双梁桥式与门式起重机 30–45 天；大型定制 RMG 集装箱门机与架桥机 45–60+ 天。具体交期以正式形式发票（PI）确认为准。"
+      },
+      "qa_payment": {
+        "q": "标准付款方式与出厂前检查流程是什么？",
+        "a": "标准付款条件为电汇 T/T 30/70：30% T/T 定金启动生产，70% T/T 尾款在出厂前检查完成后、发货前付清（其他付款方式以合同约定为准）。发货前提供焊接、涂装及空载电气检查照片（负载测试为可选服务，按合同约定），并支持 SGS/BV 第三方赴合作制造基地检验。"
+      },
+      "qa_warranty": {
+        "q": "整机质保政策是什么？",
+        "a": "整机提供 12 个月（1 年）标准质保，覆盖额定工况下的制造缺陷；不含正常易损件（钢丝绳、刹车片、接触器、碳刷、密封件等）以及因超载、人为违规操作或不当维保造成的损坏，具体质保范围以正式合同为准。"
+      },
+      "cdmd_highlight_4": "标准出口配置，参考交期 7–15 天（视当地电压规格而定）"
+    }
+  },
+  "changed_files": [
+    "src/data/commercial-terms.ts (NEW — single source of truth for T/T 30/70, 4-tier lead times, 29-product & 8-category maps, unified 12-month warranty across en/fr/es/ar/ru/zh-cn)",
+    "src/views/ProductDetailView.astro (render Standard Commercial Terms Card + dynamic 5th FAQ item & FAQPage JSON-LD)",
+    "src/views/CategoryView.astro (render Category Commercial Terms Strip with category lead-time range + T/T 30/70 + 12-month warranty)",
+    "src/views/HomeView.astro (render Standard Commercial Terms Summary inside Inquiry section)",
+    "src/data/qa.json (updated Q0 4-tier lead time, Q1 T/T 30/70 pre-shipment check, added Q5 12-month warranty)",
+    "src/i18n/locales/en.json (updated qaItems[0], [1]; added qaItems[5] warranty)",
+    "src/i18n/locales/fr.json (updated qaItems[0] with 4 numeric tiers, [1] T/T 30/70; added qaItems[5] warranty)",
+    "src/i18n/locales/es.json (updated qaItems[0] with 4 numeric tiers, [1] T/T 30/70; added qaItems[5] warranty)",
+    "src/i18n/locales/ar.json (removed duplicated copy in qaItems[0], added 4 numeric tiers, updated [1] T/T 30/70; added qaItems[5] warranty)",
+    "src/i18n/locales/ru.json (removed duplicated copy in qaItems[0], added 4 numeric tiers, updated [1] T/T 30/70; added qaItems[5] warranty)",
+    "src/i18n/locales/zh-cn.json (preview-only noindex parity: updated qaItems[0], [1]; added qaItems[5] warranty)",
+    "src/data/products.json (replaced Ready-stock highlight on cd-md-wire-rope-electric-hoist-1-5-ton with honest Tier 1 7–15 day copy)",
+    "src/i18n/data/{en,fr,es,ar,ru,zh-cn}.json (synced honest Tier 1 7–15 day highlight on cd-md-wire-rope-electric-hoist-1-5-ton)",
+    "scripts/audit-site.mjs (added permanent Section 10 Commercial Terms Consistency Guard: 195 public pages parity + 0 conflicting payment/warranty/stock/factory-inspection terms across 270 HTML pages)"
+  ],
+  "validators_exit_codes": {
+    "check_i18n": 0,
+    "audit_site": 0,
+    "validate_seo": 0,
+    "audit_en_chinglish": 0
+  },
+  "live_spot_checks": [
+    {
+      "name": "en_tier1_cdmd",
+      "url": "https://export.transhoists.com/products/cd-md-wire-rope-electric-hoist-1-5-ton/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "en_tier2_ld",
+      "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "es_tier3_dg_gantry",
+      "url": "https://export.transhoists.com/es/products/double-girder-gantry-crane/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "ru_tier4_rmg",
+      "url": "https://export.transhoists.com/ru/products/rmg-rail-mounted-container-gantry-crane/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "fr_cat_gantry",
+      "url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "ar_contact_faq",
+      "url": "https://export.transhoists.com/ar/contact/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "en_contact_faq",
+      "url": "https://export.transhoists.com/contact/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "fr_contact_faq",
+      "url": "https://export.transhoists.com/fr/contact/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "es_contact_faq",
+      "url": "https://export.transhoists.com/es/contact/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "ru_contact_faq",
+      "url": "https://export.transhoists.com/ru/contact/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "en_home",
+      "url": "https://export.transhoists.com/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    },
+    {
+      "name": "zh_cn_preview_ld",
+      "url": "https://export.transhoists.com/zh-cn/products/ld-single-girder-overhead-crane/",
+      "status": 200,
+      "cache_control": "public, max-age=0, no-cache, must-revalidate",
+      "x_robots_tag": "noindex, nofollow",
+      "missing": [],
+      "forbidden_found": [],
+      "pass": true
+    }
+  ],
+  "indexnow": {
+    "urls_submitted": 220,
+    "http_status": 200
+  },
+  "screenshots": [
+    {
+      "file": "06_shots/64_commercial_en_ld_product_desktop.jpg",
+      "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "viewport": "1280x900",
+      "shows": "EN LD Product (Tier 2): T/T 30/70 + 20–30 days + 12 Months Warranty"
+    },
+    {
+      "file": "06_shots/65_commercial_ru_rmg_tier4_desktop.jpg",
+      "url": "https://export.transhoists.com/ru/products/rmg-rail-mounted-container-gantry-crane/",
+      "viewport": "1280x900",
+      "shows": "RU RMG Product (Tier 4): T/T 30/70 + 45–60+ дней + 12 месяцев Warranty"
+    },
+    {
+      "file": "06_shots/66_commercial_fr_gantry_category_desktop.jpg",
+      "url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "viewport": "1280x900",
+      "shows": "FR Gantry Category Strip: T/T 30/70 + 20–60+ jours + 12 mois Warranty"
+    },
+    {
+      "file": "06_shots/67_commercial_ar_contact_faq_desktop.jpg",
+      "url": "https://export.transhoists.com/ar/contact/",
+      "viewport": "1280x960 (RTL)",
+      "shows": "AR RTL Contact FAQ: 4-tier Lead Time + T/T 30/70 + 12 شهراً Warranty"
+    },
+    {
+      "file": "06_shots/68_commercial_ar_contact_faq_mobile.jpg",
+      "url": "https://export.transhoists.com/ar/contact/",
+      "viewport": "360x840 (RTL)",
+      "shows": "AR RTL 360px Mobile Contact FAQ: 0 horizontal overflow"
+    }
+  ]
+}

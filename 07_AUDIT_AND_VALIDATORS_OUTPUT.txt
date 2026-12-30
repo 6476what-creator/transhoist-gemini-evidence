@@ -1,22 +1,11 @@
-============================================================
-GATE: 1. check-i18n
-CMD:  npm run check-i18n
-============================================================
+=== TRANSHOIST EXPORT — ALL 4 LOCAL VALIDATORS (PUBLIC_ALLOW_INDEXING=true) ===
+Timestamp: 2026-12-30 14:33:13 +08:00
+Snapshot: https://e7b4a116.transhoist-export.pages.dev
 
-> transhoist-export-site@1.0.0 check-i18n
-> node scripts/check-i18n.mjs
+--- 1. node scripts/check-i18n.mjs (EXIT=0) ---
+[check-i18n] OK: 5/4 active UI locales + 5/4 active static data packs (29 products, 8 catalogs, 6 Q&As) strict PASS; CMS collections: 35 deliveries, 9 certificates (0 pending 3-locale translation).
 
-[check-i18n] OK: 5/4 active UI locales + 5/4 active static data packs (29 products, 8 catalogs, 5 Q&As) strict PASS; CMS collections: 35 deliveries, 9 certificates (0 pending 3-locale translation).
-[EXIT_CODE=0]
-
-============================================================
-GATE: 2. audit-site
-CMD:  npm run audit
-============================================================
-
-> transhoist-export-site@1.0.0 audit
-> node scripts/audit-site.mjs
-
+--- 2. node scripts/audit-site.mjs (Sections 1-10 incl. Commercial Terms Guard) (EXIT=0) ---
 === 1. FORBIDDEN STRING AUDIT ===
   "1352371": 0 match(es)
   "1993973": 0 match(es)
@@ -49,11 +38,11 @@ CMD:  npm run audit
   Checked 277 pages -> Broken internal links/assets: 0
 
 === 4. DIST SIZE BREAKDOWN ===
-  dist/ total:      93.34 MB
+  dist/ total:      94.23 MB
   dist/_astro/:     0.22 MB
   dist/images/:     20.61 MB
   dist/downloads/:  16.44 MB
-  dist/**/*.html:   55.53 MB (277 pages)
+  dist/**/*.html:   56.41 MB (277 pages)
 
 === 5. GLOBAL TONNAGE CAP CHECK ===
   Checked 32 open-scope targets -> Hardcoded global range hits: 0
@@ -86,17 +75,13 @@ CMD:  npm run audit
   Checked 285 dist HTML/sitemap files -> Double-locale-prefix hits: 0
   Header client data-locale-prefixes parity (5 homes): OK
 
+=== 10. COMMERCIAL TERMS CONSISTENCY GUARD (T/T 30/70, LEAD TIME TIERS, 12-MONTH WARRANTY) ===
+  Public 5-locale commercial parity checks (145 products + 40 categories + 5 homes + 5 contacts = 195 pages): fails = 0
+  Conflicting payment/warranty/stock/factory-inspection hits across 270 dist HTML pages: 0
+
 ALL AUDITS PASSED (0 errors).
-[EXIT_CODE=0]
 
-============================================================
-GATE: 3. validate-seo
-CMD:  npm run validate-seo
-============================================================
-
-> transhoist-export-site@1.0.0 validate-seo
-> node scripts/validate-seo.mjs
-
+--- 3. node scripts/validate-seo.mjs (EXIT=0) ---
 === SEO VALIDATOR SUMMARY ===
 {
   "totalHtmlScanned": 277,
@@ -166,17 +151,11 @@ CMD:  npm run validate-seo
   }
 }
 ALL CANONICAL / HREFLANG / LINK / SITEMAP CHECKS PASSED (0 errors).
-[EXIT_CODE=0]
 
-============================================================
-GATE: 4. audit-en-chinglish
-CMD:  node scripts/audit-en-chinglish.mjs
-============================================================
+--- 4. node scripts/audit-en-chinglish.mjs (EXIT=0) ---
 === EN CHINGLISH & AMERICAN ENGLISH AUDIT ===
 Rules active: 77
 EN source files scanned: 7
 EN dist HTML pages scanned: 46
 Total hits: 0
 ALL EN SOURCE & DIST CHECKS PASSED (0 Chinglish hits).
-[EXIT_CODE=0]
-

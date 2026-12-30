@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://e2f36ecf.transhoist-export.pages.dev
+Snapshot URL: https://e7b4a116.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -210,3 +210,23 @@ Date: 2026-12-30
   * Desktop 1280px (2-step placeholder+success): https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/62_form_tc15_ru_submit_desktop_1280.jpg
   * Mobile 360px (2-step placeholder+success):   https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/63_form_tc15_ru_submit_mobile_360.jpg
 - Updated Log: 15_FORM_TEST_LOG.txt / 15_FORM_TEST_LOG.json (15/15 PASS, 15/15 1:1 screenshots + TC13–TC15 Desktop/Mobile pairs).
+
+[UNIFIED COMMERCIAL TERMS — T/T 30/70 + 4-TIER LEAD TIME + 12-MONTH WARRANTY (Snapshot e7b4a116)]
+- Single Source of Truth: src/data/commercial-terms.ts wired into HomeView, CategoryView (8 categories), ProductDetailView (29 products + FAQPage JSON-LD), and synced across src/data/qa.json + all 6 locales (en/fr/es/ar/ru + preview zh-cn).
+- Payment Terms (Unified 5 Locales + zh-cn): T/T 30/70 — 30% T/T deposit by wire transfer to start production, 70% T/T balance before shipment after pre-shipment check (other payment terms subject to contract). Removed legacy 'after factory inspection' in EN qaItems[1].
+- Lead Time (4 Conservative Tiers, 29/29 Products Mapped):
+  * Tier 1 hoists_parts (7–15 days, 10 products): 6 electric hoists + 4 crane accessories.
+  * Tier 2 single_girder_light (20–30 days, 11 products): 5 single-girder/mobile/aluminum cranes + 3 jib cranes + 2 scissor lifts + 1 electric winch.
+  * Tier 3 double_girder_gantry (30–45 days, 6 products): 3 double-girder overhead cranes + 3 double-girder/container gantry cranes.
+  * Tier 4 heavy_custom_project (45–60+ days, 2 products): rmg-rail-mounted-container-gantry-crane + truss-double-girder-beam-launcher.
+- Standard Warranty (Boss Final Unified 12-Month Standard): 12-month (1-year) complete equipment warranty against manufacturing defects under rated operating conditions; excludes normal wear parts (wire ropes, brake linings, contactors, carbon brushes, seals) & damage from misuse/overloading/improper maintenance; exact scope governed by sales contract. Added Contact qaItems[5] + Product FAQ #5 + Commercial Terms Cards.
+- Overstatement Removed: Replaced 'Ready-stock' / 'en stock' / '备有现货' on cd-md-wire-rope-electric-hoist-1-5-ton across products.json & all 6 data locales with honest Tier-1 (7–15 day) export phrasing.
+- Permanent Anti-Regression Guard (scripts/audit-site.mjs Section 10): 195/195 public 5-locale pages commercial parity PASS (145 products + 40 categories + 5 homes + 5 contacts); 0 conflicting payment/warranty/stock/factory-inspection hits across 270 marketing HTML pages.
+- Gates & Live Deploy: check-i18n / astro build / audit-site / validate-seo / audit-en-chinglish ALL EXIT=0 -> deployed https://e7b4a116.transhoist-export.pages.dev -> IndexNow 220 URLs HTTP 200 -> 12/12 live spot checks PASS -> legacy apex transhoists.com HTTP 200 untouched.
+- Verbatim Evidence & Screenshots:
+  * 23_TT_LEADTIME_WARRANTY.txt / 23_TT_LEADTIME_WARRANTY.json
+  * 06_shots/64_commercial_en_ld_product_desktop.jpg (EN LD Tier 2: 20–30d + T/T 30/70 + 12 Months)
+  * 06_shots/65_commercial_ru_rmg_tier4_desktop.jpg (RU RMG Tier 4: 45–60+d + T/T 30/70 + 12 месяцев)
+  * 06_shots/66_commercial_fr_gantry_category_desktop.jpg (FR Gantry Category Strip: 20–60+j + T/T 30/70 + 12 mois)
+  * 06_shots/67_commercial_ar_contact_faq_desktop.jpg (AR RTL Contact FAQ: 4 Tiers + T/T 30/70 + 12 شهراً)
+  * 06_shots/68_commercial_ar_contact_faq_mobile.jpg (AR RTL 360px Mobile Contact FAQ, 0 overflow)
