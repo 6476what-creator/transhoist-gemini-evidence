@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://b39878bc.transhoist-export.pages.dev
+- **Snapshot URL**: https://c4261449.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -139,6 +139,17 @@
 - **EAC / SASO / NOM Audit (`20_EAC_SASO_NOM_SCAN.{txt,json}`)**: `0/0` certification claim hits across `150` src files, `225` public 5-locale dist HTML pages (JSON-LD/meta/alt/img src), and `619` image filenames (held certs strictly `3 CQM ISO + 3 ECM CE`; French `'Nom'` & Spanish verb `'saber'` documented as non-cert homographs); added permanent `REG_CERT_ACRONYM_RE` / `REG_CERT_PHRASE_RE` guard to `scripts/audit-site.mjs` Section 7 (`EXIT=0`).
 - **Form Log Complete (`15_FORM_TEST_LOG.{txt,json}`)**: All `15/15` cases (`TC01–TC15`) now have verified 1:1 screenshots (`47`–`52` added for `TC01/02/04/05/06/08`), mocked Web3Forms HTTP 200, `0` real emails; `18_P0_FINAL_SCAN.{txt,json}` updated to **`12/12 PASS`**.
 
+| 84 | `21_LOCALE_SWITCH_FIX_LOG.txt` | 9.5 KB | 语言切换双前缀 Bug（`/fr/ar/`）根因、改法、100/100 五语种矩阵 + 阿语切回 4/4 实测日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/21_LOCALE_SWITCH_FIX_LOG.txt) | [live](https://export.transhoists.com/ar/) |
+| 85 | `21_LOCALE_SWITCH_FIX_LOG.json` | 21.0 KB | 语言切换全组合回归结构化 JSON（100/100 PASS + query/hash 保留） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/21_LOCALE_SWITCH_FIX_LOG.json) | [live](https://export.transhoists.com/ar/) |
+| 86 | `06_shots/53_lang_switch_ar_popover_fixed.jpg` | 150 KB | 阿语页打开语言切换浮窗实测截图（href 无双前缀） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/53_lang_switch_ar_popover_fixed.jpg) | [live](https://export.transhoists.com/ar/) |
+| 87 | `06_shots/54_lang_switch_ar_to_fr_200.jpg` | 155 KB | 阿语首页点击切换法语成功跳 `/fr/`（HTTP 200, `dir="ltr"`） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/54_lang_switch_ar_to_fr_200.jpg) | [live](https://export.transhoists.com/fr/) |
+| 88 | `06_shots/55_lang_switch_ar_prod_to_en_200.jpg` | 145 KB | 阿语产品页切回英语保留同页路径 `/products/ld-.../`（HTTP 200） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/55_lang_switch_ar_prod_to_en_200.jpg) | [live](https://export.transhoists.com/products/ld-single-girder-overhead-crane/) |
+
+## Locale Switcher Double-Prefix Hotfix (Snapshot `c4261449` — 100/100 Matrix PASS)
+- **Root Cause**: Stale `var locSet = new Set(['id', 'vi', 'th', 'zh-cn'])` in `BaseLayout.astro` `syncPersistedHeaderState()` missed `fr/es/ar/ru`, causing client-side JS to leave `/ar/` unstripped and rewrite switcher links to `/fr/ar/...` (`404`).
+- **Fix & Guard**: Injected dynamic `data-locale-prefixes` from `NON_DEFAULT_LOCALES` + `while`-loop prefix stripping + query/hash preservation in `BaseLayout.astro` & `src/i18n/config.ts`, plus permanent `audit-site.mjs` Section 9 guard (`285` dist HTML/sitemap files → `0` double-prefix hits).
+- **Live E2E**: `100/100` 5×5 matrix across home/category/product/contact + `4/4` Arabic click-through switchbacks (`ar → fr/en/es/ru`, HTTP `200`, `dir="ltr"`) + `?query#hash` preservation ALL **PASS** (`21_LOCALE_SWITCH_FIX_LOG.{txt,json}`, IndexNow `220` URLs `HTTP 200`).
+
 ## Key Visual Evidence Previews
 
 ### Dual-Region Form E / Standard CO Separation (`en` Gantry Category)
@@ -211,3 +222,8 @@
 ![TC05 Short Name](06_shots/50_form_tc05_short_name.jpg)
 ![TC06 Msg Over 2000](06_shots/51_form_tc06_msg_over_2000.jpg)
 ![TC08 Country URL](06_shots/52_form_tc08_country_url.jpg)
+
+### Locale Switcher Double-Prefix Fix (AR Popover & AR → FR / EN Switchback)
+![AR Switcher Popover](06_shots/53_lang_switch_ar_popover_fixed.jpg)
+![AR to FR Home 200](06_shots/54_lang_switch_ar_to_fr_200.jpg)
+![AR Product to EN 200](06_shots/55_lang_switch_ar_prod_to_en_200.jpg)

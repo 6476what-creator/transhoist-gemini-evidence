@@ -49,11 +49,11 @@ CMD:  npm run audit
   Checked 277 pages -> Broken internal links/assets: 0
 
 === 4. DIST SIZE BREAKDOWN ===
-  dist/ total:      92.45 MB
+  dist/ total:      92.67 MB
   dist/_astro/:     0.22 MB
   dist/images/:     20.61 MB
   dist/downloads/:  16.44 MB
-  dist/**/*.html:   54.63 MB (277 pages)
+  dist/**/*.html:   54.86 MB (277 pages)
 
 === 5. GLOBAL TONNAGE CAP CHECK ===
   Checked 32 open-scope targets -> Hardcoded global range hits: 0
@@ -71,14 +71,20 @@ CMD:  npm run audit
   dist/admin/config.yml: OK
   dist/index.html uses official horizontal logo lockup: OK
 
-=== 7. LOAD-TEST, FAT, PATENT & TRUTHFULNESS GUARD ===
+=== 7. LOAD-TEST, FAT, PATENT, DDP & TRUTHFULNESS GUARD ===
   Checked 270 dist HTML pages -> Load-test/FAT promise hits: 0
   Checked 270 dist HTML pages -> Truthfulness/patent/old-address hits: 0
+  Checked 270 dist HTML pages -> DDP/duty-paid promise hits: 0
+  Checked 270 dist HTML pages -> EAC/SASO/NOM cert claim hits: 0
 
 === 8. DUAL-REGION BANNER & 9-CERT GUARD ===
   Dual-region category banners verified: 40/40 (fails: 0)
   "9 certs/scans" hits across public 5 locales: 0
   Patent image refs across public dist HTML: 0
+
+=== 9. DOUBLE LOCALE PREFIX GUARD ===
+  Checked 285 dist HTML/sitemap files -> Double-locale-prefix hits: 0
+  Header client data-locale-prefixes parity (5 homes): OK
 
 ALL AUDITS PASSED (0 errors).
 [EXIT_CODE=0]

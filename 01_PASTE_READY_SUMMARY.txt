@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://b39878bc.transhoist-export.pages.dev
+Snapshot URL: https://c4261449.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -168,3 +168,15 @@ Date: 2026-12-30
   * Zero site copy/code changes required -> NO redundant production redeploy needed (snapshot remains b39878bc).
 - 15_FORM_TEST_LOG.{txt,json} (15/15 PASS + 15/15 Screenshots = 100% 1:1 Coverage):
   * Added the 6 remaining screenshots: TC01 (47_form_tc01_honeypot1.jpg), TC02 (48_form_tc02_honeypot2.jpg), TC04 (49_form_tc04_invalid_contact.jpg), TC05 (50_form_tc05_short_name.jpg), TC06 (51_form_tc06_msg_over_2000.jpg), TC08 (52_form_tc08_country_url.jpg). Every single case TC01–TC15 now has verified input, expected, actual & 1:1 screenshot (mocked Web3Forms HTTP 200; ZERO real emails sent).
+
+[LOCALE SWITCHER DOUBLE-PREFIX HOTFIX — AR SWITCHBACK /fr/ar/ CLOSED (Snapshot c4261449)]
+- Root Cause: Stale hardcoded `var locSet = new Set(['id', 'vi', 'th', 'zh-cn']);` in src/layouts/BaseLayout.astro syncPersistedHeaderState() omitted active locales fr/es/ar/ru, causing client-side JS to leave /ar/ (and /fr/, /es/, /ru/) unstripped and rewrite [data-lang-item] hrefs to stacked double prefixes (/fr/ar/... -> 404).
+- Fix:
+  * src/layouts/BaseLayout.astro: Injected dynamic data-locale-prefixes from NON_DEFAULT_LOCALES (single source of truth), switched to while-loop prefix stripping (zero double prefixes possible), preserved ?query and #hash on same-page switch, and re-synced switcher hrefs on popover open.
+  * src/i18n/config.ts: Hardened stripLocalePrefix() with while-loop + case-insensitive active+retired set; switchLocalePath() preserves query/hash for non-404 pages.
+  * scripts/audit-site.mjs: Added permanent Section 9 Double Locale Prefix Guard (285 dist HTML/sitemap files -> 0 hits; 5 locale homes data-locale-prefixes parity OK).
+- Live Verification (21_LOCALE_SWITCH_FIX_LOG.{txt,json} + 06_shots/53..55):
+  * Full 5x5 matrix across 4 page types (home/category/product/contact): 100/100 PASS (0 double prefixes, same-page path preserved).
+  * Arabic (ar) dedicated click-through switchback tests (ar->fr home, ar->en product, ar->es category, ar->ru contact): 4/4 PASS (HTTP 200, dir=ltr restored cleanly).
+  * Query & hash preservation (/ar/about/?ref=qa#certificates -> /fr/about/?ref=qa#certificates & /about/?ref=qa#certificates): PASS.
+  * Deployed snapshot https://c4261449.transhoist-export.pages.dev + IndexNow 220 URLs HTTP 200; legacy apex transhoists.com untouched.

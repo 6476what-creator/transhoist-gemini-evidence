@@ -1,0 +1,1090 @@
+{
+  "timestamp_utc": "2026-12-30T04:56:00Z",
+  "production_url": "https://export.transhoists.com",
+  "snapshot_url": "https://c4261449.transhoist-export.pages.dev",
+  "root_cause": "Stale hardcoded `var locSet = new Set(['id', 'vi', 'th', 'zh-cn']);` in src/layouts/BaseLayout.astro syncPersistedHeaderState() did not include active locales fr/es/ar/ru. On client page load, barePath kept the leading /ar/ (or /fr/, /es/, /ru/) segment and rewrote all [data-lang-item] hrefs to stacked double prefixes like /fr/ar/... causing HTTP 404.",
+  "files_changed": [
+    "src/layouts/BaseLayout.astro (injected dynamic data-locale-prefixes from NON_DEFAULT_LOCALES + while-loop prefix strip + query/hash preservation + re-sync on popover open)",
+    "src/i18n/config.ts (hardened stripLocalePrefix with while-loop + case-insensitive active+retired set; switchLocalePath preserves query/hash for non-404 pages)",
+    "scripts/audit-site.mjs (added permanent Section 9 Double Locale Prefix Guard across all dist HTML & sitemaps + header data-locale-prefixes parity check)"
+  ],
+  "overall_status": "PASS",
+  "matrix_summary": {
+    "passed": 100,
+    "total": 100
+  },
+  "ar_switchback_summary": {
+    "passed": 4,
+    "total": 4
+  },
+  "query_hash_summary": [
+    {
+      "start_url": "https://export.transhoists.com/ar/about/?ref=qa#certificates",
+      "fr_href": "/fr/about/?ref=qa#certificates",
+      "en_href": "/about/?ref=qa#certificates",
+      "expected_fr": "/fr/about/?ref=qa#certificates",
+      "expected_en": "/about/?ref=qa#certificates",
+      "pass": true
+    }
+  ],
+  "ar_switchback_cases": [
+    {
+      "id": "ar_home_to_fr",
+      "start_path": "/ar/",
+      "target_lang": "fr",
+      "href_attr": "/fr/",
+      "expected_path": "/fr/",
+      "final_url": "https://export.transhoists.com/fr/",
+      "http_status": 200,
+      "final_lang": "fr",
+      "final_dir": "ltr",
+      "pass": true,
+      "pre_shot": "06_shots/53_lang_switch_ar_popover_fixed.jpg",
+      "post_shot": "06_shots/54_lang_switch_ar_to_fr_200.jpg"
+    },
+    {
+      "id": "ar_product_to_en",
+      "start_path": "/ar/products/ld-single-girder-overhead-crane/",
+      "target_lang": "en",
+      "href_attr": "/products/ld-single-girder-overhead-crane/",
+      "expected_path": "/products/ld-single-girder-overhead-crane/",
+      "final_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "http_status": 200,
+      "final_lang": "en",
+      "final_dir": "ltr",
+      "pass": true,
+      "pre_shot": null,
+      "post_shot": "06_shots/55_lang_switch_ar_prod_to_en_200.jpg"
+    },
+    {
+      "id": "ar_category_to_es",
+      "start_path": "/ar/products/gantry-cranes/",
+      "target_lang": "es",
+      "href_attr": "/es/products/gantry-cranes/",
+      "expected_path": "/es/products/gantry-cranes/",
+      "final_url": "https://export.transhoists.com/es/products/gantry-cranes/",
+      "http_status": 200,
+      "final_lang": "es",
+      "final_dir": "ltr",
+      "pass": true,
+      "pre_shot": null,
+      "post_shot": null
+    },
+    {
+      "id": "ar_contact_to_ru",
+      "start_path": "/ar/contact/",
+      "target_lang": "ru",
+      "href_attr": "/ru/contact/",
+      "expected_path": "/ru/contact/",
+      "final_url": "https://export.transhoists.com/ru/contact/",
+      "http_status": 200,
+      "final_lang": "ru",
+      "final_dir": "ltr",
+      "pass": true,
+      "pre_shot": null,
+      "post_shot": null
+    }
+  ],
+  "matrix_cases": [
+    {
+      "src_lang": "en",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/",
+      "target_lang": "en",
+      "expected_href": "/",
+      "actual_href": "/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/",
+      "target_lang": "fr",
+      "expected_href": "/fr/",
+      "actual_href": "/fr/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/",
+      "target_lang": "es",
+      "expected_href": "/es/",
+      "actual_href": "/es/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/",
+      "target_lang": "ar",
+      "expected_href": "/ar/",
+      "actual_href": "/ar/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/",
+      "target_lang": "ru",
+      "expected_href": "/ru/",
+      "actual_href": "/ru/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/products/gantry-cranes/",
+      "target_lang": "en",
+      "expected_href": "/products/gantry-cranes/",
+      "actual_href": "/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/products/gantry-cranes/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/gantry-cranes/",
+      "actual_href": "/fr/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/products/gantry-cranes/",
+      "target_lang": "es",
+      "expected_href": "/es/products/gantry-cranes/",
+      "actual_href": "/es/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/products/gantry-cranes/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/gantry-cranes/",
+      "actual_href": "/ar/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/products/gantry-cranes/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/gantry-cranes/",
+      "actual_href": "/ru/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "target_lang": "en",
+      "expected_href": "/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "target_lang": "es",
+      "expected_href": "/es/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/es/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/contact/",
+      "target_lang": "en",
+      "expected_href": "/contact/",
+      "actual_href": "/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/contact/",
+      "target_lang": "fr",
+      "expected_href": "/fr/contact/",
+      "actual_href": "/fr/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/contact/",
+      "target_lang": "es",
+      "expected_href": "/es/contact/",
+      "actual_href": "/es/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/contact/",
+      "target_lang": "ar",
+      "expected_href": "/ar/contact/",
+      "actual_href": "/ar/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "en",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/contact/",
+      "target_lang": "ru",
+      "expected_href": "/ru/contact/",
+      "actual_href": "/ru/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/fr/",
+      "target_lang": "en",
+      "expected_href": "/",
+      "actual_href": "/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/fr/",
+      "target_lang": "fr",
+      "expected_href": "/fr/",
+      "actual_href": "/fr/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/fr/",
+      "target_lang": "es",
+      "expected_href": "/es/",
+      "actual_href": "/es/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/fr/",
+      "target_lang": "ar",
+      "expected_href": "/ar/",
+      "actual_href": "/ar/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/fr/",
+      "target_lang": "ru",
+      "expected_href": "/ru/",
+      "actual_href": "/ru/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "target_lang": "en",
+      "expected_href": "/products/gantry-cranes/",
+      "actual_href": "/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/gantry-cranes/",
+      "actual_href": "/fr/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "target_lang": "es",
+      "expected_href": "/es/products/gantry-cranes/",
+      "actual_href": "/es/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/gantry-cranes/",
+      "actual_href": "/ar/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/gantry-cranes/",
+      "actual_href": "/ru/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/",
+      "target_lang": "en",
+      "expected_href": "/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/",
+      "target_lang": "es",
+      "expected_href": "/es/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/es/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/fr/contact/",
+      "target_lang": "en",
+      "expected_href": "/contact/",
+      "actual_href": "/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/fr/contact/",
+      "target_lang": "fr",
+      "expected_href": "/fr/contact/",
+      "actual_href": "/fr/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/fr/contact/",
+      "target_lang": "es",
+      "expected_href": "/es/contact/",
+      "actual_href": "/es/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/fr/contact/",
+      "target_lang": "ar",
+      "expected_href": "/ar/contact/",
+      "actual_href": "/ar/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "fr",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/fr/contact/",
+      "target_lang": "ru",
+      "expected_href": "/ru/contact/",
+      "actual_href": "/ru/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/es/",
+      "target_lang": "en",
+      "expected_href": "/",
+      "actual_href": "/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/es/",
+      "target_lang": "fr",
+      "expected_href": "/fr/",
+      "actual_href": "/fr/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/es/",
+      "target_lang": "es",
+      "expected_href": "/es/",
+      "actual_href": "/es/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/es/",
+      "target_lang": "ar",
+      "expected_href": "/ar/",
+      "actual_href": "/ar/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/es/",
+      "target_lang": "ru",
+      "expected_href": "/ru/",
+      "actual_href": "/ru/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/es/products/gantry-cranes/",
+      "target_lang": "en",
+      "expected_href": "/products/gantry-cranes/",
+      "actual_href": "/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/es/products/gantry-cranes/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/gantry-cranes/",
+      "actual_href": "/fr/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/es/products/gantry-cranes/",
+      "target_lang": "es",
+      "expected_href": "/es/products/gantry-cranes/",
+      "actual_href": "/es/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/es/products/gantry-cranes/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/gantry-cranes/",
+      "actual_href": "/ar/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/es/products/gantry-cranes/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/gantry-cranes/",
+      "actual_href": "/ru/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/",
+      "target_lang": "en",
+      "expected_href": "/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/",
+      "target_lang": "es",
+      "expected_href": "/es/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/es/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/es/contact/",
+      "target_lang": "en",
+      "expected_href": "/contact/",
+      "actual_href": "/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/es/contact/",
+      "target_lang": "fr",
+      "expected_href": "/fr/contact/",
+      "actual_href": "/fr/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/es/contact/",
+      "target_lang": "es",
+      "expected_href": "/es/contact/",
+      "actual_href": "/es/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/es/contact/",
+      "target_lang": "ar",
+      "expected_href": "/ar/contact/",
+      "actual_href": "/ar/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "es",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/es/contact/",
+      "target_lang": "ru",
+      "expected_href": "/ru/contact/",
+      "actual_href": "/ru/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ar/",
+      "target_lang": "en",
+      "expected_href": "/",
+      "actual_href": "/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ar/",
+      "target_lang": "fr",
+      "expected_href": "/fr/",
+      "actual_href": "/fr/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ar/",
+      "target_lang": "es",
+      "expected_href": "/es/",
+      "actual_href": "/es/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ar/",
+      "target_lang": "ar",
+      "expected_href": "/ar/",
+      "actual_href": "/ar/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ar/",
+      "target_lang": "ru",
+      "expected_href": "/ru/",
+      "actual_href": "/ru/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ar/products/gantry-cranes/",
+      "target_lang": "en",
+      "expected_href": "/products/gantry-cranes/",
+      "actual_href": "/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ar/products/gantry-cranes/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/gantry-cranes/",
+      "actual_href": "/fr/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ar/products/gantry-cranes/",
+      "target_lang": "es",
+      "expected_href": "/es/products/gantry-cranes/",
+      "actual_href": "/es/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ar/products/gantry-cranes/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/gantry-cranes/",
+      "actual_href": "/ar/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ar/products/gantry-cranes/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/gantry-cranes/",
+      "actual_href": "/ru/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/",
+      "target_lang": "en",
+      "expected_href": "/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/",
+      "target_lang": "es",
+      "expected_href": "/es/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/es/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ar/contact/",
+      "target_lang": "en",
+      "expected_href": "/contact/",
+      "actual_href": "/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ar/contact/",
+      "target_lang": "fr",
+      "expected_href": "/fr/contact/",
+      "actual_href": "/fr/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ar/contact/",
+      "target_lang": "es",
+      "expected_href": "/es/contact/",
+      "actual_href": "/es/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ar/contact/",
+      "target_lang": "ar",
+      "expected_href": "/ar/contact/",
+      "actual_href": "/ar/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ar",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ar/contact/",
+      "target_lang": "ru",
+      "expected_href": "/ru/contact/",
+      "actual_href": "/ru/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ru/",
+      "target_lang": "en",
+      "expected_href": "/",
+      "actual_href": "/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ru/",
+      "target_lang": "fr",
+      "expected_href": "/fr/",
+      "actual_href": "/fr/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ru/",
+      "target_lang": "es",
+      "expected_href": "/es/",
+      "actual_href": "/es/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ru/",
+      "target_lang": "ar",
+      "expected_href": "/ar/",
+      "actual_href": "/ar/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "home",
+      "src_url": "https://export.transhoists.com/ru/",
+      "target_lang": "ru",
+      "expected_href": "/ru/",
+      "actual_href": "/ru/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ru/products/gantry-cranes/",
+      "target_lang": "en",
+      "expected_href": "/products/gantry-cranes/",
+      "actual_href": "/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ru/products/gantry-cranes/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/gantry-cranes/",
+      "actual_href": "/fr/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ru/products/gantry-cranes/",
+      "target_lang": "es",
+      "expected_href": "/es/products/gantry-cranes/",
+      "actual_href": "/es/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ru/products/gantry-cranes/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/gantry-cranes/",
+      "actual_href": "/ar/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "category",
+      "src_url": "https://export.transhoists.com/ru/products/gantry-cranes/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/gantry-cranes/",
+      "actual_href": "/ru/products/gantry-cranes/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/",
+      "target_lang": "en",
+      "expected_href": "/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/",
+      "target_lang": "fr",
+      "expected_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/fr/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/",
+      "target_lang": "es",
+      "expected_href": "/es/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/es/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ar",
+      "expected_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ar/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "product",
+      "src_url": "https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/",
+      "target_lang": "ru",
+      "expected_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "actual_href": "/ru/products/ld-single-girder-overhead-crane/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ru/contact/",
+      "target_lang": "en",
+      "expected_href": "/contact/",
+      "actual_href": "/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ru/contact/",
+      "target_lang": "fr",
+      "expected_href": "/fr/contact/",
+      "actual_href": "/fr/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ru/contact/",
+      "target_lang": "es",
+      "expected_href": "/es/contact/",
+      "actual_href": "/es/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ru/contact/",
+      "target_lang": "ar",
+      "expected_href": "/ar/contact/",
+      "actual_href": "/ar/contact/",
+      "double_prefix": false,
+      "pass": true
+    },
+    {
+      "src_lang": "ru",
+      "page_type": "contact",
+      "src_url": "https://export.transhoists.com/ru/contact/",
+      "target_lang": "ru",
+      "expected_href": "/ru/contact/",
+      "actual_href": "/ru/contact/",
+      "double_prefix": false,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+=========================================================================================
+TRANSHOIST EXPORT — LOCALE SWITCHER DOUBLE-PREFIX BUG FIX & FULL MATRIX VERIFICATION
+=========================================================================================
+Timestamp (UTC):   2026-12-30T04:56:00Z
+Production Origin: https://export.transhoists.com
+Snapshot URL:      https://c4261449.transhoist-export.pages.dev
+Overall Status:    PASS
+
+=== 1. ROOT CAUSE ===
+Stale hardcoded `var locSet = new Set(['id', 'vi', 'th', 'zh-cn']);` in src/layouts/BaseLayout.astro syncPersistedHeaderState() did not include active locales fr/es/ar/ru. On client page load, barePath kept the leading /ar/ (or /fr/, /es/, /ru/) segment and rewrote all [data-lang-item] hrefs to stacked double prefixes like /fr/ar/... causing HTTP 404.
+
+=== 2. FILES CHANGED ===
+  - src/layouts/BaseLayout.astro (injected dynamic data-locale-prefixes from NON_DEFAULT_LOCALES + while-loop prefix strip + query/hash preservation + re-sync on popover open)
+  - src/i18n/config.ts (hardened stripLocalePrefix with while-loop + case-insensitive active+retired set; switchLocalePath preserves query/hash for non-404 pages)
+  - scripts/audit-site.mjs (added permanent Section 9 Double Locale Prefix Guard across all dist HTML & sitemaps + header data-locale-prefixes parity check)
+
+=== 3. FULL 5x5 LOCALE SWITCH MATRIX (100/100 PASS — 5 LOCALES x 4 PAGE TYPES x 5 TARGETS) ===
+SRC  | PAGE      | TGT  | ACTUAL HREF                                      | DOUBLE | PASS
+------------------------------------------------------------------------------------------
+en   | home      | en   | /                                                | False  | PASS
+en   | home      | fr   | /fr/                                             | False  | PASS
+en   | home      | es   | /es/                                             | False  | PASS
+en   | home      | ar   | /ar/                                             | False  | PASS
+en   | home      | ru   | /ru/                                             | False  | PASS
+en   | category  | en   | /products/gantry-cranes/                         | False  | PASS
+en   | category  | fr   | /fr/products/gantry-cranes/                      | False  | PASS
+en   | category  | es   | /es/products/gantry-cranes/                      | False  | PASS
+en   | category  | ar   | /ar/products/gantry-cranes/                      | False  | PASS
+en   | category  | ru   | /ru/products/gantry-cranes/                      | False  | PASS
+en   | product   | en   | /products/ld-single-girder-overhead-crane/       | False  | PASS
+en   | product   | fr   | /fr/products/ld-single-girder-overhead-crane/    | False  | PASS
+en   | product   | es   | /es/products/ld-single-girder-overhead-crane/    | False  | PASS
+en   | product   | ar   | /ar/products/ld-single-girder-overhead-crane/    | False  | PASS
+en   | product   | ru   | /ru/products/ld-single-girder-overhead-crane/    | False  | PASS
+en   | contact   | en   | /contact/                                        | False  | PASS
+en   | contact   | fr   | /fr/contact/                                     | False  | PASS
+en   | contact   | es   | /es/contact/                                     | False  | PASS
+en   | contact   | ar   | /ar/contact/                                     | False  | PASS
+en   | contact   | ru   | /ru/contact/                                     | False  | PASS
+fr   | home      | en   | /                                                | False  | PASS
+fr   | home      | fr   | /fr/                                             | False  | PASS
+fr   | home      | es   | /es/                                             | False  | PASS
+fr   | home      | ar   | /ar/                                             | False  | PASS
+fr   | home      | ru   | /ru/                                             | False  | PASS
+fr   | category  | en   | /products/gantry-cranes/                         | False  | PASS
+fr   | category  | fr   | /fr/products/gantry-cranes/                      | False  | PASS
+fr   | category  | es   | /es/products/gantry-cranes/                      | False  | PASS
+fr   | category  | ar   | /ar/products/gantry-cranes/                      | False  | PASS
+fr   | category  | ru   | /ru/products/gantry-cranes/                      | False  | PASS
+fr   | product   | en   | /products/ld-single-girder-overhead-crane/       | False  | PASS
+fr   | product   | fr   | /fr/products/ld-single-girder-overhead-crane/    | False  | PASS
+fr   | product   | es   | /es/products/ld-single-girder-overhead-crane/    | False  | PASS
+fr   | product   | ar   | /ar/products/ld-single-girder-overhead-crane/    | False  | PASS
+fr   | product   | ru   | /ru/products/ld-single-girder-overhead-crane/    | False  | PASS
+fr   | contact   | en   | /contact/                                        | False  | PASS
+fr   | contact   | fr   | /fr/contact/                                     | False  | PASS
+fr   | contact   | es   | /es/contact/                                     | False  | PASS
+fr   | contact   | ar   | /ar/contact/                                     | False  | PASS
+fr   | contact   | ru   | /ru/contact/                                     | False  | PASS
+es   | home      | en   | /                                                | False  | PASS
+es   | home      | fr   | /fr/                                             | False  | PASS
+es   | home      | es   | /es/                                             | False  | PASS
+es   | home      | ar   | /ar/                                             | False  | PASS
+es   | home      | ru   | /ru/                                             | False  | PASS
+es   | category  | en   | /products/gantry-cranes/                         | False  | PASS
+es   | category  | fr   | /fr/products/gantry-cranes/                      | False  | PASS
+es   | category  | es   | /es/products/gantry-cranes/                      | False  | PASS
+es   | category  | ar   | /ar/products/gantry-cranes/                      | False  | PASS
+es   | category  | ru   | /ru/products/gantry-cranes/                      | False  | PASS
+es   | product   | en   | /products/ld-single-girder-overhead-crane/       | False  | PASS
+es   | product   | fr   | /fr/products/ld-single-girder-overhead-crane/    | False  | PASS
+es   | product   | es   | /es/products/ld-single-girder-overhead-crane/    | False  | PASS
+es   | product   | ar   | /ar/products/ld-single-girder-overhead-crane/    | False  | PASS
+es   | product   | ru   | /ru/products/ld-single-girder-overhead-crane/    | False  | PASS
+es   | contact   | en   | /contact/                                        | False  | PASS
+es   | contact   | fr   | /fr/contact/                                     | False  | PASS
+es   | contact   | es   | /es/contact/                                     | False  | PASS
+es   | contact   | ar   | /ar/contact/                                     | False  | PASS
+es   | contact   | ru   | /ru/contact/                                     | False  | PASS
+ar   | home      | en   | /                                                | False  | PASS
+ar   | home      | fr   | /fr/                                             | False  | PASS
+ar   | home      | es   | /es/                                             | False  | PASS
+ar   | home      | ar   | /ar/                                             | False  | PASS
+ar   | home      | ru   | /ru/                                             | False  | PASS
+ar   | category  | en   | /products/gantry-cranes/                         | False  | PASS
+ar   | category  | fr   | /fr/products/gantry-cranes/                      | False  | PASS
+ar   | category  | es   | /es/products/gantry-cranes/                      | False  | PASS
+ar   | category  | ar   | /ar/products/gantry-cranes/                      | False  | PASS
+ar   | category  | ru   | /ru/products/gantry-cranes/                      | False  | PASS
+ar   | product   | en   | /products/ld-single-girder-overhead-crane/       | False  | PASS
+ar   | product   | fr   | /fr/products/ld-single-girder-overhead-crane/    | False  | PASS
+ar   | product   | es   | /es/products/ld-single-girder-overhead-crane/    | False  | PASS
+ar   | product   | ar   | /ar/products/ld-single-girder-overhead-crane/    | False  | PASS
+ar   | product   | ru   | /ru/products/ld-single-girder-overhead-crane/    | False  | PASS
+ar   | contact   | en   | /contact/                                        | False  | PASS
+ar   | contact   | fr   | /fr/contact/                                     | False  | PASS
+ar   | contact   | es   | /es/contact/                                     | False  | PASS
+ar   | contact   | ar   | /ar/contact/                                     | False  | PASS
+ar   | contact   | ru   | /ru/contact/                                     | False  | PASS
+ru   | home      | en   | /                                                | False  | PASS
+ru   | home      | fr   | /fr/                                             | False  | PASS
+ru   | home      | es   | /es/                                             | False  | PASS
+ru   | home      | ar   | /ar/                                             | False  | PASS
+ru   | home      | ru   | /ru/                                             | False  | PASS
+ru   | category  | en   | /products/gantry-cranes/                         | False  | PASS
+ru   | category  | fr   | /fr/products/gantry-cranes/                      | False  | PASS
+ru   | category  | es   | /es/products/gantry-cranes/                      | False  | PASS
+ru   | category  | ar   | /ar/products/gantry-cranes/                      | False  | PASS
+ru   | category  | ru   | /ru/products/gantry-cranes/                      | False  | PASS
+ru   | product   | en   | /products/ld-single-girder-overhead-crane/       | False  | PASS
+ru   | product   | fr   | /fr/products/ld-single-girder-overhead-crane/    | False  | PASS
+ru   | product   | es   | /es/products/ld-single-girder-overhead-crane/    | False  | PASS
+ru   | product   | ar   | /ar/products/ld-single-girder-overhead-crane/    | False  | PASS
+ru   | product   | ru   | /ru/products/ld-single-girder-overhead-crane/    | False  | PASS
+ru   | contact   | en   | /contact/                                        | False  | PASS
+ru   | contact   | fr   | /fr/contact/                                     | False  | PASS
+ru   | contact   | es   | /es/contact/                                     | False  | PASS
+ru   | contact   | ar   | /ar/contact/                                     | False  | PASS
+ru   | contact   | ru   | /ru/contact/                                     | False  | PASS
+
+=== 4. ARABIC (AR) DEDICATED CLICK-THROUGH SWITCHBACK TESTS (4/4 PASS) ===
+  [ar_home_to_fr] /ar/ -> click [fr] => href=/fr/ | landed=https://export.transhoists.com/fr/ | HTTP 200 | lang=fr dir=ltr | PASS
+  [ar_product_to_en] /ar/products/ld-single-girder-overhead-crane/ -> click [en] => href=/products/ld-single-girder-overhead-crane/ | landed=https://export.transhoists.com/products/ld-single-girder-overhead-crane/ | HTTP 200 | lang=en dir=ltr | PASS
+  [ar_category_to_es] /ar/products/gantry-cranes/ -> click [es] => href=/es/products/gantry-cranes/ | landed=https://export.transhoists.com/es/products/gantry-cranes/ | HTTP 200 | lang=es dir=ltr | PASS
+  [ar_contact_to_ru] /ar/contact/ -> click [ru] => href=/ru/contact/ | landed=https://export.transhoists.com/ru/contact/ | HTTP 200 | lang=ru dir=ltr | PASS
+
+=== 5. QUERY & HASH PRESERVATION TEST ===
+  Start: https://export.transhoists.com/ar/about/?ref=qa#certificates
+  FR href: /fr/about/?ref=qa#certificates (expected /fr/about/?ref=qa#certificates)
+  EN href: /about/?ref=qa#certificates (expected /about/?ref=qa#certificates)
+  Status: PASS
