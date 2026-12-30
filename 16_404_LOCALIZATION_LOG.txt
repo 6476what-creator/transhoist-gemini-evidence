@@ -1,0 +1,212 @@
+=== LOCALIZED 404 LIVE VERIFICATION LOG ===
+Timestamp (UTC): 2026-12-30T03:58:00Z
+Origin: https://export.transhoists.com
+Policy: Real HTTP 404 (never soft-404 200) + X-Robots-Tag: noindex, nofollow + <meta robots=noindex,nofollow> + localized copy + popular category links + ar RTL.
+
+--- [EN] https://export.transhoists.com/nonexistent-test-404 ---
+HTTP Status:   404 (PASS)
+html lang/dir: lang=en dir=ltr
+X-Robots-Tag:  noindex, nofollow
+Meta Robots:   noindex, nofollow
+Title:         404 — Page Not Found | TransHoist Machinery
+H1:            Page Not Found
+Category Links:16
+Raw curl -I headers:
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:58:00 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Robots-Tag: noindex, nofollow
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3ADcqUFFzIzQ6Fmn1QDT7lG87TYX0wO3ATLawPHqqTpFXFNWM2tuF2TDtCR2XsdZKzwOY%2FEhSvIBuaPGuWEwdiGsUmA%2B7B7RBt4Yu37YDufWHxJg4nvizI5D4M%2Bs022K8P8ZpYUWcVY%2Bmh"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e1fa5388a3ad6-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [FR] https://export.transhoists.com/fr/nonexistent-test-404 ---
+HTTP Status:   404 (PASS)
+html lang/dir: lang=fr dir=ltr
+X-Robots-Tag:  noindex, nofollow
+Meta Robots:   noindex, nofollow
+Title:         404 — Page introuvable | TransHoist Machinery
+H1:            Page introuvable
+Category Links:16
+Raw curl -I headers:
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:58:02 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+ETag: "a10914d82190dd240b8ad6edc9416b13"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Robots-Tag: noindex, nofollow
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AldCl0H3XWC65bvgh8MGHYE1XUagOL5ZAl2xALHOhFMrEiif704qMDJdqZKq7FyTPlG8Gd979NSp7cdFqqXPz2Rlwt0cp3Uu9UdaYbnvyQz6PIegBO%2Fa4TWqKqm2Kpg7EptLLawzdF%2FsWaSjd7LAFrTfKM3mH"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e1fb36e2c0fd8-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [ES] https://export.transhoists.com/es/nonexistent-test-404 ---
+HTTP Status:   404 (PASS)
+html lang/dir: lang=es dir=ltr
+X-Robots-Tag:  noindex, nofollow
+Meta Robots:   noindex, nofollow
+Title:         404 — Página no encontrada | TransHoist Machinery
+H1:            Página no encontrada
+Category Links:16
+Raw curl -I headers:
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:58:05 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+ETag: "b755b30775e3e52b54afab2c3fa67275"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Robots-Tag: noindex, nofollow
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AIuR9M1YDQurgC6Wi8A6ouCtf2v8%2FUs7V7ZBOrpvCESrCIZQTlPd2KDCfAD00XsuBBbQvuDINL03Dq4UqCZbYhw%2Bw4tVjQQCK8nTtpeMa6nn%2F8v4Jtjn4mffEheAFuSNGabyC%2FeXuOE%2BD"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e1fc0feda062a-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [AR] https://export.transhoists.com/ar/nonexistent-test-404 ---
+HTTP Status:   404 (PASS)
+html lang/dir: lang=ar dir=rtl
+X-Robots-Tag:  noindex, nofollow
+Meta Robots:   noindex, nofollow
+Title:         404 — الصفحة غير موجودة | TransHoist Machinery
+H1:            الصفحة غير موجودة
+Category Links:16
+Raw curl -I headers:
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:58:07 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+ETag: "6d54b241a0d05a4edb746a70dd2b285c"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Robots-Tag: noindex, nofollow
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AgUQQFaSqhgAiH1eKBxHWsWxGY9BgGF3s8sTE0Lys6%2B0Llx8s5QwDqk7%2B69UF2NR2HrSSkar4cZ%2F2hsz%2BMavDEiJZ90SRp7nu%2FacjVaeew9Vd85Ii7ddeLcU%2BBmPE4saEYWUiHtO3ayrz"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e1fce98928535-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [RU] https://export.transhoists.com/ru/nonexistent-test-404 ---
+HTTP Status:   404 (PASS)
+html lang/dir: lang=ru dir=ltr
+X-Robots-Tag:  noindex, nofollow
+Meta Robots:   noindex, nofollow
+Title:         404 — Страница не найдена | TransHoist Machinery
+H1:            Страница не найдена
+Category Links:16
+Raw curl -I headers:
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:58:09 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+ETag: "c318518b91943c0f1f6657f0bdfe6099"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Robots-Tag: noindex, nofollow
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3Agv9P4ditFIqzKKntjvcaK%2FwvCtPh082dyENkG%2FIlvDel5%2BFJBMdyXAvtQoc5jfqnkGG70lTgwlRA%2B34tVHOR95nrDxI9wsYlnM7qOZEwXyjtthStKqjJ77C573HsaPDgHwahnRFDOcaU%2FrEjuONVGZXhiHhM"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e1fdd7e932f26-LAX
+alt-svc: h3=":443"; ma=86400
+
+--- [ZH-CN] https://export.transhoists.com/zh-cn/nonexistent-test-404 ---
+HTTP Status:   404 (PASS)
+html lang/dir: lang=zh-CN dir=ltr
+X-Robots-Tag:  noindex, nofollow
+Meta Robots:   noindex, nofollow
+Title:         404 — 页面未找到 | TransHoist Machinery
+H1:            页面未找到
+Category Links:16
+Raw curl -I headers:
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:58:11 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+ETag: "bd922bce98ad8bf9cef3d757a8f150c4"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Robots-Tag: noindex, nofollow
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3Ay6BE1pxi1TdImveIZB3c5xxkmciExpaQr9H0fM0%2BSqdBXeqZb0eZeqhRGxg3K34DGJG%2FBscGGdeiYPb1CJavuUG7cTOR3m0qJdVr0okstG%2BbfCXh4JsYrt4txxMDN0967uAjc36yJRtV"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e1feb0fdc792b-LAX
+alt-svc: h3=":443"; ma=86400
+
+Playwright 404 screenshot [en]: status=404, overflow=0px, file=06_shots/25_404_en.jpg (72,497 bytes)
+Playwright 404 screenshot [fr]: status=404, overflow=0px, file=06_shots/26_404_fr.jpg (75,996 bytes)
+Playwright 404 screenshot [es]: status=404, overflow=0px, file=06_shots/27_404_es.jpg (77,128 bytes)
+Playwright 404 screenshot [ar]: status=404, overflow=0px, file=06_shots/28_404_ar.jpg (69,327 bytes)
+Playwright 404 screenshot [ru]: status=404, overflow=0px, file=06_shots/29_404_ru.jpg (79,970 bytes)
+
+=== MOBILE 360px & AR FOOTER UX WALKTHROUGH SUMMARY ===
+{"check": "ar_footer_back_to_top_overlap", "viewport": "1280x800", "result": {"found": false}}
+{"key": "en_home", "url": "https://export.transhoists.com/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": [{"text": "WhatsApp Direct", "scrollW": 164, "clientW": 164, "clipped": false}, {"text": "Quick Quote →", "scrollW": 164, "clientW": 164, "clipped": false}]}
+{"key": "fr_home", "url": "https://export.transhoists.com/fr/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "es_home", "url": "https://export.transhoists.com/es/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": [{"text": "WhatsApp Directo", "scrollW": 164, "clientW": 164, "clipped": false}, {"text": "Cotización Rápida →", "scrollW": 164, "clientW": 164, "clipped": false}]}
+{"key": "ar_home", "url": "https://export.transhoists.com/ar/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "ru_home", "url": "https://export.transhoists.com/ru/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": [{"text": "WhatsApp напрямую", "scrollW": 164, "clientW": 164, "clipped": false}, {"text": "Быстрый запрос →", "scrollW": 164, "clientW": 164, "clipped": false}]}
+{"key": "en_gantry", "url": "https://export.transhoists.com/products/gantry-cranes/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "ar_gantry", "url": "https://export.transhoists.com/ar/products/gantry-cranes/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "en_ld", "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "ru_ld", "url": "https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "en_contact", "url": "https://export.transhoists.com/contact/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "fr_contact", "url": "https://export.transhoists.com/fr/contact/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "es_contact", "url": "https://export.transhoists.com/es/contact/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": [{"text": "WhatsApp Directo", "scrollW": 164, "clientW": 164, "clipped": false}, {"text": "Cotización Rápida →", "scrollW": 164, "clientW": 164, "clipped": false}]}
+{"key": "ar_contact", "url": "https://export.transhoists.com/ar/contact/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": null}
+{"key": "ru_contact", "url": "https://export.transhoists.com/ru/contact/", "status": 200, "overflow_px": 0, "pageerrors": 0, "sticky_bar": [{"text": "WhatsApp напрямую", "scrollW": 164, "clientW": 164, "clipped": false}, {"text": "Быстрый запрос →", "scrollW": 164, "clientW": 164, "clipped": false}]}

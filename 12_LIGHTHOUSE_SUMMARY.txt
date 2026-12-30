@@ -1,8 +1,8 @@
 === LIGHTHOUSE MOBILE SCORES (https://export.transhoists.com) ===
 PAGE                 | PERF  | A11Y  | BP    | SEO   | FCP      | LCP      | CLS    | TBT     
 -----------------------------------------------------------------------------------------------
-EN Home              | 100   | 100   | 100   | 100   | 1.3 s    | 1.5 s    | 0      | 50 ms   
-AR Home (RTL)        | 99    | 100   | 100   | 100   | 1.5 s    | 1.7 s    | 0      | 70 ms   
-FR Gantry Category   | 99    | 100   | 100   | 100   | 1.5 s    | 1.7 s    | 0      | 70 ms   
-EN LD Product        | 97    | 100   | 100   | 100   | 1.5 s    | 2.3 s    | 0      | 60 ms   
-EN Contact           | 100   | 100   | 100   | 100   | 1.2 s    | 1.2 s    | 0      | 60 ms   
+EN Home              | 99    | 100   | 100   | 100   | 1.2 s    | 1.5 s    | 0      | 100 ms  
+AR Home (RTL)        | 97    | 100   | 100   | 100   | 1.4 s    | 1.7 s    | 0      | 170 ms  
+FR Gantry Category   | 99    | 100   | 100   | 100   | 1.4 s    | 1.5 s    | 0      | 70 ms   
+EN LD Product        | 99    | 100   | 100   | 100   | 1.3 s    | 1.9 s    | 0      | 80 ms   
+EN Contact           | 99    | 100   | 100   | 100   | 1.2 s    | 1.2 s    | 0      | 100 ms  

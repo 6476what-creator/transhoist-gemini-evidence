@@ -1,14 +1,18 @@
-=== GENERATED: 2026-12-30 11:32:35 +08:00 ===
-=== ENV: PUBLIC_ALLOW_INDEXING=true ===
-
---- CHECK-I18N ---
+============================================================
+GATE: 1. check-i18n
+CMD:  npm run check-i18n
+============================================================
 
 > transhoist-export-site@1.0.0 check-i18n
 > node scripts/check-i18n.mjs
 
 [check-i18n] OK: 5/4 active UI locales + 5/4 active static data packs (29 products, 8 catalogs, 5 Q&As) strict PASS; CMS collections: 35 deliveries, 9 certificates (0 pending 3-locale translation).
+[EXIT_CODE=0]
 
---- AUDIT-SITE (incl. Section 8 Dual-Region 40/40, 9-Cert & Patent-Img Guard) ---
+============================================================
+GATE: 2. audit-site
+CMD:  npm run audit
+============================================================
 
 > transhoist-export-site@1.0.0 audit
 > node scripts/audit-site.mjs
@@ -31,8 +35,8 @@
   ""country": "Export Dispatch"": 0 match(es)
 
 === 2. MULTILINGUAL, CONTACT, NOINDEX & RTL CHECK ===
-  Total dist/ files: 925 (CF Pages limit: 20,000)
-  HTML pages (total / marketing): 272 / 270
+  Total dist/ files: 930 (CF Pages limit: 20,000)
+  HTML pages (total / marketing): 277 / 270
   Pages with sales02@transhoists.com: 270/270
   Pages with 8615103707475: 270/270
   Pages with noindex, nofollow: 50/270
@@ -42,14 +46,14 @@
   dist/robots.txt: "User-agent: *\nAllow: /\nSitemap: https://export.transhoists.com/sitemap-index.xml"
 
 === 3. INTERNAL LINK & ASSET CHECK ===
-  Checked 272 pages -> Broken internal links/assets: 0
+  Checked 277 pages -> Broken internal links/assets: 0
 
 === 4. DIST SIZE BREAKDOWN ===
-  dist/ total:      98.36 MB
+  dist/ total:      92.45 MB
   dist/_astro/:     0.22 MB
-  dist/images/:     27.57 MB
+  dist/images/:     20.61 MB
   dist/downloads/:  16.44 MB
-  dist/**/*.html:   53.59 MB (272 pages)
+  dist/**/*.html:   54.63 MB (277 pages)
 
 === 5. GLOBAL TONNAGE CAP CHECK ===
   Checked 32 open-scope targets -> Hardcoded global range hits: 0
@@ -77,15 +81,19 @@
   Patent image refs across public dist HTML: 0
 
 ALL AUDITS PASSED (0 errors).
+[EXIT_CODE=0]
 
---- VALIDATE-SEO ---
+============================================================
+GATE: 3. validate-seo
+CMD:  npm run validate-seo
+============================================================
 
 > transhoist-export-site@1.0.0 validate-seo
 > node scripts/validate-seo.mjs
 
 === SEO VALIDATOR SUMMARY ===
 {
-  "totalHtmlScanned": 272,
+  "totalHtmlScanned": 277,
   "pagesCheckedForCanonicalHreflang": 220,
   "sitemapFiles": [
     {
@@ -152,11 +160,17 @@ ALL AUDITS PASSED (0 errors).
   }
 }
 ALL CANONICAL / HREFLANG / LINK / SITEMAP CHECKS PASSED (0 errors).
+[EXIT_CODE=0]
 
---- AUDIT-EN-CHINGLISH ---
+============================================================
+GATE: 4. audit-en-chinglish
+CMD:  node scripts/audit-en-chinglish.mjs
+============================================================
 === EN CHINGLISH & AMERICAN ENGLISH AUDIT ===
 Rules active: 77
 EN source files scanned: 7
 EN dist HTML pages scanned: 46
 Total hits: 0
 ALL EN SOURCE & DIST CHECKS PASSED (0 Chinglish hits).
+[EXIT_CODE=0]
+

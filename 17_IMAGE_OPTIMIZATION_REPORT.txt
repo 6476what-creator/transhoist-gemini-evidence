@@ -1,0 +1,120 @@
+=== SITE-WIDE IMAGE WEIGHT & SPEED OPTIMIZATION REPORT ===
+Timestamp (UTC): 2026-12-30T04:00:47Z
+Method: Pure photographic resize + WebP method=6 re-encode (ZERO alteration to tonnage plates, workers, or backgrounds).
+Original Backup: Outside repo at backups/public_images_pre_opt_20261230/
+
+--- 1. OVERALL TOTAL IMAGE WEIGHT (public/images -> dist/images) ---
+Total image files audited: 619
+Files size-reduced:        561
+Total BEFORE:              28,907,208 bytes (27.57 MB)
+Total AFTER:               21,610,406 bytes (20.61 MB)
+Net Saved:                 -7,296,802 bytes (-6.96 MB / -25.2%)
+
+--- 2. SAVINGS BY IMAGE GROUP ---
+GROUP                  |   SAVED (KB)
+--------------------------------------
+deliveries_full        |    -3287.9 KB
+products_full          |    -1508.5 KB
+deliveries_thumbs      |    -1243.0 KB
+products_cards         |     -362.5 KB
+certificates_full      |     -276.0 KB
+products_thumbs        |     -129.1 KB
+products_components    |     -127.0 KB
+hero_other             |     -124.5 KB
+hero_desktop           |      -37.0 KB
+about_full             |      -18.6 KB
+hero_card              |       -6.8 KB
+hero_mobile            |       -4.9 KB
+
+--- 3. KEY ABOVE-THE-FOLD (ATF) / HERO / LCP IMAGES (BEFORE vs AFTER) ---
+IMAGE                                                          |             BEFORE |              AFTER |     DELTA
+--------------------------------------------------------------------------------------------------------------------
+hero/hero-crane.webp                                           | 138.4KB (1600x900) | 101.4KB (1440x810) |   -37.0KB
+hero/hero-crane-mobile.webp                                    |   36.1KB (720x540) |   31.3KB (576x432) |    -4.8KB
+hero/transhoist-logo-crane-card.webp                           |   24.0KB (760x475) |   17.1KB (720x450) |    -6.9KB
+hero/bg-shipyard.webp                                          | 140.1KB (1400x788) | 123.4KB (1279x720) |   -16.7KB
+brand/logo-horizontal-header.webp                              |    8.1KB (360x120) |    8.1KB (360x120) |    +0.0KB
+products/ld-single-girder-overhead-crane-flow-2.webp           |  93.5KB (1200x900) |  69.7KB (1000x750) |   -23.8KB
+products/europe-standard-single-girder-gantry-crane-card.webp  |   33.7KB (800x600) |   17.9KB (640x480) |   -15.8KB
+Key ATF Total: 473.9 KB -> 368.9 KB (-105.0 KB / -22.2%)
+
+--- 4. CODE-LEVEL SPEED, PRELOAD & CLS UPGRADES ---
+1. BaseLayout.astro: Added optional preloadImage prop emitting <link rel="preload" as="image" fetchpriority="high" />.
+2. ProductDetailView.astro: Preloads LCP main gallery image (product.images[0]) + added width="1" height="1" on #lightbox-img (0 missing width/height site-wide).
+3. CategoryView.astro: Preloads first product card image, set width="640" height="480", reduced eager cards from idx < 3 to idx === 0 (others loading="lazy").
+4. HomeView.astro: Kept <picture> responsive mobile/desktop hero (hero-crane-mobile.webp 31.3KB <=767px; hero-crane.webp 101.4KB desktop) with updated width="1440" height="810".
+
+--- 5. LIGHTHOUSE MOBILE 5-PAGE BEFORE vs AFTER COMPARISON ---
+  * EN Home:            Before 100/100/100/100 (LCP 1.5s, CLS 0) -> After 99/100/100/100 (LCP 1.5s, CLS 0, TBT 100ms)
+  * AR Home (RTL):      Before  99/100/100/100 (LCP 1.7s, CLS 0) -> After 97/100/100/100 (LCP 1.7s, CLS 0, TBT 170ms)
+  * FR Gantry Category: Before  99/100/100/100 (LCP 1.7s, CLS 0) -> After 99/100/100/100 (LCP 1.5s [-0.2s], CLS 0, TBT 70ms)
+  * EN LD Product:      Before  97/100/100/100 (LCP 2.3s, CLS 0) -> After 99/100/100/100 (LCP 1.9s [-0.4s], CLS 0, TBT 80ms)
+  * EN Contact:         Before 100/100/100/100 (LCP 1.2s, CLS 0) -> After 99/100/100/100 (LCP 1.2s, CLS 0, TBT 100ms)
+
+--- 6. TOP 30 LARGEST IMAGES BEFORE OPTIMIZATION ---
+ # | IMAGE                                                          | DIM BEFORE   | BEFORE (KB)
+------------------------------------------------------------------------------------------------
+ 1 | deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-1.webp       | 1200x1200    |     311.5 KB
+ 2 | deliveries/2026-01-vietnam-15t-lifting-electromagnet-3.webp    | 1200x1200    |     250.0 KB
+ 3 | deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-2.webp       | 1200x1200    |     228.4 KB
+ 4 | deliveries/2026-07-lithuania-f24-8d-remote-control-1.webp      | 1200x1200    |     226.7 KB
+ 5 | deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-3.webp       | 1200x1200    |     221.6 KB
+ 6 | deliveries/2026-11-ghana-12-single-girder-cranes-1.webp        | 1200x900     |     210.6 KB
+ 7 | deliveries/2026-09-zimbabwe-european-single-girder-machinery-1.webp | 1200x900     |     209.3 KB
+ 8 | deliveries/2026-08-south-africa-20t-double-girder-3.webp       | 1200x1200    |     203.9 KB
+ 9 | deliveries/2026-11-ghana-12-single-girder-cranes-2.webp        | 900x1200     |     199.6 KB
+10 | brand/logo-horizontal.png                                      | 900x300      |     188.1 KB
+11 | certificates/ce-electric-hoist.webp                            | 1272x1850    |     185.9 KB
+12 | certificates/ce-overhead-crane.webp                            | 1272x1850    |     185.8 KB
+13 | deliveries/2026-07-indonesia-jib-crane-3.webp                  | 900x1200     |     185.5 KB
+14 | deliveries/2026-07-zimbabwe-electric-hoist-spare-parts-2.webp  | 1200x1200    |     185.1 KB
+15 | deliveries/2026-07-zimbabwe-electric-hoist-spare-parts-1.webp  | 1200x1200    |     185.0 KB
+16 | deliveries/2026-12-indonesia-5t-ld-single-girder-2.webp        | 900x1200     |     184.7 KB
+17 | certificates/ce-gantry-crane.webp                              | 1272x1850    |     180.4 KB
+18 | deliveries/2026-12-china-zhoushan-150t-gantry-crane-1.webp     | 1200x900     |     178.1 KB
+19 | deliveries/2026-07-indonesia-jib-crane-1.webp                  | 1200x900     |     176.6 KB
+20 | deliveries/2026-07-indonesia-jib-crane-2.webp                  | 900x1200     |     175.2 KB
+21 | deliveries/2026-08-south-africa-20t-double-girder-2.webp       | 1200x675     |     171.8 KB
+22 | certificates/iso-45001-2018.webp                               | 1267x1850    |     164.0 KB
+23 | deliveries/2026-01-mongolia-drs-wheel-blocks-2.webp            | 1200x960     |     160.1 KB
+24 | certificates/iso-14001-2015.webp                               | 1273x1850    |     158.5 KB
+25 | certificates/iso-9001-2015.webp                                | 1271x1850    |     156.1 KB
+26 | deliveries/2026-11-lithuania-10t-hoist-trolley-1.webp          | 900x1200     |     148.5 KB
+27 | hero/bg-shipyard.webp                                          | 1400x788     |     140.1 KB
+28 | hero/hero-crane.webp                                           | 1600x900     |     138.4 KB
+29 | og/og-prod-ld-single-girder-overhead-crane.jpg                 | 1200x630     |     136.7 KB
+30 | deliveries/2026-10-indonesia-european-hoist-and-parts-3.webp   | 900x1200     |     135.8 KB
+
+--- 7. TOP 30 LARGEST IMAGES AFTER OPTIMIZATION ---
+ # | IMAGE                                                          | DIM AFTER    | AFTER (KB)
+-----------------------------------------------------------------------------------------------
+ 1 | brand/logo-horizontal.png                                      | 900x300      |    188.1 KB
+ 2 | deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-1.webp       | 1080x1080    |    179.4 KB
+ 3 | deliveries/2026-01-vietnam-15t-lifting-electromagnet-3.webp    | 1080x1080    |    138.6 KB
+ 4 | og/og-prod-ld-single-girder-overhead-crane.jpg                 | 1200x630     |    136.7 KB
+ 5 | certificates/ce-electric-hoist.webp                            | 1100x1600    |    135.4 KB
+ 6 | certificates/ce-overhead-crane.webp                            | 1100x1600    |    134.7 KB
+ 7 | certificates/ce-gantry-crane.webp                              | 1100x1600    |    131.8 KB
+ 8 | og/og-prod-free-standing-360-degree-jib-crane.jpg              | 1200x630     |    129.8 KB
+ 9 | deliveries/2026-07-lithuania-f24-8d-remote-control-1.webp      | 1080x1080    |    129.6 KB
+10 | deliveries/2026-09-zimbabwe-european-single-girder-machinery-1.webp | 1080x810     |    128.0 KB
+11 | og/og-prod-rmg-rail-mounted-container-gantry-crane.jpg         | 1200x630     |    125.6 KB
+12 | hero/bg-shipyard.webp                                          | 1279x720     |    123.4 KB
+13 | deliveries/2026-12-china-zhoushan-150t-gantry-crane-1.webp     | 1080x810     |    123.0 KB
+14 | deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-3.webp       | 1080x1080    |    121.9 KB
+15 | certificates/iso-45001-2018.webp                               | 1096x1600    |    121.0 KB
+16 | og/og-prod-double-girder-gantry-crane.jpg                      | 1200x630     |    120.3 KB
+17 | deliveries/2026-08-south-africa-20t-double-girder-3.webp       | 1080x1080    |    119.6 KB
+18 | deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-2.webp       | 1080x1080    |    118.4 KB
+19 | deliveries/2026-11-ghana-12-single-girder-cranes-1.webp        | 1080x810     |    117.6 KB
+20 | certificates/iso-14001-2015.webp                               | 1101x1600    |    117.1 KB
+21 | certificates/iso-9001-2015.webp                                | 1099x1600    |    114.6 KB
+22 | deliveries/2026-11-ghana-12-single-girder-cranes-2.webp        | 810x1080     |    112.1 KB
+23 | og/og-prod-portable-container-gantry-crane.jpg                 | 1200x630     |    110.4 KB
+24 | og/og-prod-truss-double-girder-beam-launcher.jpg               | 1200x630     |    110.3 KB
+25 | og/og-contact.jpg                                              | 1200x630     |    108.5 KB
+26 | og/og-cat-beam-launchers.jpg                                   | 1200x630     |    108.4 KB
+27 | og/og-home.jpg                                                 | 1200x630     |    107.2 KB
+28 | og/og-prod-mobile-scissor-lift-platform.jpg                    | 1200x630     |    105.5 KB
+29 | og/og-prod-slow-speed-electric-winch.jpg                       | 1200x630     |    105.2 KB
+30 | deliveries/2026-08-south-africa-20t-double-girder-2.webp       | 1080x608     |    103.1 KB

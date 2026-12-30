@@ -1,0 +1,460 @@
+{
+  "timestamp_utc": "2026-12-30T04:00:47Z",
+  "summary": {
+    "total_files": 619,
+    "optimized_files": 561,
+    "before_bytes": 28907208,
+    "after_bytes": 21610406,
+    "before_mb": 27.57,
+    "after_mb": 20.61,
+    "saved_mb": 6.96,
+    "saved_pct": 25.2,
+    "atf_before_kb": 473.9,
+    "atf_after_kb": 368.9
+  },
+  "saved_kb_by_group": {
+    "deliveries_thumbs": 1243.0,
+    "deliveries_full": 3287.9,
+    "products_thumbs": 129.1,
+    "products_cards": 362.5,
+    "products_full": 1508.5,
+    "products_components": 127.0,
+    "hero_mobile": 4.9,
+    "hero_desktop": 37.0,
+    "hero_card": 6.8,
+    "hero_other": 124.5,
+    "certificates_full": 276.0,
+    "about_full": 18.6
+  },
+  "key_atf_before": {
+    "hero/hero-crane.webp": {
+      "kb": 138.4,
+      "dim": "1600x900"
+    },
+    "hero/hero-crane-mobile.webp": {
+      "kb": 36.1,
+      "dim": "720x540"
+    },
+    "hero/transhoist-logo-crane-card.webp": {
+      "kb": 24.0,
+      "dim": "760x475"
+    },
+    "hero/bg-shipyard.webp": {
+      "kb": 140.1,
+      "dim": "1400x788"
+    },
+    "brand/logo-horizontal-header.webp": {
+      "kb": 8.1,
+      "dim": "360x120"
+    },
+    "products/ld-single-girder-overhead-crane-flow-2.webp": {
+      "kb": 93.5,
+      "dim": "1200x900"
+    },
+    "products/europe-standard-single-girder-gantry-crane-card.webp": {
+      "kb": 33.7,
+      "dim": "800x600"
+    }
+  },
+  "key_atf_after": {
+    "hero/hero-crane.webp": {
+      "kb": 101.4,
+      "dim": "1440x810"
+    },
+    "hero/hero-crane-mobile.webp": {
+      "kb": 31.3,
+      "dim": "576x432"
+    },
+    "hero/transhoist-logo-crane-card.webp": {
+      "kb": 17.1,
+      "dim": "720x450"
+    },
+    "hero/bg-shipyard.webp": {
+      "kb": 123.4,
+      "dim": "1279x720"
+    },
+    "brand/logo-horizontal-header.webp": {
+      "kb": 8.1,
+      "dim": "360x120"
+    },
+    "products/ld-single-girder-overhead-crane-flow-2.webp": {
+      "kb": 69.7,
+      "dim": "1000x750"
+    },
+    "products/europe-standard-single-girder-gantry-crane-card.webp": {
+      "kb": 17.9,
+      "dim": "640x480"
+    }
+  },
+  "top30_before": [
+    {
+      "file": "deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-1.webp",
+      "kb": 311.5,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-01-vietnam-15t-lifting-electromagnet-3.webp",
+      "kb": 250.0,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-2.webp",
+      "kb": 228.4,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-07-lithuania-f24-8d-remote-control-1.webp",
+      "kb": 226.7,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-3.webp",
+      "kb": 221.6,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-11-ghana-12-single-girder-cranes-1.webp",
+      "kb": 210.6,
+      "dim": "1200x900"
+    },
+    {
+      "file": "deliveries/2026-09-zimbabwe-european-single-girder-machinery-1.webp",
+      "kb": 209.3,
+      "dim": "1200x900"
+    },
+    {
+      "file": "deliveries/2026-08-south-africa-20t-double-girder-3.webp",
+      "kb": 203.9,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-11-ghana-12-single-girder-cranes-2.webp",
+      "kb": 199.6,
+      "dim": "900x1200"
+    },
+    {
+      "file": "brand/logo-horizontal.png",
+      "kb": 188.1,
+      "dim": "900x300"
+    },
+    {
+      "file": "certificates/ce-electric-hoist.webp",
+      "kb": 185.9,
+      "dim": "1272x1850"
+    },
+    {
+      "file": "certificates/ce-overhead-crane.webp",
+      "kb": 185.8,
+      "dim": "1272x1850"
+    },
+    {
+      "file": "deliveries/2026-07-indonesia-jib-crane-3.webp",
+      "kb": 185.5,
+      "dim": "900x1200"
+    },
+    {
+      "file": "deliveries/2026-07-zimbabwe-electric-hoist-spare-parts-2.webp",
+      "kb": 185.1,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-07-zimbabwe-electric-hoist-spare-parts-1.webp",
+      "kb": 185.0,
+      "dim": "1200x1200"
+    },
+    {
+      "file": "deliveries/2026-12-indonesia-5t-ld-single-girder-2.webp",
+      "kb": 184.7,
+      "dim": "900x1200"
+    },
+    {
+      "file": "certificates/ce-gantry-crane.webp",
+      "kb": 180.4,
+      "dim": "1272x1850"
+    },
+    {
+      "file": "deliveries/2026-12-china-zhoushan-150t-gantry-crane-1.webp",
+      "kb": 178.1,
+      "dim": "1200x900"
+    },
+    {
+      "file": "deliveries/2026-07-indonesia-jib-crane-1.webp",
+      "kb": 176.6,
+      "dim": "1200x900"
+    },
+    {
+      "file": "deliveries/2026-07-indonesia-jib-crane-2.webp",
+      "kb": 175.2,
+      "dim": "900x1200"
+    },
+    {
+      "file": "deliveries/2026-08-south-africa-20t-double-girder-2.webp",
+      "kb": 171.8,
+      "dim": "1200x675"
+    },
+    {
+      "file": "certificates/iso-45001-2018.webp",
+      "kb": 164.0,
+      "dim": "1267x1850"
+    },
+    {
+      "file": "deliveries/2026-01-mongolia-drs-wheel-blocks-2.webp",
+      "kb": 160.1,
+      "dim": "1200x960"
+    },
+    {
+      "file": "certificates/iso-14001-2015.webp",
+      "kb": 158.5,
+      "dim": "1273x1850"
+    },
+    {
+      "file": "certificates/iso-9001-2015.webp",
+      "kb": 156.1,
+      "dim": "1271x1850"
+    },
+    {
+      "file": "deliveries/2026-11-lithuania-10t-hoist-trolley-1.webp",
+      "kb": 148.5,
+      "dim": "900x1200"
+    },
+    {
+      "file": "hero/bg-shipyard.webp",
+      "kb": 140.1,
+      "dim": "1400x788"
+    },
+    {
+      "file": "hero/hero-crane.webp",
+      "kb": 138.4,
+      "dim": "1600x900"
+    },
+    {
+      "file": "og/og-prod-ld-single-girder-overhead-crane.jpg",
+      "kb": 136.7,
+      "dim": "1200x630"
+    },
+    {
+      "file": "deliveries/2026-10-indonesia-european-hoist-and-parts-3.webp",
+      "kb": 135.8,
+      "dim": "900x1200"
+    }
+  ],
+  "top30_after": [
+    {
+      "file": "brand/logo-horizontal.png",
+      "kb": 188.1,
+      "dim": "900x300"
+    },
+    {
+      "file": "deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-1.webp",
+      "kb": 179.4,
+      "dim": "1080x1080"
+    },
+    {
+      "file": "deliveries/2026-01-vietnam-15t-lifting-electromagnet-3.webp",
+      "kb": 138.6,
+      "dim": "1080x1080"
+    },
+    {
+      "file": "og/og-prod-ld-single-girder-overhead-crane.jpg",
+      "kb": 136.7,
+      "dim": "1200x630"
+    },
+    {
+      "file": "certificates/ce-electric-hoist.webp",
+      "kb": 135.4,
+      "dim": "1100x1600"
+    },
+    {
+      "file": "certificates/ce-overhead-crane.webp",
+      "kb": 134.7,
+      "dim": "1100x1600"
+    },
+    {
+      "file": "certificates/ce-gantry-crane.webp",
+      "kb": 131.8,
+      "dim": "1100x1600"
+    },
+    {
+      "file": "og/og-prod-free-standing-360-degree-jib-crane.jpg",
+      "kb": 129.8,
+      "dim": "1200x630"
+    },
+    {
+      "file": "deliveries/2026-07-lithuania-f24-8d-remote-control-1.webp",
+      "kb": 129.6,
+      "dim": "1080x1080"
+    },
+    {
+      "file": "deliveries/2026-09-zimbabwe-european-single-girder-machinery-1.webp",
+      "kb": 128.0,
+      "dim": "1080x810"
+    },
+    {
+      "file": "og/og-prod-rmg-rail-mounted-container-gantry-crane.jpg",
+      "kb": 125.6,
+      "dim": "1200x630"
+    },
+    {
+      "file": "hero/bg-shipyard.webp",
+      "kb": 123.4,
+      "dim": "1279x720"
+    },
+    {
+      "file": "deliveries/2026-12-china-zhoushan-150t-gantry-crane-1.webp",
+      "kb": 123.0,
+      "dim": "1080x810"
+    },
+    {
+      "file": "deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-3.webp",
+      "kb": 121.9,
+      "dim": "1080x1080"
+    },
+    {
+      "file": "certificates/iso-45001-2018.webp",
+      "kb": 121.0,
+      "dim": "1096x1600"
+    },
+    {
+      "file": "og/og-prod-double-girder-gantry-crane.jpg",
+      "kb": 120.3,
+      "dim": "1200x630"
+    },
+    {
+      "file": "deliveries/2026-08-south-africa-20t-double-girder-3.webp",
+      "kb": 119.6,
+      "dim": "1080x1080"
+    },
+    {
+      "file": "deliveries/2026-05-kyrgyzstan-8t-ld-single-girder-2.webp",
+      "kb": 118.4,
+      "dim": "1080x1080"
+    },
+    {
+      "file": "deliveries/2026-11-ghana-12-single-girder-cranes-1.webp",
+      "kb": 117.6,
+      "dim": "1080x810"
+    },
+    {
+      "file": "certificates/iso-14001-2015.webp",
+      "kb": 117.1,
+      "dim": "1101x1600"
+    },
+    {
+      "file": "certificates/iso-9001-2015.webp",
+      "kb": 114.6,
+      "dim": "1099x1600"
+    },
+    {
+      "file": "deliveries/2026-11-ghana-12-single-girder-cranes-2.webp",
+      "kb": 112.1,
+      "dim": "810x1080"
+    },
+    {
+      "file": "og/og-prod-portable-container-gantry-crane.jpg",
+      "kb": 110.4,
+      "dim": "1200x630"
+    },
+    {
+      "file": "og/og-prod-truss-double-girder-beam-launcher.jpg",
+      "kb": 110.3,
+      "dim": "1200x630"
+    },
+    {
+      "file": "og/og-contact.jpg",
+      "kb": 108.5,
+      "dim": "1200x630"
+    },
+    {
+      "file": "og/og-cat-beam-launchers.jpg",
+      "kb": 108.4,
+      "dim": "1200x630"
+    },
+    {
+      "file": "og/og-home.jpg",
+      "kb": 107.2,
+      "dim": "1200x630"
+    },
+    {
+      "file": "og/og-prod-mobile-scissor-lift-platform.jpg",
+      "kb": 105.5,
+      "dim": "1200x630"
+    },
+    {
+      "file": "og/og-prod-slow-speed-electric-winch.jpg",
+      "kb": 105.2,
+      "dim": "1200x630"
+    },
+    {
+      "file": "deliveries/2026-08-south-africa-20t-double-girder-2.webp",
+      "kb": 103.1,
+      "dim": "1080x608"
+    }
+  ],
+  "lighthouse_after": [
+    {
+      "label": "EN Home",
+      "url": "https://export.transhoists.com/",
+      "performance": 99,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "fcp": "1.2 s",
+      "lcp": "1.5 s",
+      "cls": "0",
+      "tbt": "100 ms",
+      "si": "2.4 s"
+    },
+    {
+      "label": "AR Home (RTL)",
+      "url": "https://export.transhoists.com/ar/",
+      "performance": 97,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "fcp": "1.4 s",
+      "lcp": "1.7 s",
+      "cls": "0",
+      "tbt": "170 ms",
+      "si": "2.7 s"
+    },
+    {
+      "label": "FR Gantry Category",
+      "url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "performance": 99,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "fcp": "1.4 s",
+      "lcp": "1.5 s",
+      "cls": "0",
+      "tbt": "70 ms",
+      "si": "2.2 s"
+    },
+    {
+      "label": "EN LD Product",
+      "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "performance": 99,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "fcp": "1.3 s",
+      "lcp": "1.9 s",
+      "cls": "0",
+      "tbt": "80 ms",
+      "si": "2.2 s"
+    },
+    {
+      "label": "EN Contact",
+      "url": "https://export.transhoists.com/contact/",
+      "performance": 99,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "fcp": "1.2 s",
+      "lcp": "1.2 s",
+      "cls": "0",
+      "tbt": "100 ms",
+      "si": "2.0 s"
+    }
+  ]
+}

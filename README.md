@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://28aa9f6c.transhoist-export.pages.dev
+- **Snapshot URL**: https://f72fbbb1.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -80,6 +80,22 @@
 ## Round 89 Evidence Supplement (Baseline `28aa9f6c` — No Code Bugs Found, No Redeploy)
 - Added verbatim raw logs **`13_SCAN_LOGS.{txt,json}`**, **`14_PATENT_404_LOG.txt`** (`6/6` origin 404, `347/347` site images HTTP 200), **`15_FORM_TEST_LOG.{txt,json}`** (`9/9` PASS mocked), plus 4 browser screenshots (`21`–`24`).
 
+| 47 | `16_404_LOCALIZATION_LOG.txt` | 12.1 KB | 五语种+中文 404 真实 HTTP 404 / noindex / AR RTL 实测原文日志 + 移动端 360px 走查记录 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/16_404_LOCALIZATION_LOG.txt) | [live](https://export.transhoists.com/fr/nonexistent-test-404) |
+| 48 | `17_IMAGE_OPTIMIZATION_REPORT.txt` | 7.9 KB | 全站 619 张图片优化前后对比（27.57→20.61 MB / -25.2%）、Top 30、首屏 ATF 与 Lighthouse 前后对比 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/17_IMAGE_OPTIMIZATION_REPORT.txt) | [live](https://export.transhoists.com/) |
+| 49 | `17_IMAGE_OPTIMIZATION_REPORT.json` | 11.4 KB | 图片体积优化与 Lighthouse 复测原始结构化 JSON | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/17_IMAGE_OPTIMIZATION_REPORT.json) | [live](https://export.transhoists.com/) |
+| 50 | `06_shots/25_404_en.jpg` | 70.8 KB | EN 404 实测截图（HTTP 404 + noindex + 热门分类） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/25_404_en.jpg) | [live](https://export.transhoists.com/nonexistent-test-404) |
+| 51 | `06_shots/26_404_fr.jpg` | 74.2 KB | FR 法语 404 实测截图（HTTP 404 + noindex） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/26_404_fr.jpg) | [live](https://export.transhoists.com/fr/nonexistent-test-404) |
+| 52 | `06_shots/27_404_es.jpg` | 75.3 KB | ES 西语 404 实测截图（HTTP 404 + noindex） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/27_404_es.jpg) | [live](https://export.transhoists.com/es/nonexistent-test-404) |
+| 53 | `06_shots/28_404_ar.jpg` | 67.7 KB | AR 阿拉伯语 RTL 404 实测截图（HTTP 404 + dir=rtl） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/28_404_ar.jpg) | [live](https://export.transhoists.com/ar/nonexistent-test-404) |
+| 54 | `06_shots/29_404_ru.jpg` | 78.1 KB | RU 俄语 404 实测截图（HTTP 404 + noindex） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/29_404_ru.jpg) | [live](https://export.transhoists.com/ru/nonexistent-test-404) |
+| 55 | `06_shots/30_ru_mobile_360_sticky_bar.jpg` | 54.8 KB | RU 360px 窄屏底部悬浮栏无截断复测截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/30_ru_mobile_360_sticky_bar.jpg) | [live](https://export.transhoists.com/ru/) |
+
+## Round 90 Upgrade — Localized 404 + Image Optimization + Mobile UX (Snapshot `f72fbbb1`, Zero URL Changes)
+- **Localized True HTTP 404**: `/`, `/fr/`, `/es/`, `/ar/` (`dir="rtl"`), `/ru/`, `/zh-cn/` all return **real HTTP `404`** (never soft-404 `200`), `X-Robots-Tag: noindex, nofollow`, localized copy, 3 CTAs, 8 popular category links, and full 6 security headers (`16_404_LOCALIZATION_LOG.txt` + `06_shots/25`–`29`).
+- **Site-Wide Image Optimization**: Pure photographic resize + WebP `method=6` re-encode (`619` files, `561` reduced, zero content alteration): **`27.57 MB → 20.61 MB` (`-6.96 MB / -25.2%`)**, key ATF images **`473.9 → 368.9 KB` (`-22.2%`)**, plus LCP `<link rel="preload" fetchpriority="high">` on product & category views and `#lightbox-img` `width/height` (`17_IMAGE_OPTIMIZATION_REPORT.{txt,json}`).
+- **Live Lighthouse Mobile 5-Page Re-Audit**: `EN Home 99`, `AR Home 97`, `FR Gantry 99 (LCP 1.5s, -0.2s)`, `EN LD Product 99 (LCP 1.9s, -0.4s)`, `EN Contact 99`; **A11y 100 / Best Practices 100 / SEO 100 / CLS 0** on all 5 pages (`12_LIGHTHOUSE_SUMMARY.{txt,json}` + updated `06_shots/19_lighthouse_mobile_scores.jpg`).
+- **Mobile 360px & AR Footer UX Polish**: Fixed `ru` `360px` country placeholder clipping, `es`/`ru` `360px` sticky bar ellipsis (`Чат WhatsApp` / `Быстрый запрос →`), and `ar` desktop footer `↑` overlap on `شروط الاستخدام` (updated shots `11`, `14`, `15`, `30`).
+
 ## Key Visual Evidence Previews
 
 ### Dual-Region Form E / Standard CO Separation (`en` Gantry Category)
@@ -116,3 +132,11 @@
 ![Form Timelock](06_shots/22_form_timelock_error.jpg)
 ![Form Spam Block](06_shots/23_form_spam_blocked.jpg)
 ![Form Mock Thank You](06_shots/24_form_mock_thankyou.jpg)
+
+### Localized True HTTP 404 Screenshots (EN / FR / ES / AR RTL / RU) & RU 360px Sticky Bar
+![EN 404](06_shots/25_404_en.jpg)
+![FR 404](06_shots/26_404_fr.jpg)
+![ES 404](06_shots/27_404_es.jpg)
+![AR RTL 404](06_shots/28_404_ar.jpg)
+![RU 404](06_shots/29_404_ru.jpg)
+![RU 360px Sticky Bar](06_shots/30_ru_mobile_360_sticky_bar.jpg)

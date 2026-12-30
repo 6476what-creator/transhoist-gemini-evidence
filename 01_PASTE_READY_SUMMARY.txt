@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://28aa9f6c.transhoist-export.pages.dev
+Snapshot URL: https://f72fbbb1.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -32,9 +32,8 @@ Date: 2026-12-30
    - Evidence: 04_FLOW_RMG_IMAGE_AUDIT.md, 04_rmg_comparison_compressed.jpg
 
 6. Arabic RTL Layout, BiDi Hotfixes & 360px Form Breathing Room
-   - Status: PASS (overflow=0 across 1280x800 & 360x800; honeypot left:-9999px fixed to clip:rect; footer legal name & 6 product H1 model tokens wrapped with Unicode LRI/PDI; sticky first col rightDiff=1px verified)
-   - Minor non-blocking note: en contact 360px Crane Type placeholder truncates 2 chars ("Crar"); desktop 1280px ar footer back-to-top button slightly overlaps bottom-left link at scroll bottom.
-   - Evidence: 06_shots/06_ar_contact_mobile_360.jpg, 06_shots/08_ar_ld_trustcard_h1.jpg, 06_shots/11_ar_footer_bidi.jpg, 06_shots/12_en_contact_mobile_360.jpg
+   - Status: PASS (overflow=0 across 1280x800 & 360x800; honeypot left:-9999px fixed to clip:rect; footer legal name & 6 product H1 model tokens wrapped with Unicode LRI/PDI; sticky first col rightDiff=1px verified; AR desktop footer back-to-top spacing fixed via md:pe-14; RU 360px country placeholder & ES/RU 360px sticky bar truncation all resolved)
+   - Evidence: 06_shots/06_ar_contact_mobile_360.jpg, 06_shots/08_ar_ld_trustcard_h1.jpg, 06_shots/11_ar_footer_bidi.jpg, 06_shots/12_en_contact_mobile_360.jpg, 06_shots/14_es_contact_mobile_360.jpg, 06_shots/15_ru_contact_mobile_360.jpg, 06_shots/30_ru_mobile_360_sticky_bar.jpg
 
 7. Split Per-Locale Sitemaps, Robots, GSC Verification Meta & IndexNow
    - Status: PASS
@@ -103,3 +102,31 @@ Date: 2026-12-30
   * Full-site unique image live HEAD scan: 347/347 HTTP 200 (0 broken images).
   * Browser 404 screenshot: 06_shots/21_patent_img_404_browser.jpg.
 - 15_FORM_TEST_LOG.{txt,json}: Live Playwright 9/9 PASS (mocked Web3Forms HTTP 200, ZERO real emails sent): dual honeypots, <3s timelock (shot 22), invalid contact, name min len, message >2000 chars, spam kw + 2 URLs (shot 23), country URL injection, valid submit -> /thank-you/ (shot 24).
+
+[ROUND 90 UPGRADE — LOCALIZED 404 + IMAGE SPEED OPT + MOBILE UX (Snapshot f72fbbb1 — Zero URL Changes)]
+- 16_404_LOCALIZATION_LOG.txt + 06_shots/25_404_en.jpg..29_404_ru.jpg:
+  * Real HTTP 404 (NO soft-404 200!) verified via curl -I + Playwright across all 6 prefixes:
+    - /nonexistent-test-404 -> HTTP 404, lang=en dir=ltr, X-Robots-Tag: noindex, nofollow, H1 "Page Not Found"
+    - /fr/nonexistent-test-404 -> HTTP 404, lang=fr dir=ltr, X-Robots-Tag: noindex, nofollow, H1 "Page introuvable"
+    - /es/nonexistent-test-404 -> HTTP 404, lang=es dir=ltr, X-Robots-Tag: noindex, nofollow, H1 "Página no encontrada"
+    - /ar/nonexistent-test-404 -> HTTP 404, lang=ar dir=rtl, X-Robots-Tag: noindex, nofollow, H1 "الصفحة غير موجودة"
+    - /ru/nonexistent-test-404 -> HTTP 404, lang=ru dir=ltr, X-Robots-Tag: noindex, nofollow, H1 "Страница не найдена"
+    - /zh-cn/nonexistent-test-404 -> HTTP 404, lang=zh-CN dir=ltr, X-Robots-Tag: noindex, nofollow, H1 "页面未找到"
+  * Every 404 page includes full header/footer navigation, 3 localized CTAs (Browse Products / Back to Home / Contact Us), 8 popular equipment category pills, 6 security headers, and overflow=0px.
+  * LanguageSwitcher on 404-* pages links cleanly to target locale home (0 broken internal links across 277 pages).
+- 17_IMAGE_OPTIMIZATION_REPORT.{txt,json}:
+  * Pure photographic resize + WebP method=6 re-encode across 619 images (561 reduced; ZERO content edits to tonnage plates/workers/backgrounds; originals backed up outside repo).
+  * Total image weight: 27.57 MB -> 20.61 MB (-6.96 MB / -25.2%).
+  * Key ATF images sum: 473.9 KB -> 368.9 KB (-105.0 KB / -22.2%); desktop hero 138.4->101.4 KB, mobile hero 36.1->31.3 KB, LD main photo 93.5->69.7 KB, Europe gantry card 33.7->17.9 KB.
+  * Added LCP preloadImage + fetchpriority="high" on ProductDetailView & CategoryView, reduced CategoryView eager cards from 3 to 1 (rest lazy), added width="1" height="1" on #lightbox-img (0 missing width/height site-wide).
+- Updated Live Lighthouse Mobile 5-Page Scores (12_LIGHTHOUSE_SUMMARY.{txt,json} + 06_shots/19_lighthouse_mobile_scores.jpg):
+  * EN Home:            99 / 100 / 100 / 100 (FCP 1.2s, LCP 1.5s, CLS 0, TBT 100ms)
+  * AR Home (RTL):      97 / 100 / 100 / 100 (FCP 1.4s, LCP 1.7s, CLS 0, TBT 170ms)
+  * FR Gantry Category: 99 / 100 / 100 / 100 (FCP 1.4s, LCP 1.5s [-0.2s], CLS 0, TBT 70ms)
+  * EN LD Product:      99 / 100 / 100 / 100 (FCP 1.3s, LCP 1.9s [-0.4s], CLS 0, TBT 80ms)
+  * EN Contact:         99 / 100 / 100 / 100 (FCP 1.2s, LCP 1.2s, CLS 0, TBT 100ms)
+- Mobile 360px & AR Footer UX Fixes Verified (14/14 mobile pages overflow=0px, pageerrors=0):
+  * RU 360px country placeholder ("Казахстан, Узбекистан, Беларусь, Кыргызстан"): 0 clip (shot 15).
+  * ES & RU 360px bottom sticky CTA bar ("WhatsApp Directo / Cotización Rápida →" & "Чат WhatsApp / Быстрый запрос →"): 0 clip (shots 14, 15, 30).
+  * AR 1280px footer back-to-top button overlap on "شروط الاستخدام": fixed via md:pe-14 (shot 11).
+- Validators & Deployment: check-i18n / audit-site / validate-seo / audit-en-chinglish ALL EXIT=0; IndexNow 220 URLs HTTP 200; legacy apex transhoists.com untouched (HTTP 200 nginx).
