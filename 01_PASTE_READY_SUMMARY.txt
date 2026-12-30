@@ -244,3 +244,16 @@ Date: 2026-12-30
   * 06_shots/70_prefill_en_contact_mobile_360.jpg (EN /contact/ prefilled on 360px mobile, 0 overflow)
   * 06_shots/71_prefill_ar_product_form_desktop.jpg (AR RTL LD Product embedded prefilled form)
   * 06_shots/72_prefill_whatsapp_5locale_decoded.jpg (Live decoded 5-locale WhatsApp prefill card, 9/9 PASS)
+
+[DATA FLYWHEEL DATABASE — 12 BUYER PERSONAS + 370 KEYWORDS + 30 CONTENT TOPICS (Baseline 454c7cca, Zero Site Copy/URL Changes)]
+- Google Sheet: TransHoist Export Data Flywheel -> https://docs.google.com/spreadsheets/d/<PRIVATE_GOOGLE_SHEET_ID_REDACTED>/edit (ID redacted for public repo; 6 interconnected tabs, frozen headers, 7 dropdown validations).
+- Personas (12 rows x 15 cols): P-EN-01..04 (Southern Africa / ASEAN / Global Ports / Bridge EPC), P-FR-01..02 (Francophone Africa Mining & Ports), P-ES-01..02 (LATAM Mining & Manufacturing), P-AR-01..02 (GCC & North Africa), P-RU-01..02 (Central Asia & CIS). ALL 12 explicitly labeled '市场假设·待询盘验证' (0 fabricated customer data) with unified pitch points (T/T 30/70, 12-month warranty, 4-tier lead times, neutral CO).
+- Keywords (370 rows x 14 cols): 74 per locale x 5 locales (en/fr/es/ar/ru), covering 8/8 categories (80 kw) + 29/29 products (290 kw); transactional/commercial intent prioritized; Volume & Rank strictly '待采集' (0 fabricated search volumes or rankings).
+- Cross-Tab Flywheel Linkage:
+  * Leads: Added Persona ID (dropdown) + KW ID columns (1 [示例] row only, 0 fake leads).
+  * Pages: Linked all 220 live URLs with Primary Persona ID + Core KW IDs.
+  * Content: 30 gap-driven first-batch topics (6 per locale x 5 locales), each linked to Persona ID + KW ID + live target URL.
+  * Weekly Review: Added 4 Persona/KW review & mismatch-gap columns (GAP-01..GAP-03 logged without changing URLs).
+- Evidence & Live-Exported Sanitized CSV Backups:
+  * 25_FLYWHEEL_PERSONAS_KEYWORDS.txt / 25_FLYWHEEL_PERSONAS_KEYWORDS.json
+  * 25_flywheel_csv/{personas,keywords,content_topics,pages_linked,weekly_review,leads_schema}.csv

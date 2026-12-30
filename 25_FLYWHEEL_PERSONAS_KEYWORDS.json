@@ -1,0 +1,613 @@
+{
+  "timestamp": "2026-12-30 15:05:42 +08:00",
+  "baseline_snapshot": "https://454c7cca.transhoist-export.pages.dev",
+  "production_url": "https://export.transhoists.com",
+  "site_copy_modified": false,
+  "urls_modified": false,
+  "spreadsheet_title": "TransHoist Export Data Flywheel (数据飞轮)",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/<PRIVATE_GOOGLE_SHEET_ID_REDACTED>/edit",
+  "tabs_schema": [
+    {
+      "file": "25_flywheel_csv/content_topics.csv",
+      "data_rows": 30,
+      "columns": 11,
+      "headers": [
+        "选题编号 Content ID",
+        "选题 Topic",
+        "语种 Locale",
+        "状态 Status",
+        "对应画像 Persona ID",
+        "关联关键词 KW ID",
+        "目标关键词 Target KW",
+        "关联落地页 Target URL",
+        "目标发布日 Publish Date",
+        "负责人 Owner",
+        "备注 Notes"
+      ],
+      "size_kb": 11.0
+    },
+    {
+      "file": "25_flywheel_csv/keywords.csv",
+      "data_rows": 370,
+      "columns": 14,
+      "headers": [
+        "关键词编号 KW ID",
+        "语种 Locale",
+        "关键词原文 Keyword",
+        "中文释义 Chinese Meaning",
+        "搜索意图 Intent",
+        "目标页面 URL Target URL",
+        "覆盖品类/产品 Slug",
+        "对应画像 Persona ID",
+        "优先级 Priority",
+        "月搜索量 Volume",
+        "当前排名 Pos",
+        "GSC 点击 Clicks",
+        "GSC 曝光 Impr",
+        "内容动作 Content Action"
+      ],
+      "size_kb": 131.5
+    },
+    {
+      "file": "25_flywheel_csv/leads_schema.csv",
+      "data_rows": 1,
+      "columns": 13,
+      "headers": [
+        "日期 Date",
+        "国家 Country",
+        "语种 Locale",
+        "产品 Product",
+        "来源页 Source URL",
+        "UTM",
+        "状态 Status",
+        "跟进人 Owner",
+        "报价金额 Quote USD",
+        "结果 Outcome",
+        "备注 Notes",
+        "关联画像 Persona ID",
+        "关联关键词 KW ID"
+      ],
+      "size_kb": 0.5
+    },
+    {
+      "file": "25_flywheel_csv/pages_linked.csv",
+      "data_rows": 220,
+      "columns": 11,
+      "headers": [
+        "URL",
+        "语种 Locale",
+        "页面类型 Type",
+        "Sitemap 文件",
+        "收录状态 Indexed Status",
+        "GSC 点击 Clicks",
+        "GSC 曝光 Impr",
+        "平均排名 Avg Pos",
+        "优化动作 Next Action",
+        "主画像 Primary Persona ID",
+        "核心词编号 Core KW IDs"
+      ],
+      "size_kb": 33.9
+    },
+    {
+      "file": "25_flywheel_csv/personas.csv",
+      "data_rows": 12,
+      "columns": 15,
+      "headers": [
+        "画像编号 Persona ID",
+        "语种 Locale",
+        "区域市场 Market",
+        "画像名称 Persona Name",
+        "目标国家 Target Countries",
+        "行业 Industry",
+        "决策角色 Role",
+        "典型设备与吨位 Typical Equipment & Tonnage",
+        "核心痛点 Pain Points",
+        "关键决策因素 Decision Factors",
+        "常用渠道 Channels",
+        "对应落地页 Target Landing Pages",
+        "成交话术要点 Pitch Points",
+        "依据状态 Basis",
+        "验证备注 Validation Notes"
+      ],
+      "size_kb": 13.6
+    },
+    {
+      "file": "25_flywheel_csv/weekly_review.csv",
+      "data_rows": 1,
+      "columns": 12,
+      "headers": [
+        "周次 Week",
+        "询盘数 Leads",
+        "有效询盘 Qualified",
+        "有效率 Rate",
+        "Top 转化页面 Top Pages",
+        "GSC 点击/曝光",
+        "本周完成动作 Actions Done",
+        "下周计划 Next Week",
+        "本周活跃画像 Top Personas",
+        "新进/上升关键词 Rising KW IDs",
+        "画像假设验证结论 Persona Validation",
+        "关键词与落地页错配/缺口记录 KW-Page Gaps"
+      ],
+      "size_kb": 0.9
+    }
+  ],
+  "dropdown_validations_applied": [
+    "Leads!L2:L300 -> 12 Persona IDs (P-EN-01..P-RU-02)",
+    "Keywords!H2:H500 -> 12 Persona IDs (P-EN-01..P-RU-02)",
+    "Keywords!E2:E500 -> Intent (交易 Transactional / 交易/商业 Commercial / 信息 Informational / 导航 Navigational)",
+    "Keywords!I2:I500 -> Priority (P0 / P1 / P2)",
+    "Content!E2:E200 -> 12 Persona IDs (P-EN-01..P-RU-02)",
+    "Content!D2:D200 -> Status (Idea 选题 / Draft 草稿 / Review 审核 / Published 已上线)",
+    "Personas!N2:N50 -> Basis (市场假设·待询盘验证 / 部分验证·迭代中 / 已由真实询盘验证)"
+  ],
+  "counts": {
+    "personas": 12,
+    "keywords_total": 370,
+    "keywords_by_locale": {
+      "en": 74,
+      "fr": 74,
+      "es": 74,
+      "ar": 74,
+      "ru": 74
+    },
+    "content_topics_total": 30,
+    "content_topics_by_locale": {
+      "en": 6,
+      "fr": 6,
+      "es": 6,
+      "ar": 6,
+      "ru": 6
+    },
+    "categories_covered": 8,
+    "products_covered": 29,
+    "unique_category_and_product_slugs_covered": 37,
+    "keywords_by_intent": {
+      "交易 Transactional": 225,
+      "交易/商业 Commercial": 145
+    },
+    "keywords_by_priority": {
+      "P0": 80,
+      "P1": 290
+    },
+    "keywords_by_persona": {
+      "P-AR-01": 42,
+      "P-AR-02": 32,
+      "P-EN-01": 18,
+      "P-EN-02": 44,
+      "P-EN-03": 4,
+      "P-EN-04": 8,
+      "P-ES-01": 30,
+      "P-ES-02": 44,
+      "P-FR-01": 54,
+      "P-FR-02": 20,
+      "P-RU-01": 30,
+      "P-RU-02": 44
+    },
+    "fabricated_volumes_or_ranks": 0,
+    "fabricated_customer_leads": 0
+  },
+  "personas_summary": [
+    {
+      "id": "P-EN-01",
+      "locale": "en",
+      "market": "南部非洲 Southern Africa",
+      "name": "南部非洲矿业与冶炼总工/采购",
+      "countries": "Zimbabwe, South Africa, Zambia",
+      "industry": "矿业 / 冶炼 / 重工加工",
+      "role": "采购经理 / 总工程师",
+      "equipment": "双梁桥机 10–50T、门式起重机 10–32T、重型电动葫芦 10–32T",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-EN-02",
+      "locale": "en",
+      "market": "东南亚 ASEAN (English)",
+      "name": "东南亚钢构与制造厂主/厂长",
+      "countries": "Philippines, Singapore, Indonesia, Vietnam, Thailand",
+      "industry": "钢结构 / 机械制造 / 车间装配",
+      "role": "企业主 / 工厂厂长 / 采购主管",
+      "equipment": "LD/欧标单梁桥机 3–20T、欧标与 CD/MD 电动葫芦 1–10T、旋臂吊 0.5–5T",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-EN-03",
+      "locale": "en",
+      "market": "全球港口与干港 Global Ports",
+      "name": "港口集装箱堆场与多式联运运营总监",
+      "countries": "Zimbabwe, South Africa, Philippines, Kenya, UAE",
+      "industry": "港口 / 干港堆场 / 集装箱物流",
+      "role": "项目总监 / 设备经理",
+      "equipment": "RMG 轨道集装箱门机 40–65T、便携式集装箱门机、双梁大吨位门机 32–200T",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-EN-04",
+      "locale": "en",
+      "market": "全球路桥 EPC Global Infrastructure",
+      "name": "路桥与预制梁 EPC 项目经理/总工",
+      "countries": "Philippines, Indonesia, South Africa, Zimbabwe, Nigeria",
+      "industry": "路桥基建 / 预制混凝土梁场",
+      "role": "EPC 项目经理 / 施工总工",
+      "equipment": "桁架双梁架桥机 80–250T、大跨度双梁门机 50–200T、慢速电动卷扬机",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-FR-01",
+      "locale": "fr",
+      "market": "法语非洲 Afrique Francophone",
+      "name": "法语非洲矿业与建材厂采购经理",
+      "countries": "Algérie, Maroc, Cameroun, Sénégal, Côte d'Ivoire",
+      "industry": "矿业 / 水泥建材 / 钢构制造",
+      "role": "采购经理（Responsable Achats）/ 技术经理",
+      "equipment": "欧标/通用双梁桥机 10–50T、单梁桥机 5–20T、电动葫芦 1–10T",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-FR-02",
+      "locale": "fr",
+      "market": "法语西非港口 Ports Francophones",
+      "name": "法语区港口与重工堆场工程经理",
+      "countries": "Cameroun, Sénégal, Côte d'Ivoire, Maroc, Algérie",
+      "industry": "港口堆场 / 预制混凝土 / 造船修船",
+      "role": "工程经理（Directeur Technique）/ 老板",
+      "equipment": "双梁门机 20–100T、无悬臂门机、RMG 集装箱门机 40–65T",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-ES-01",
+      "locale": "es",
+      "market": "拉美矿业与冶金 América Latina",
+      "name": "拉美矿业与重型冶炼采购/设备经理",
+      "countries": "Perú, Chile, México, Colombia",
+      "industry": "矿业 / 铜铁冶炼 / 重工装备",
+      "role": "采购经理（Gerente de Compras）/ 设备总工",
+      "equipment": "开式卷扬双梁桥机 20–200T、重型双梁门机 20–100T、HC/HM 重型葫芦 16–32T",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-ES-02",
+      "locale": "es",
+      "market": "拉美制造与预制 América Latina",
+      "name": "拉美制造车间与预制厂老板/采购",
+      "countries": "México, Colombia, Perú, Chile",
+      "industry": "机械加工 / 钢构制造 / 混凝土预制 / 仓储",
+      "role": "厂主（Propietario）/ 生产经理",
+      "equipment": "欧标/LD 单梁桥机 5–20T、移动龙门架 1–5T、旋臂吊、剪叉升降平台",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-AR-01",
+      "locale": "ar",
+      "market": "中东海湾 GCC & Middle East",
+      "name": "海湾工业园钢构与重工企业主/工程师",
+      "countries": "السعودية، الإمارات، العراق، عُمان",
+      "industry": "钢结构 / 石油配套加工 / 工业园区厂房",
+      "role": "企业主 / 项目工程师 / 采购总监",
+      "equipment": "欧标双梁桥机 10–32T、欧标单梁桥机 5–16T、室外门式起重机 10–50T",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-AR-02",
+      "locale": "ar",
+      "market": "北非工业与造船 North Africa",
+      "name": "北非造船、预制构件与仓储物流采购",
+      "countries": "مصر، الجزائر، المغرب",
+      "industry": "造船修船 / 预制建材 / 工业仓储",
+      "role": "采购经理 / 车间主管",
+      "equipment": "无悬臂门机、双梁门机 10–50T、CD/MD 与环链电动葫芦 1–10T、剪叉平台",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-RU-01",
+      "locale": "ru",
+      "market": "中亚重工与矿山 Central Asia",
+      "name": "中亚矿山、冶金与重型机械厂采购/总工",
+      "countries": "Казахстан, Узбекистан, Кыргызстан",
+      "industry": "矿业 / 冶金 / 重型机械制造",
+      "role": "总工程师（Главный инженер）/ 采购主管（Снабжение）",
+      "equipment": "双梁桥机 10–50T、双梁门机 20–100T、JM 慢速电动卷扬机、锻造车轮/卷筒",
+      "basis": "市场假设·待询盘验证"
+    },
+    {
+      "id": "P-RU-02",
+      "locale": "ru",
+      "market": "俄语区仓储与装配 CIS Warehousing",
+      "name": "独联体仓储物流与车间装配设备经理",
+      "countries": "Беларусь, Казахстан, Узбекистан, Кыргызстан",
+      "industry": "工业仓储 / 车间装配 / 轻工制造",
+      "role": "设备主管 / 厂长 / 采购专员",
+      "equipment": "LD/欧标单梁桥机 3–16T、欧标低净空葫芦、DRS 轮箱系统、剪叉升降平台",
+      "basis": "市场假设·待询盘验证"
+    }
+  ],
+  "content_topics_summary": [
+    {
+      "id": "CNT-EN-01",
+      "locale": "en",
+      "persona_id": "P-EN-01",
+      "kw_id": "KW-EN-002",
+      "target_kw": "overhead crane price zimbabwe south africa",
+      "topic": "How to Import Overhead Cranes to Zimbabwe & South Africa: Standard CO, Port Routing & 40HC Packing",
+      "target_url": "https://export.transhoists.com/products/overhead-cranes/"
+    },
+    {
+      "id": "CNT-EN-02",
+      "locale": "en",
+      "persona_id": "P-EN-02",
+      "kw_id": "KW-EN-023",
+      "target_kw": "ld single girder overhead crane 5 ton 10 ton price",
+      "topic": "50Hz vs 60Hz Crane Power Guide for Philippines & Southeast Asia (220V/440V/460V VFD Setup)",
+      "target_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/"
+    },
+    {
+      "id": "CNT-EN-03",
+      "locale": "en",
+      "persona_id": "P-EN-02",
+      "kw_id": "KW-EN-001",
+      "target_kw": "industrial overhead crane supplier china",
+      "topic": "Single vs Double Girder Overhead Crane (5T–50T): Wheel Load, Headroom & Total Export Cost",
+      "target_url": "https://export.transhoists.com/products/overhead-cranes/"
+    },
+    {
+      "id": "CNT-EN-04",
+      "locale": "en",
+      "persona_id": "P-EN-03",
+      "kw_id": "KW-EN-003",
+      "target_kw": "industrial gantry crane supplier china",
+      "topic": "40HC & 40OT Container Packing for Long-Span Gantry Cranes: Bolted Splice Engineering",
+      "target_url": "https://export.transhoists.com/products/gantry-cranes/"
+    },
+    {
+      "id": "CNT-EN-05",
+      "locale": "en",
+      "persona_id": "P-EN-03",
+      "kw_id": "KW-EN-033",
+      "target_kw": "rmg rail mounted container gantry crane 40t 65t price",
+      "topic": "RMG Rail-Mounted vs Mobile Container Gantry Crane for Dry Ports (40–65T Buying Guide)",
+      "target_url": "https://export.transhoists.com/products/rmg-rail-mounted-container-gantry-crane/"
+    },
+    {
+      "id": "CNT-EN-06",
+      "locale": "en",
+      "persona_id": "P-EN-04",
+      "kw_id": "KW-EN-009",
+      "target_kw": "bridge girder beam launcher supplier china",
+      "topic": "Precast Bridge Beam Launcher Selection (80–250T): Slope, Span & Runway Coordination Checklist",
+      "target_url": "https://export.transhoists.com/products/truss-double-girder-beam-launcher/"
+    },
+    {
+      "id": "CNT-FR-01",
+      "locale": "fr",
+      "persona_id": "P-FR-01",
+      "kw_id": "KW-FR-001",
+      "target_kw": "pont roulant industriel prix fournisseur chine",
+      "topic": "Guide d'achat Pont Roulant en Afrique Francophone : 380V/50Hz, CO Standard et Conteneur 40HC",
+      "target_url": "https://export.transhoists.com/fr/products/overhead-cranes/"
+    },
+    {
+      "id": "CNT-FR-02",
+      "locale": "fr",
+      "persona_id": "P-FR-02",
+      "kw_id": "KW-FR-004",
+      "target_kw": "grue portique chantier naval cameroun sénégal",
+      "topic": "Portique Extérieur pour Ports d'Afrique de l'Ouest : Anti-Corrosion Époxy et Pinces-Rails Anti-Vent",
+      "target_url": "https://export.transhoists.com/fr/products/gantry-cranes/"
+    },
+    {
+      "id": "CNT-FR-03",
+      "locale": "fr",
+      "persona_id": "P-FR-01",
+      "kw_id": "KW-FR-017",
+      "target_kw": "pont roulant monopoutre europeen 5t 10t prix",
+      "topic": "Pont Roulant Monopoutre Européen vs LD Standard (5–20T) : Hauteur Perdue et Charge par Roue",
+      "target_url": "https://export.transhoists.com/fr/products/europe-standard-single-girder-overhead-crane/"
+    },
+    {
+      "id": "CNT-FR-04",
+      "locale": "fr",
+      "persona_id": "P-FR-01",
+      "kw_id": "KW-FR-005",
+      "target_kw": "palan electrique cable acier fournisseur chine",
+      "topic": "Palan Électrique à Câble FEM vs CD/MD (1–10T) : Délais 7–15 Jours et Maintenance",
+      "target_url": "https://export.transhoists.com/fr/products/electric-hoists/"
+    },
+    {
+      "id": "CNT-FR-05",
+      "locale": "fr",
+      "persona_id": "P-FR-02",
+      "kw_id": "KW-FR-033",
+      "target_kw": "portique a conteneurs sur rails rmg 40t 65t prix",
+      "topic": "Portique à Conteneurs RMG 40–65T : Critères de Sélection pour Terminaux Intermodaux",
+      "target_url": "https://export.transhoists.com/fr/products/rmg-rail-mounted-container-gantry-crane/"
+    },
+    {
+      "id": "CNT-FR-06",
+      "locale": "fr",
+      "persona_id": "P-FR-01",
+      "kw_id": "KW-FR-015",
+      "target_kw": "pieces detachees pont roulant fournisseur chine",
+      "topic": "Pièces Détachées de Pont Roulant (Blocs-Roues DRS, Galets Forgés 42CrMo) : Guide de Remplacement",
+      "target_url": "https://export.transhoists.com/fr/products/crane-accessories/"
+    },
+    {
+      "id": "CNT-ES-01",
+      "locale": "es",
+      "persona_id": "P-ES-01",
+      "kw_id": "KW-ES-002",
+      "target_kw": "puente grua para taller industrial peru mexico",
+      "topic": "Guía de Voltaje para Puentes Grúa en América Latina: 440V/60Hz (Perú, México) vs 380V/50Hz (Chile)",
+      "target_url": "https://export.transhoists.com/es/products/overhead-cranes/"
+    },
+    {
+      "id": "CNT-ES-02",
+      "locale": "es",
+      "persona_id": "P-ES-01",
+      "kw_id": "KW-ES-021",
+      "target_kw": "puente grua birrail carro cabrestante abierto 50t 100t",
+      "topic": "Puente Grúa Birraíl de Cabrestante Abierto (50–200T) para Minería y Siderurgia en Perú y Chile",
+      "target_url": "https://export.transhoists.com/es/products/double-girder-open-winch-overhead-crane/"
+    },
+    {
+      "id": "CNT-ES-03",
+      "locale": "es",
+      "persona_id": "P-ES-02",
+      "kw_id": "KW-ES-001",
+      "target_kw": "puente grua industrial proveedor china precio",
+      "topic": "Cómo Importar Grúas desde China a América Latina: CO Estándar, Empaque 40HC y Pago T/T 30/70",
+      "target_url": "https://export.transhoists.com/es/contact/"
+    },
+    {
+      "id": "CNT-ES-04",
+      "locale": "es",
+      "persona_id": "P-ES-02",
+      "kw_id": "KW-ES-003",
+      "target_kw": "grua portico industrial precio proveedor china",
+      "topic": "Grúa Pórtico Monorraíl vs Birraíl para Patios de Prefabricados de Hormigón (10–50T)",
+      "target_url": "https://export.transhoists.com/es/products/gantry-cranes/"
+    },
+    {
+      "id": "CNT-ES-05",
+      "locale": "es",
+      "persona_id": "P-ES-02",
+      "kw_id": "KW-ES-005",
+      "target_kw": "polipasto electrico cable acero proveedor china",
+      "topic": "Polipastos Eléctricos CD/MD vs FEM (1–32T): Plazo 7–15 Días y Criterios de Ciclo de Trabajo",
+      "target_url": "https://export.transhoists.com/es/products/electric-hoists/"
+    },
+    {
+      "id": "CNT-ES-06",
+      "locale": "es",
+      "persona_id": "P-ES-02",
+      "kw_id": "KW-ES-011",
+      "target_kw": "plataforma elevadora tijera proveedor china",
+      "topic": "Plataformas Elevadoras Tijera Móviles SJY vs Autopropulsadas GTJZ (6–18m) para Plantas Industriales",
+      "target_url": "https://export.transhoists.com/es/products/lift-platforms/"
+    },
+    {
+      "id": "CNT-AR-01",
+      "locale": "ar",
+      "persona_id": "P-AR-01",
+      "kw_id": "KW-AR-002",
+      "target_kw": "سعر رافعة جسرية للمصانع السعودية الإمارات",
+      "topic": "دليل اختيار الرافعات الجسرية للبيئات الحارة والغبار في الخليج (حماية IP55 وعزل الفئة F)",
+      "target_url": "https://export.transhoists.com/ar/products/overhead-cranes/"
+    },
+    {
+      "id": "CNT-AR-02",
+      "locale": "ar",
+      "persona_id": "P-AR-02",
+      "kw_id": "KW-AR-031",
+      "target_kw": "رافعة قنطرية بدون كابولي مزدوجة العارضة سعر",
+      "topic": "الفرق بين الرافعة القنطرية بدون كابولي والقياسية لساحات المصانع والموانئ في مصر والجزائر",
+      "target_url": "https://export.transhoists.com/ar/products/double-girder-gantry-crane-without-overhang/"
+    },
+    {
+      "id": "CNT-AR-03",
+      "locale": "ar",
+      "persona_id": "P-AR-01",
+      "kw_id": "KW-AR-001",
+      "target_kw": "مورد رافعة جسرية صناعية من الصين",
+      "topic": "دليل استيراد الرافعات الصناعية من الصين: شروط الدفع T/T 30/70 والضمان 12 شهراً والفحص قبل الشحن",
+      "target_url": "https://export.transhoists.com/ar/contact/"
+    },
+    {
+      "id": "CNT-AR-04",
+      "locale": "ar",
+      "persona_id": "P-AR-02",
+      "kw_id": "KW-AR-005",
+      "target_kw": "ونش كهربائي صناعي حبل سلكي مورد صيني",
+      "topic": "اختيار الونش الكهربائي المناسب (أوروبي FEM مقابل CD/MD) بمدة تسليم 7–15 يوماً",
+      "target_url": "https://export.transhoists.com/ar/products/electric-hoists/"
+    },
+    {
+      "id": "CNT-AR-05",
+      "locale": "ar",
+      "persona_id": "P-AR-01",
+      "kw_id": "KW-AR-003",
+      "target_kw": "رافعة قنطرية صناعية للبيع من الصين",
+      "topic": "شحن الرافعات طويلة البحر في حاويات 40HC و40OT لتقليل تكلفة الشحن البحري للشرق الأوسط",
+      "target_url": "https://export.transhoists.com/ar/products/gantry-cranes/"
+    },
+    {
+      "id": "CNT-AR-06",
+      "locale": "ar",
+      "persona_id": "P-AR-02",
+      "kw_id": "KW-AR-015",
+      "target_kw": "قطع غيار الرافعات الجسرية مورد صيني",
+      "topic": "مجموعات عجلات DRS وقطع غيار الرافعات: كيفية تقليل وقت التوقف في المصانع",
+      "target_url": "https://export.transhoists.com/ar/products/crane-accessories/"
+    },
+    {
+      "id": "CNT-RU-01",
+      "locale": "ru",
+      "persona_id": "P-RU-01",
+      "kw_id": "KW-RU-002",
+      "target_kw": "промышленный мостовой кран цена казахстан узбекистан",
+      "topic": "Выбор мостового крана из Китая для Казахстана и Узбекистана: 380В/50Гц, упаковка и сроки 20–45 дней",
+      "target_url": "https://export.transhoists.com/ru/products/overhead-cranes/"
+    },
+    {
+      "id": "CNT-RU-02",
+      "locale": "ru",
+      "persona_id": "P-RU-01",
+      "kw_id": "KW-RU-004",
+      "target_kw": "козловой кран для открытого склада казахстан",
+      "topic": "Козловой кран для открытой площадки и базы ЖБИ: ветровая защита и бесконсольное исполнение",
+      "target_url": "https://export.transhoists.com/ru/products/gantry-cranes/"
+    },
+    {
+      "id": "CNT-RU-03",
+      "locale": "ru",
+      "persona_id": "P-RU-02",
+      "kw_id": "KW-RU-005",
+      "target_kw": "таль электрическая канатная купить из китая",
+      "topic": "Европейский тельфер FEM уменьшенной высоты против тали CD1/MD1: сравнение и срок 7–15 дней",
+      "target_url": "https://export.transhoists.com/ru/products/electric-hoists/"
+    },
+    {
+      "id": "CNT-RU-04",
+      "locale": "ru",
+      "persona_id": "P-RU-01",
+      "kw_id": "KW-RU-001",
+      "target_kw": "мостовой кран купить поставщик китай",
+      "topic": "Как рассчитать нагрузки на крановые колёса и подкрановые балки до заказа крана",
+      "target_url": "https://export.transhoists.com/ru/contact/"
+    },
+    {
+      "id": "CNT-RU-05",
+      "locale": "ru",
+      "persona_id": "P-RU-02",
+      "kw_id": "KW-RU-015",
+      "target_kw": "запчасти для мостовых кранов купить из китая",
+      "topic": "Запчасти для кранов из Китая (колёсные блоки DRS, кованые колёса 42CrMo, шинопровод): поставка за 7–15 дней",
+      "target_url": "https://export.transhoists.com/ru/products/crane-accessories/"
+    },
+    {
+      "id": "CNT-RU-06",
+      "locale": "ru",
+      "persona_id": "P-RU-01",
+      "kw_id": "KW-RU-021",
+      "target_kw": "двухбалочный мостовой кран с открытой лебедкой 50 100 т",
+      "topic": "Тяжёлый двухбалочный мостовой кран 50–200 т с открытой лебёдкой для металлургии и горной отрасли",
+      "target_url": "https://export.transhoists.com/ru/products/double-girder-open-winch-overhead-crane/"
+    }
+  ],
+  "keyword_page_gaps": [
+    {
+      "id": "GAP-01",
+      "type": "Informational / Buying-Guide Gap",
+      "detail": "站点目前无独立 /blog/ 或 /guides/ 路由，电压适配（50/60Hz）、海运 40HC 分段装柜、各国 CO/清关流程、轮压前置计算等高意向长尾信息词暂无独立指南页承接，暂由对应分类页/联系页承接，已全部排入 Content 首批 30 篇选题队列（后续如需新增内容栏目再统一规划，本轮不改动现有 URL 结构）。"
+    },
+    {
+      "id": "GAP-02",
+      "type": "Regional Geo-Modifier Coverage",
+      "detail": "法语（Algérie/Maroc/Cameroun/Sénégal）、西语（Perú/Chile/México/Colombia）、阿语（السعودية/الإمارات/مصر）、俄语（Казахстан/Узбекистан/Беларусь）的国家词搜索意图强烈，目前由分类页双区域横幅承接；待 GSC 跑出 30 天真实曝光与点击后，再决定是否为 Top 国家建专题着陆页，严禁当前盲目扩 URL。"
+    },
+    {
+      "id": "GAP-03",
+      "type": "Russian High-Frequency Synonym",
+      "detail": "俄语采购同时高频搜索 «таль электрическая» 与 «тельфер»（以及 «кран-балка» 对应单梁桥机），已同步收录进 Keywords 库并指向现有 /ru/products/electric-hoists/ 与 /ru/products/ld-single-girder-overhead-crane/，本轮不改页面文案/URL，待 GSC 实测 CTR 后迭代标题微调。"
+    }
+  ]
+}

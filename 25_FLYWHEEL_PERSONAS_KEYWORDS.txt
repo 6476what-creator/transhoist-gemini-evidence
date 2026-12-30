@@ -1,0 +1,130 @@
+=== 25. DATA FLYWHEEL — BUYER PERSONAS (12) + 5-LOCALE KEYWORD BANK (370) + CONTENT TOPICS (30) ===
+Timestamp: 2026-12-30 15:05:42 +08:00
+Site Baseline: https://454c7cca.transhoist-export.pages.dev (Production: https://export.transhoists.com)
+Site Copy / URLs Modified: NO (Database & Flywheel build only; keyword-page gaps logged without touching URLs)
+Google Sheet: TransHoist Export Data Flywheel (数据飞轮) -> https://docs.google.com/spreadsheets/d/<PRIVATE_GOOGLE_SHEET_ID_REDACTED>/edit (ID redacted for public repo)
+Data Integrity Rule: ALL 12 Personas explicitly marked '市场假设·待询盘验证'; ALL 370 Keywords Volume/Rank='待采集' (0 fabricated numbers, 0 fake leads).
+
+--- 1. SIX-TAB FLYWHEEL STRUCTURE & LIVE-EXPORTED CSV BACKUPS ---
+  * 25_flywheel_csv/content_topics.csv | 30 data rows × 11 cols (11.0 KB)
+      Columns: 选题编号 Content ID | 选题 Topic | 语种 Locale | 状态 Status | 对应画像 Persona ID | 关联关键词 KW ID | 目标关键词 Target KW | 关联落地页 Target URL | 目标发布日 Publish Date | 负责人 Owner | 备注 Notes
+  * 25_flywheel_csv/keywords.csv | 370 data rows × 14 cols (131.5 KB)
+      Columns: 关键词编号 KW ID | 语种 Locale | 关键词原文 Keyword | 中文释义 Chinese Meaning | 搜索意图 Intent | 目标页面 URL Target URL | 覆盖品类/产品 Slug | 对应画像 Persona ID | 优先级 Priority | 月搜索量 Volume | 当前排名 Pos | GSC 点击 Clicks | GSC 曝光 Impr | 内容动作 Content Action
+  * 25_flywheel_csv/leads_schema.csv | 1 data rows × 13 cols (0.5 KB)
+      Columns: 日期 Date | 国家 Country | 语种 Locale | 产品 Product | 来源页 Source URL | UTM | 状态 Status | 跟进人 Owner | 报价金额 Quote USD | 结果 Outcome | 备注 Notes | 关联画像 Persona ID | 关联关键词 KW ID
+  * 25_flywheel_csv/pages_linked.csv | 220 data rows × 11 cols (33.9 KB)
+      Columns: URL | 语种 Locale | 页面类型 Type | Sitemap 文件 | 收录状态 Indexed Status | GSC 点击 Clicks | GSC 曝光 Impr | 平均排名 Avg Pos | 优化动作 Next Action | 主画像 Primary Persona ID | 核心词编号 Core KW IDs
+  * 25_flywheel_csv/personas.csv | 12 data rows × 15 cols (13.6 KB)
+      Columns: 画像编号 Persona ID | 语种 Locale | 区域市场 Market | 画像名称 Persona Name | 目标国家 Target Countries | 行业 Industry | 决策角色 Role | 典型设备与吨位 Typical Equipment & Tonnage | 核心痛点 Pain Points | 关键决策因素 Decision Factors | 常用渠道 Channels | 对应落地页 Target Landing Pages | 成交话术要点 Pitch Points | 依据状态 Basis | 验证备注 Validation Notes
+  * 25_flywheel_csv/weekly_review.csv | 1 data rows × 12 cols (0.9 KB)
+      Columns: 周次 Week | 询盘数 Leads | 有效询盘 Qualified | 有效率 Rate | Top 转化页面 Top Pages | GSC 点击/曝光 | 本周完成动作 Actions Done | 下周计划 Next Week | 本周活跃画像 Top Personas | 新进/上升关键词 Rising KW IDs | 画像假设验证结论 Persona Validation | 关键词与落地页错配/缺口记录 KW-Page Gaps
+
+--- 2. CROSS-TAB DROPDOWN VALIDATIONS APPLIED ---
+  - Leads!L2:L300 -> 12 Persona IDs (P-EN-01..P-RU-02)
+  - Keywords!H2:H500 -> 12 Persona IDs (P-EN-01..P-RU-02)
+  - Keywords!E2:E500 -> Intent (交易 Transactional / 交易/商业 Commercial / 信息 Informational / 导航 Navigational)
+  - Keywords!I2:I500 -> Priority (P0 / P1 / P2)
+  - Content!E2:E200 -> 12 Persona IDs (P-EN-01..P-RU-02)
+  - Content!D2:D200 -> Status (Idea 选题 / Draft 草稿 / Review 审核 / Published 已上线)
+  - Personas!N2:N50 -> Basis (市场假设·待询盘验证 / 部分验证·迭代中 / 已由真实询盘验证)
+
+--- 3. BUYER PERSONAS ROSTER (12 PERSONAS ACROSS ALL 5 MARKETS) ---
+  * [P-EN-01] (EN · 南部非洲 Southern Africa) 南部非洲矿业与冶炼总工/采购 | Zimbabwe, South Africa, Zambia | 矿业 / 冶炼 / 重工加工 | Role: 采购经理 / 总工程师 | Basis: 市场假设·待询盘验证
+      Equipment: 双梁桥机 10–50T、门式起重机 10–32T、重型电动葫芦 10–32T
+  * [P-EN-02] (EN · 东南亚 ASEAN (English)) 东南亚钢构与制造厂主/厂长 | Philippines, Singapore, Indonesia, Vietnam, Thailand | 钢结构 / 机械制造 / 车间装配 | Role: 企业主 / 工厂厂长 / 采购主管 | Basis: 市场假设·待询盘验证
+      Equipment: LD/欧标单梁桥机 3–20T、欧标与 CD/MD 电动葫芦 1–10T、旋臂吊 0.5–5T
+  * [P-EN-03] (EN · 全球港口与干港 Global Ports) 港口集装箱堆场与多式联运运营总监 | Zimbabwe, South Africa, Philippines, Kenya, UAE | 港口 / 干港堆场 / 集装箱物流 | Role: 项目总监 / 设备经理 | Basis: 市场假设·待询盘验证
+      Equipment: RMG 轨道集装箱门机 40–65T、便携式集装箱门机、双梁大吨位门机 32–200T
+  * [P-EN-04] (EN · 全球路桥 EPC Global Infrastructure) 路桥与预制梁 EPC 项目经理/总工 | Philippines, Indonesia, South Africa, Zimbabwe, Nigeria | 路桥基建 / 预制混凝土梁场 | Role: EPC 项目经理 / 施工总工 | Basis: 市场假设·待询盘验证
+      Equipment: 桁架双梁架桥机 80–250T、大跨度双梁门机 50–200T、慢速电动卷扬机
+  * [P-FR-01] (FR · 法语非洲 Afrique Francophone) 法语非洲矿业与建材厂采购经理 | Algérie, Maroc, Cameroun, Sénégal, Côte d'Ivoire | 矿业 / 水泥建材 / 钢构制造 | Role: 采购经理（Responsable Achats）/ 技术经理 | Basis: 市场假设·待询盘验证
+      Equipment: 欧标/通用双梁桥机 10–50T、单梁桥机 5–20T、电动葫芦 1–10T
+  * [P-FR-02] (FR · 法语西非港口 Ports Francophones) 法语区港口与重工堆场工程经理 | Cameroun, Sénégal, Côte d'Ivoire, Maroc, Algérie | 港口堆场 / 预制混凝土 / 造船修船 | Role: 工程经理（Directeur Technique）/ 老板 | Basis: 市场假设·待询盘验证
+      Equipment: 双梁门机 20–100T、无悬臂门机、RMG 集装箱门机 40–65T
+  * [P-ES-01] (ES · 拉美矿业与冶金 América Latina) 拉美矿业与重型冶炼采购/设备经理 | Perú, Chile, México, Colombia | 矿业 / 铜铁冶炼 / 重工装备 | Role: 采购经理（Gerente de Compras）/ 设备总工 | Basis: 市场假设·待询盘验证
+      Equipment: 开式卷扬双梁桥机 20–200T、重型双梁门机 20–100T、HC/HM 重型葫芦 16–32T
+  * [P-ES-02] (ES · 拉美制造与预制 América Latina) 拉美制造车间与预制厂老板/采购 | México, Colombia, Perú, Chile | 机械加工 / 钢构制造 / 混凝土预制 / 仓储 | Role: 厂主（Propietario）/ 生产经理 | Basis: 市场假设·待询盘验证
+      Equipment: 欧标/LD 单梁桥机 5–20T、移动龙门架 1–5T、旋臂吊、剪叉升降平台
+  * [P-AR-01] (AR · 中东海湾 GCC & Middle East) 海湾工业园钢构与重工企业主/工程师 | السعودية، الإمارات، العراق، عُمان | 钢结构 / 石油配套加工 / 工业园区厂房 | Role: 企业主 / 项目工程师 / 采购总监 | Basis: 市场假设·待询盘验证
+      Equipment: 欧标双梁桥机 10–32T、欧标单梁桥机 5–16T、室外门式起重机 10–50T
+  * [P-AR-02] (AR · 北非工业与造船 North Africa) 北非造船、预制构件与仓储物流采购 | مصر، الجزائر، المغرب | 造船修船 / 预制建材 / 工业仓储 | Role: 采购经理 / 车间主管 | Basis: 市场假设·待询盘验证
+      Equipment: 无悬臂门机、双梁门机 10–50T、CD/MD 与环链电动葫芦 1–10T、剪叉平台
+  * [P-RU-01] (RU · 中亚重工与矿山 Central Asia) 中亚矿山、冶金与重型机械厂采购/总工 | Казахстан, Узбекистан, Кыргызстан | 矿业 / 冶金 / 重型机械制造 | Role: 总工程师（Главный инженер）/ 采购主管（Снабжение） | Basis: 市场假设·待询盘验证
+      Equipment: 双梁桥机 10–50T、双梁门机 20–100T、JM 慢速电动卷扬机、锻造车轮/卷筒
+  * [P-RU-02] (RU · 俄语区仓储与装配 CIS Warehousing) 独联体仓储物流与车间装配设备经理 | Беларусь, Казахстан, Узбекистан, Кыргызстан | 工业仓储 / 车间装配 / 轻工制造 | Role: 设备主管 / 厂长 / 采购专员 | Basis: 市场假设·待询盘验证
+      Equipment: LD/欧标单梁桥机 3–16T、欧标低净空葫芦、DRS 轮箱系统、剪叉升降平台
+
+--- 4. KEYWORD BANK SUMMARY (370 KEYWORDS = 74 PER LOCALE × 5 LOCALES) ---
+  * Coverage: 8/8 Categories (16 kw/locale = 80) + 29/29 Products (58 kw/locale = 290) = 370 total (37 unique slugs)
+  * By Locale: {"en": 74, "fr": 74, "es": 74, "ar": 74, "ru": 74}
+  * By Intent: {"交易 Transactional": 225, "交易/商业 Commercial": 145}
+  * By Priority: {"P0": 80, "P1": 290}
+  * By Persona: {"P-AR-01": 42, "P-AR-02": 32, "P-EN-01": 18, "P-EN-02": 44, "P-EN-03": 4, "P-EN-04": 8, "P-ES-01": 30, "P-ES-02": 44, "P-FR-01": 54, "P-FR-02": 20, "P-RU-01": 30, "P-RU-02": 44}
+  * Full 370-keyword verbatim table: 25_flywheel_csv/keywords.csv
+
+--- 5. FIRST-BATCH CONTENT TOPICS (30 TOPICS = 6 PER LOCALE × 5 LOCALES) ---
+  * [CNT-EN-01] (EN · P-EN-01 · KW-EN-002) How to Import Overhead Cranes to Zimbabwe & South Africa: Standard CO, Port Routing & 40HC Packing
+      Target KW: overhead crane price zimbabwe south africa -> https://export.transhoists.com/products/overhead-cranes/
+  * [CNT-EN-02] (EN · P-EN-02 · KW-EN-023) 50Hz vs 60Hz Crane Power Guide for Philippines & Southeast Asia (220V/440V/460V VFD Setup)
+      Target KW: ld single girder overhead crane 5 ton 10 ton price -> https://export.transhoists.com/products/ld-single-girder-overhead-crane/
+  * [CNT-EN-03] (EN · P-EN-02 · KW-EN-001) Single vs Double Girder Overhead Crane (5T–50T): Wheel Load, Headroom & Total Export Cost
+      Target KW: industrial overhead crane supplier china -> https://export.transhoists.com/products/overhead-cranes/
+  * [CNT-EN-04] (EN · P-EN-03 · KW-EN-003) 40HC & 40OT Container Packing for Long-Span Gantry Cranes: Bolted Splice Engineering
+      Target KW: industrial gantry crane supplier china -> https://export.transhoists.com/products/gantry-cranes/
+  * [CNT-EN-05] (EN · P-EN-03 · KW-EN-033) RMG Rail-Mounted vs Mobile Container Gantry Crane for Dry Ports (40–65T Buying Guide)
+      Target KW: rmg rail mounted container gantry crane 40t 65t price -> https://export.transhoists.com/products/rmg-rail-mounted-container-gantry-crane/
+  * [CNT-EN-06] (EN · P-EN-04 · KW-EN-009) Precast Bridge Beam Launcher Selection (80–250T): Slope, Span & Runway Coordination Checklist
+      Target KW: bridge girder beam launcher supplier china -> https://export.transhoists.com/products/truss-double-girder-beam-launcher/
+  * [CNT-FR-01] (FR · P-FR-01 · KW-FR-001) Guide d'achat Pont Roulant en Afrique Francophone : 380V/50Hz, CO Standard et Conteneur 40HC
+      Target KW: pont roulant industriel prix fournisseur chine -> https://export.transhoists.com/fr/products/overhead-cranes/
+  * [CNT-FR-02] (FR · P-FR-02 · KW-FR-004) Portique Extérieur pour Ports d'Afrique de l'Ouest : Anti-Corrosion Époxy et Pinces-Rails Anti-Vent
+      Target KW: grue portique chantier naval cameroun sénégal -> https://export.transhoists.com/fr/products/gantry-cranes/
+  * [CNT-FR-03] (FR · P-FR-01 · KW-FR-017) Pont Roulant Monopoutre Européen vs LD Standard (5–20T) : Hauteur Perdue et Charge par Roue
+      Target KW: pont roulant monopoutre europeen 5t 10t prix -> https://export.transhoists.com/fr/products/europe-standard-single-girder-overhead-crane/
+  * [CNT-FR-04] (FR · P-FR-01 · KW-FR-005) Palan Électrique à Câble FEM vs CD/MD (1–10T) : Délais 7–15 Jours et Maintenance
+      Target KW: palan electrique cable acier fournisseur chine -> https://export.transhoists.com/fr/products/electric-hoists/
+  * [CNT-FR-05] (FR · P-FR-02 · KW-FR-033) Portique à Conteneurs RMG 40–65T : Critères de Sélection pour Terminaux Intermodaux
+      Target KW: portique a conteneurs sur rails rmg 40t 65t prix -> https://export.transhoists.com/fr/products/rmg-rail-mounted-container-gantry-crane/
+  * [CNT-FR-06] (FR · P-FR-01 · KW-FR-015) Pièces Détachées de Pont Roulant (Blocs-Roues DRS, Galets Forgés 42CrMo) : Guide de Remplacement
+      Target KW: pieces detachees pont roulant fournisseur chine -> https://export.transhoists.com/fr/products/crane-accessories/
+  * [CNT-ES-01] (ES · P-ES-01 · KW-ES-002) Guía de Voltaje para Puentes Grúa en América Latina: 440V/60Hz (Perú, México) vs 380V/50Hz (Chile)
+      Target KW: puente grua para taller industrial peru mexico -> https://export.transhoists.com/es/products/overhead-cranes/
+  * [CNT-ES-02] (ES · P-ES-01 · KW-ES-021) Puente Grúa Birraíl de Cabrestante Abierto (50–200T) para Minería y Siderurgia en Perú y Chile
+      Target KW: puente grua birrail carro cabrestante abierto 50t 100t -> https://export.transhoists.com/es/products/double-girder-open-winch-overhead-crane/
+  * [CNT-ES-03] (ES · P-ES-02 · KW-ES-001) Cómo Importar Grúas desde China a América Latina: CO Estándar, Empaque 40HC y Pago T/T 30/70
+      Target KW: puente grua industrial proveedor china precio -> https://export.transhoists.com/es/contact/
+  * [CNT-ES-04] (ES · P-ES-02 · KW-ES-003) Grúa Pórtico Monorraíl vs Birraíl para Patios de Prefabricados de Hormigón (10–50T)
+      Target KW: grua portico industrial precio proveedor china -> https://export.transhoists.com/es/products/gantry-cranes/
+  * [CNT-ES-05] (ES · P-ES-02 · KW-ES-005) Polipastos Eléctricos CD/MD vs FEM (1–32T): Plazo 7–15 Días y Criterios de Ciclo de Trabajo
+      Target KW: polipasto electrico cable acero proveedor china -> https://export.transhoists.com/es/products/electric-hoists/
+  * [CNT-ES-06] (ES · P-ES-02 · KW-ES-011) Plataformas Elevadoras Tijera Móviles SJY vs Autopropulsadas GTJZ (6–18m) para Plantas Industriales
+      Target KW: plataforma elevadora tijera proveedor china -> https://export.transhoists.com/es/products/lift-platforms/
+  * [CNT-AR-01] (AR · P-AR-01 · KW-AR-002) دليل اختيار الرافعات الجسرية للبيئات الحارة والغبار في الخليج (حماية IP55 وعزل الفئة F)
+      Target KW: سعر رافعة جسرية للمصانع السعودية الإمارات -> https://export.transhoists.com/ar/products/overhead-cranes/
+  * [CNT-AR-02] (AR · P-AR-02 · KW-AR-031) الفرق بين الرافعة القنطرية بدون كابولي والقياسية لساحات المصانع والموانئ في مصر والجزائر
+      Target KW: رافعة قنطرية بدون كابولي مزدوجة العارضة سعر -> https://export.transhoists.com/ar/products/double-girder-gantry-crane-without-overhang/
+  * [CNT-AR-03] (AR · P-AR-01 · KW-AR-001) دليل استيراد الرافعات الصناعية من الصين: شروط الدفع T/T 30/70 والضمان 12 شهراً والفحص قبل الشحن
+      Target KW: مورد رافعة جسرية صناعية من الصين -> https://export.transhoists.com/ar/contact/
+  * [CNT-AR-04] (AR · P-AR-02 · KW-AR-005) اختيار الونش الكهربائي المناسب (أوروبي FEM مقابل CD/MD) بمدة تسليم 7–15 يوماً
+      Target KW: ونش كهربائي صناعي حبل سلكي مورد صيني -> https://export.transhoists.com/ar/products/electric-hoists/
+  * [CNT-AR-05] (AR · P-AR-01 · KW-AR-003) شحن الرافعات طويلة البحر في حاويات 40HC و40OT لتقليل تكلفة الشحن البحري للشرق الأوسط
+      Target KW: رافعة قنطرية صناعية للبيع من الصين -> https://export.transhoists.com/ar/products/gantry-cranes/
+  * [CNT-AR-06] (AR · P-AR-02 · KW-AR-015) مجموعات عجلات DRS وقطع غيار الرافعات: كيفية تقليل وقت التوقف في المصانع
+      Target KW: قطع غيار الرافعات الجسرية مورد صيني -> https://export.transhoists.com/ar/products/crane-accessories/
+  * [CNT-RU-01] (RU · P-RU-01 · KW-RU-002) Выбор мостового крана из Китая для Казахстана и Узбекистана: 380В/50Гц, упаковка и сроки 20–45 дней
+      Target KW: промышленный мостовой кран цена казахстан узбекистан -> https://export.transhoists.com/ru/products/overhead-cranes/
+  * [CNT-RU-02] (RU · P-RU-01 · KW-RU-004) Козловой кран для открытой площадки и базы ЖБИ: ветровая защита и бесконсольное исполнение
+      Target KW: козловой кран для открытого склада казахстан -> https://export.transhoists.com/ru/products/gantry-cranes/
+  * [CNT-RU-03] (RU · P-RU-02 · KW-RU-005) Европейский тельфер FEM уменьшенной высоты против тали CD1/MD1: сравнение и срок 7–15 дней
+      Target KW: таль электрическая канатная купить из китая -> https://export.transhoists.com/ru/products/electric-hoists/
+  * [CNT-RU-04] (RU · P-RU-01 · KW-RU-001) Как рассчитать нагрузки на крановые колёса и подкрановые балки до заказа крана
+      Target KW: мостовой кран купить поставщик китай -> https://export.transhoists.com/ru/contact/
+  * [CNT-RU-05] (RU · P-RU-02 · KW-RU-015) Запчасти для кранов из Китая (колёсные блоки DRS, кованые колёса 42CrMo, шинопровод): поставка за 7–15 дней
+      Target KW: запчасти для мостовых кранов купить из китая -> https://export.transhoists.com/ru/products/crane-accessories/
+  * [CNT-RU-06] (RU · P-RU-01 · KW-RU-021) Тяжёлый двухбалочный мостовой кран 50–200 т с открытой лебёдкой для металлургии и горной отрасли
+      Target KW: двухбалочный мостовой кран с открытой лебедкой 50 100 т -> https://export.transhoists.com/ru/products/double-girder-open-winch-overhead-crane/
+
+--- 6. KEYWORD-TO-PAGE GAP LOG (RECORDED ONLY, ZERO URL CHANGES) ---
+  * [GAP-01] Informational / Buying-Guide Gap: 站点目前无独立 /blog/ 或 /guides/ 路由，电压适配（50/60Hz）、海运 40HC 分段装柜、各国 CO/清关流程、轮压前置计算等高意向长尾信息词暂无独立指南页承接，暂由对应分类页/联系页承接，已全部排入 Content 首批 30 篇选题队列（后续如需新增内容栏目再统一规划，本轮不改动现有 URL 结构）。
+  * [GAP-02] Regional Geo-Modifier Coverage: 法语（Algérie/Maroc/Cameroun/Sénégal）、西语（Perú/Chile/México/Colombia）、阿语（السعودية/الإمارات/مصر）、俄语（Казахстан/Узбекистан/Беларусь）的国家词搜索意图强烈，目前由分类页双区域横幅承接；待 GSC 跑出 30 天真实曝光与点击后，再决定是否为 Top 国家建专题着陆页，严禁当前盲目扩 URL。
+  * [GAP-03] Russian High-Frequency Synonym: 俄语采购同时高频搜索 «таль электрическая» 与 «тельфер»（以及 «кран-балка» 对应单梁桥机），已同步收录进 Keywords 库并指向现有 /ru/products/electric-hoists/ 与 /ru/products/ld-single-girder-overhead-crane/，本轮不改页面文案/URL，待 GSC 实测 CTR 后迭代标题微调。
