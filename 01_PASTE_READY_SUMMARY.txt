@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://e7b4a116.transhoist-export.pages.dev
+Snapshot URL: https://454c7cca.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -230,3 +230,17 @@ Date: 2026-12-30
   * 06_shots/66_commercial_fr_gantry_category_desktop.jpg (FR Gantry Category Strip: 20–60+j + T/T 30/70 + 12 mois)
   * 06_shots/67_commercial_ar_contact_faq_desktop.jpg (AR RTL Contact FAQ: 4 Tiers + T/T 30/70 + 12 شهراً)
   * 06_shots/68_commercial_ar_contact_faq_mobile.jpg (AR RTL 360px Mobile Contact FAQ, 0 overflow)
+
+[INQUIRY PREFILL & ATTRIBUTION OPTIMIZATION — WHATSAPP + FORM + UTM/REFERRER + TC01-15 REGRESSION (Snapshot 454c7cca)]
+- WhatsApp 5-Locale Pre-fill (src/data/inquiry-prefill.ts + src/i18n/config.ts): ALL site-wide WhatsApp links (Header / Footer / Mobile Sticky Bar / Product / Category / Home / Contact / About / Deliveries / Thank-You) carry localized wa.me/?text= templates with current product/category name + exact canonical page URL (generic template on Home/Contact/About). Live decoded 9/9 PASS across en/fr/es/ar/ru (natural AR RTL).
+- Form Pre-fill & Attribution (src/components/QuoteForm.astro + BaseLayout.astro):
+  * Product & Category Header Get Quote jumps to /{lang}/contact/?product=<Name+Capacity>&from=<SourceURL>#quote-form and auto-prefills Equipment + localized Message spec template (Span / Lifting height / Voltage / Quantity); embedded Product/Category forms also prefill directly.
+  * 8 Hidden Attribution Fields aligned 1:1 with Data Flywheel Google Sheets Leads tab: locale, source_url (?from= or current URL), utm_source, utm_medium, utm_campaign, utm_summary (UTMs when present, else 'ref:<referrer> | landing:<landing_page>'), referrer, landing_page (captured first-touch in sessionStorage th_attr_v1).
+- UX & Zero Regression: Reordered Equipment+Country -> Name+Contact -> Message; adaptive contact inputmode (email <-> tel) verified; explicit * Required fields legend & aria-required; 5-locale submitting/success/error states; TC01–TC15 full regression 15/15 PASS on live snapshot (mocked Web3Forms HTTP 200, 0 real emails).
+- Permanent Guard (scripts/audit-site.mjs Section 11): 20/20 representative pages across 5 locales WhatsApp prefill & hidden attribution fields PASS (0 fails); check-i18n / astro build / audit-site / validate-seo / audit-en-chinglish ALL EXIT=0; IndexNow 220 URLs HTTP 200; legacy transhoists.com HTTP 200 untouched.
+- Verbatim Evidence & Screenshots:
+  * 24_INQUIRY_PREFILL.txt / 24_INQUIRY_PREFILL.json
+  * 06_shots/69_prefill_en_contact_desktop.jpg (EN /contact/ jumped from LD Product, desktop 1280px)
+  * 06_shots/70_prefill_en_contact_mobile_360.jpg (EN /contact/ prefilled on 360px mobile, 0 overflow)
+  * 06_shots/71_prefill_ar_product_form_desktop.jpg (AR RTL LD Product embedded prefilled form)
+  * 06_shots/72_prefill_whatsapp_5locale_decoded.jpg (Live decoded 5-locale WhatsApp prefill card, 9/9 PASS)

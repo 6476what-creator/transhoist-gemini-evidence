@@ -1,0 +1,364 @@
+{
+  "timestamp": "2026-12-30 14:53:01 +08:00",
+  "production_url": "https://export.transhoists.com",
+  "snapshot_url": "https://454c7cca.transhoist-export.pages.dev",
+  "legacy_apex": {
+    "status_line": "HTTP/1.1 200 OK",
+    "server": "Server: nginx"
+  },
+  "templates": {
+    "en": {
+      "wa_item": "Hello Lucas, I am interested in {item} ({url}). Please quote: capacity __t, span __m, lifting height __m, voltage __.",
+      "wa_generic": "Hello Lucas, I am inquiring via {url} for industrial lifting equipment. Please quote: crane type __, capacity __t, span __m, lifting height __m, voltage __.",
+      "form_message": "Span: __ m | Lifting height: __ m | Voltage: __ V / __ Hz | Quantity: __",
+      "required_legend": "* Required fields",
+      "status_submitting": "Sending your private inquiry...",
+      "status_success": "Inquiry submitted successfully. Redirecting to confirmation..."
+    },
+    "fr": {
+      "wa_item": "Bonjour Lucas, je suis intéressé par {item} ({url}). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.",
+      "wa_generic": "Bonjour Lucas, je vous contacte depuis {url} pour un équipement de levage industriel. Merci de me faire un devis : type __, capacité __t, portée __m, hauteur de levage __m, tension __.",
+      "form_message": "Portée : __ m | Hauteur de levage : __ m | Tension : __ V / __ Hz | Quantité : __",
+      "required_legend": "* Champs obligatoires",
+      "status_submitting": "Envoi de votre demande confidentielle...",
+      "status_success": "Demande envoyée avec succès. Redirection vers la confirmation..."
+    },
+    "es": {
+      "wa_item": "Hola Lucas, me interesa {item} ({url}). Por favor cotizar: capacidad __t, luz __m, altura de elevación __m, voltaje __.",
+      "wa_generic": "Hola Lucas, les contacto desde {url} por equipos de elevación industrial. Por favor cotizar: tipo __, capacidad __t, luz __m, altura de elevación __m, voltaje __.",
+      "form_message": "Luz: __ m | Altura de elevación: __ m | Voltaje: __ V / __ Hz | Cantidad: __",
+      "required_legend": "* Campos obligatorios",
+      "status_submitting": "Enviando su consulta confidencial...",
+      "status_success": "Consulta enviada con éxito. Redirigiendo a la confirmación..."
+    },
+    "ar": {
+      "wa_item": "مرحباً لوكاس، أنا مهتم بـ {item} ({url}). يرجى تقديم عرض سعر: الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.",
+      "wa_generic": "مرحباً لوكاس، أتواصل معكم عبر {url} بخصوص معدات رفع صناعية. يرجى تقديم عرض سعر: النوع __، الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.",
+      "form_message": "البحر: __ م | ارتفاع الرفع: __ م | الجهد: __ فولت / __ هرتز | الكمية: __",
+      "required_legend": "* حقول مطلوبة",
+      "status_submitting": "جارٍ إرسال استفسارك الخاص...",
+      "status_success": "تم إرسال الاستفسار بنجاح. جارٍ التحويل إلى صفحة التأكيد..."
+    },
+    "ru": {
+      "wa_item": "Здравствуйте, Лукас! Меня интересует {item} ({url}). Прошу рассчитать стоимость: грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __.",
+      "wa_generic": "Здравствуйте, Лукас! Пишу с сайта {url} по промышленному грузоподъёмному оборудованию. Прошу рассчитать: тип __, грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __.",
+      "form_message": "Пролёт: __ м | Высота подъёма: __ м | Напряжение: __ В / __ Гц | Кол-во: __",
+      "required_legend": "* Обязательные поля",
+      "status_submitting": "Отправка вашего конфиденциального запроса...",
+      "status_success": "Запрос успешно отправлен. Переход к подтверждению..."
+    },
+    "zh-cn": {
+      "wa_item": "您好 Lucas，我对 {item}（{url}）感兴趣，请报价：起重量 __t，跨度 __m，起升高度 __m，电压 __。",
+      "wa_generic": "您好 Lucas，我通过 {url} 咨询工业起重设备，请报价：设备类型 __，起重量 __t，跨度 __m，起升高度 __m，电压 __。",
+      "form_message": "跨度：__ 米 | 起升高度：__ 米 | 电压：__ V / __ Hz | 数量：__ 项",
+      "required_legend": "* 为必填项",
+      "status_submitting": "正在提交您的私密询盘...",
+      "status_success": "询盘提交成功，正在跳转确认页..."
+    }
+  },
+  "sheets_leads_mapping": [
+    {
+      "sheets_col": "A: Date",
+      "form_field": "(Web3Forms submit timestamp)",
+      "source": "Auto timestamp at submission"
+    },
+    {
+      "sheets_col": "B: Country",
+      "form_field": "country",
+      "source": "Required user input (localized placeholder)"
+    },
+    {
+      "sheets_col": "C: Locale",
+      "form_field": "locale",
+      "source": "Hidden field (en / fr / es / ar / ru / zh-cn)"
+    },
+    {
+      "sheets_col": "D: Product",
+      "form_field": "equipment",
+      "source": "Auto-prefilled on Product/Category & /contact/?product=..."
+    },
+    {
+      "sheets_col": "E: Source URL",
+      "form_field": "source_url",
+      "source": "Hidden field (?from= originating Product/Category URL, else current page URL)"
+    },
+    {
+      "sheets_col": "F: UTM",
+      "form_field": "utm_summary (+ utm_source, utm_medium, utm_campaign, referrer, landing_page)",
+      "source": "Session first-touch UTMs; when no UTM, records ref:<referrer> | landing:<landing_page>"
+    },
+    {
+      "sheets_col": "G–J: Status / Owner / Quote USD / Outcome",
+      "form_field": "(Sales ops columns)",
+      "source": "Updated by Lucas during quotation follow-up"
+    },
+    {
+      "sheets_col": "K: Notes",
+      "form_field": "name, contact, message, wheel_load_reference",
+      "source": "Buyer contact details + prefilled/edited span/height/voltage specs"
+    }
+  ],
+  "changed_files": [
+    "src/data/inquiry-prefill.ts (NEW — 5-locale + zh-cn WhatsApp item/generic/eng_hook/cert_pack templates, form message templates, required legend & status messages)",
+    "src/i18n/config.ts (routed buildBilingualWhatsAppMessage/Url & buildScenarioWhatsAppUrl to inquiry-prefill.ts with mandatory pageUrl)",
+    "src/layouts/BaseLayout.astro (added quoteHref prop, passed canonicalUrl to all Header/Footer/Sticky WhatsApp URLs, added first-touch sessionStorage th_attr_v1 UTM/referrer/landing_page capture)",
+    "src/components/QuoteForm.astro (reordered Equipment+Country -> Name+Contact -> Message; adaptive inputmode email<->tel; required legend & aria-required; 5-locale submitting/success/error states; ?product=&capacity=&from= prefill; 8 hidden attribution fields aligned to Sheets Leads tab; dedup submitting lock)",
+    "src/views/ProductDetailView.astro (prefillEquip = shortTitle + capacityBadge; Header Get Quote -> /contact/?product=...&from=...#quote-form; embedded form prefilled with equipment + message template; all WhatsApp URLs carry product name + canonicalUrl)",
+    "src/views/CategoryView.astro (Header Get Quote -> /contact/?product=...&from=...#quote-form; embedded form prefilled with category + message template; all WhatsApp URLs carry category name + canonicalUrl)",
+    "src/views/HomeView.astro, ContactView.astro, AboutView.astro, DeliveriesView.astro, ProductsView.astro, ThankYouView.astro (all WhatsApp URLs upgraded to localized templates + exact canonicalUrl; ThankYou handoff carries sourceUrl & utmSummary)",
+    "scripts/audit-site.mjs (added permanent Section 11 Inquiry Prefill & Attribution Guard: 20 representative pages across 5 locales)"
+  ],
+  "validators_exit_codes": {
+    "check_i18n": 0,
+    "audit_site": 0,
+    "validate_seo": 0,
+    "audit_en_chinglish": 0
+  },
+  "whatsapp_live_checks": [
+    {
+      "locale": "en",
+      "page_type": "product",
+      "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "Hello Lucas, I am interested in LD Single Girder Crane (1–20T) (https://export.transhoists.com/products/ld-single-girder-overhead-crane/). Please quote: capacity __t, span __m, lifting height __m, voltage __.",
+      "page_cta_decoded": "Hello Lucas, I am interested in LD Single Girder Crane (1–20T) (https://export.transhoists.com/products/ld-single-girder-overhead-crane/). Please quote: capacity __t, span __m, lifting height __m, voltage __."
+    },
+    {
+      "locale": "fr",
+      "page_type": "product",
+      "url": "https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "Bonjour Lucas, je suis intéressé par Pont Roulant Monopoutre LD (1–20T) (https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.",
+      "page_cta_decoded": "Bonjour Lucas, je suis intéressé par Pont Roulant Monopoutre LD (1–20T) (https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __."
+    },
+    {
+      "locale": "es",
+      "page_type": "product",
+      "url": "https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "Hola Lucas, me interesa Puente Grúa Monorraíl LD (1–20T) (https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/). Por favor cotizar: capacidad __t, luz __m, altura de elevación __m, voltaje __.",
+      "page_cta_decoded": "Hola Lucas, me interesa Puente Grúa Monorraíl LD (1–20T) (https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/). Por favor cotizar: capacidad __t, luz __m, altura de elevación __m, voltaje __."
+    },
+    {
+      "locale": "ar",
+      "page_type": "product",
+      "url": "https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "مرحباً لوكاس، أنا مهتم بـ رافعة جسرية LD بعارضة واحدة (1–20T) (https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/). يرجى تقديم عرض سعر: الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.",
+      "page_cta_decoded": "مرحباً لوكاس، أنا مهتم بـ رافعة جسرية LD بعارضة واحدة (1–20T) (https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/). يرجى تقديم عرض سعر: الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __."
+    },
+    {
+      "locale": "ru",
+      "page_type": "product",
+      "url": "https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "Здравствуйте, Лукас! Меня интересует Однобалочный кран LD (1–20T) (https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/). Прошу рассчитать стоимость: грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __.",
+      "page_cta_decoded": "Здравствуйте, Лукас! Меня интересует Однобалочный кран LD (1–20T) (https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/). Прошу рассчитать стоимость: грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __."
+    },
+    {
+      "locale": "en",
+      "page_type": "category",
+      "url": "https://export.transhoists.com/products/gantry-cranes/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "Hello Lucas, I am interested in Industrial Gantry Cranes (https://export.transhoists.com/products/gantry-cranes/). Please quote: capacity __t, span __m, lifting height __m, voltage __.",
+      "page_cta_decoded": "Hello Lucas, I am interested in Industrial Gantry Cranes (https://export.transhoists.com/products/gantry-cranes/). Please quote: capacity __t, span __m, lifting height __m, voltage __."
+    },
+    {
+      "locale": "fr",
+      "page_type": "category",
+      "url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "Bonjour Lucas, je suis intéressé par Portiques Industriels (https://export.transhoists.com/fr/products/gantry-cranes/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.",
+      "page_cta_decoded": "Bonjour Lucas, je suis intéressé par Portiques Industriels (https://export.transhoists.com/fr/products/gantry-cranes/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __."
+    },
+    {
+      "locale": "en",
+      "page_type": "home",
+      "url": "https://export.transhoists.com/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "Hello Lucas, I am inquiring via https://export.transhoists.com/ for industrial lifting equipment. Please quote: crane type __, capacity __t, span __m, lifting height __m, voltage __.",
+      "page_cta_decoded": "Hello Lucas, I am interested in Workshop & Factory (https://export.transhoists.com/). Please quote: capacity __t, span __m, lifting height __m, voltage __."
+    },
+    {
+      "locale": "ar",
+      "page_type": "contact",
+      "url": "https://export.transhoists.com/ar/contact/",
+      "pass": true,
+      "issues": [],
+      "header_decoded": "مرحباً لوكاس، أتواصل معكم عبر https://export.transhoists.com/ar/contact/ بخصوص معدات رفع صناعية. يرجى تقديم عرض سعر: النوع __، الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.",
+      "page_cta_decoded": "مرحباً لوكاس، أتواصل معكم عبر https://export.transhoists.com/ar/contact/ بخصوص معدات رفع صناعية. يرجى تقديم عرض سعر: النوع __، الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __."
+    }
+  ],
+  "form_prefill_attribution_flows": [
+    {
+      "flow": "Flow A: EN Product (with UTM) -> Header Get Quote -> Contact Prefill -> Mock Submit",
+      "pass": true,
+      "prefilled_equipment": "LD Single Girder Crane (1–20T)",
+      "prefilled_message": "Span: __ m | Lifting height: __ m | Voltage: __ V / __ Hz | Quantity: __",
+      "inputmode_transitions": {
+        "init": "email",
+        "phone": "tel",
+        "email": "email"
+      },
+      "posts_count": 1,
+      "submitted_attribution": {
+        "locale": "en",
+        "country": "Zimbabwe",
+        "equipment": "LD Single Girder Crane (1–20T)",
+        "source_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+        "utm_source": "google",
+        "utm_medium": "cpc",
+        "utm_campaign": "sea_crane_2026",
+        "utm_summary": "utm_source=google&utm_medium=cpc&utm_campaign=sea_crane_2026",
+        "referrer": "direct",
+        "landing_page": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/?utm_source=google&utm_medium=cpc&utm_campaign=sea_crane_2026"
+      }
+    },
+    {
+      "flow": "Flow B: FR Category (NO UTM -> referrer/landing_page fallback) -> Header Devis -> Mock Submit",
+      "pass": true,
+      "mobile_360_overflow_px": 0,
+      "prefilled_equipment": "Portiques Industriels",
+      "prefilled_message": "Portée : __ m | Hauteur de levage : __ m | Tension : __ V / __ Hz | Quantité : __",
+      "posts_count": 1,
+      "submitted_attribution": {
+        "locale": "fr",
+        "country": "Cameroun",
+        "equipment": "Portiques Industriels",
+        "source_url": "https://export.transhoists.com/fr/products/gantry-cranes/",
+        "utm_source": "",
+        "utm_medium": "",
+        "utm_campaign": "",
+        "utm_summary": "ref:https://www.google.fr/ | landing:https://export.transhoists.com/fr/products/gantry-cranes/",
+        "referrer": "https://www.google.fr/",
+        "landing_page": "https://export.transhoists.com/fr/products/gantry-cranes/"
+      }
+    }
+  ],
+  "tc01_15_regression": [
+    {
+      "id": "TC01",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=honeypot"
+    },
+    {
+      "id": "TC02",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=honeypot"
+    },
+    {
+      "id": "TC03",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=timelock"
+    },
+    {
+      "id": "TC04",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=validation_contact"
+    },
+    {
+      "id": "TC05",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=validation_name"
+    },
+    {
+      "id": "TC06",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=validation_message_len"
+    },
+    {
+      "id": "TC07",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=spam_filter"
+    },
+    {
+      "id": "TC08",
+      "pass": true,
+      "posts": 0,
+      "detail": "blockedReason=validation_country"
+    },
+    {
+      "id": "TC09",
+      "pass": true,
+      "posts": 1,
+      "detail": "url=https://export.transhoists.com/thank-you/"
+    },
+    {
+      "id": "TC10",
+      "pass": true,
+      "posts": 1,
+      "detail": "url=https://export.transhoists.com/thank-you/"
+    },
+    {
+      "id": "TC11",
+      "pass": true,
+      "posts": 1,
+      "detail": "url=https://export.transhoists.com/thank-you/"
+    },
+    {
+      "id": "TC12",
+      "pass": true,
+      "posts": 1,
+      "detail": "url=https://export.transhoists.com/ar/thank-you/"
+    },
+    {
+      "id": "TC13",
+      "pass": true,
+      "posts": 1,
+      "detail": "posts=1, url=https://export.transhoists.com/thank-you/"
+    },
+    {
+      "id": "TC14",
+      "pass": true,
+      "posts": 0,
+      "detail": "alert=Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien)."
+    },
+    {
+      "id": "TC15",
+      "pass": true,
+      "posts": 1,
+      "detail": "ph=Казахстан, Узбекистан, Беларусь, Кыргызстан, url=https://export.transhoists.com/ru/thank-you/"
+    }
+  ],
+  "indexnow": {
+    "urls_submitted": 220,
+    "http_status": 200
+  },
+  "screenshots": [
+    {
+      "file": "06_shots/69_prefill_en_contact_desktop.jpg",
+      "viewport": "1280x900",
+      "shows": "EN /contact/ after clicking Header Get Quote from LD Product: prefilled Equipment (LD Single Girder Crane (1–20T)) + Message template + required legend + optimized field order"
+    },
+    {
+      "file": "06_shots/70_prefill_en_contact_mobile_360.jpg",
+      "viewport": "360x840",
+      "shows": "EN /contact/ prefilled form on 360px mobile (0px overflow, clear required markers & adaptive contact hint)"
+    },
+    {
+      "file": "06_shots/71_prefill_ar_product_form_desktop.jpg",
+      "viewport": "1280x900 (RTL)",
+      "shows": "AR RTL LD Product embedded form prefilled with Arabic product + capacity + Arabic spec template & WhatsApp button"
+    },
+    {
+      "file": "06_shots/72_prefill_whatsapp_5locale_decoded.jpg",
+      "viewport": "1280x860",
+      "shows": "Live decoded 5-locale (EN/FR/ES/AR RTL/RU) WhatsApp wa.me/?text=... messages fetched directly from export.transhoists.com (9/9 PASS)"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+=== 24. INQUIRY PREFILL & ATTRIBUTION OPTIMIZATION (WHATSAPP + FORM + UTM/REFERRER + TC01-15 REGRESSION) ===
+Timestamp: 2026-12-30 14:53:01 +08:00
+Production URL: https://export.transhoists.com
+Snapshot URL: https://454c7cca.transhoist-export.pages.dev
+Legacy Apex (Untouched): {'status_line': 'HTTP/1.1 200 OK', 'server': 'Server: nginx'}
+Constraints Verified: ZERO URL/slug changes | Legacy transhoists.com untouched | zh-cn remains noindex, nofollow | Mock Web3Forms only (0 real emails)
+
+--- 1. FIVE-LOCALE + ZH-CN TEMPLATES (VERBATIM) ---
+[EN]
+  WhatsApp (Item):    Hello Lucas, I am interested in {item} ({url}). Please quote: capacity __t, span __m, lifting height __m, voltage __.
+  WhatsApp (Generic): Hello Lucas, I am inquiring via {url} for industrial lifting equipment. Please quote: crane type __, capacity __t, span __m, lifting height __m, voltage __.
+  Form Message Tpl:   Span: __ m | Lifting height: __ m | Voltage: __ V / __ Hz | Quantity: __
+  Required Legend:    * Required fields
+  Submitting Status:  Sending your private inquiry...
+  Success Status:     Inquiry submitted successfully. Redirecting to confirmation...
+
+[FR]
+  WhatsApp (Item):    Bonjour Lucas, je suis intéressé par {item} ({url}). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.
+  WhatsApp (Generic): Bonjour Lucas, je vous contacte depuis {url} pour un équipement de levage industriel. Merci de me faire un devis : type __, capacité __t, portée __m, hauteur de levage __m, tension __.
+  Form Message Tpl:   Portée : __ m | Hauteur de levage : __ m | Tension : __ V / __ Hz | Quantité : __
+  Required Legend:    * Champs obligatoires
+  Submitting Status:  Envoi de votre demande confidentielle...
+  Success Status:     Demande envoyée avec succès. Redirection vers la confirmation...
+
+[ES]
+  WhatsApp (Item):    Hola Lucas, me interesa {item} ({url}). Por favor cotizar: capacidad __t, luz __m, altura de elevación __m, voltaje __.
+  WhatsApp (Generic): Hola Lucas, les contacto desde {url} por equipos de elevación industrial. Por favor cotizar: tipo __, capacidad __t, luz __m, altura de elevación __m, voltaje __.
+  Form Message Tpl:   Luz: __ m | Altura de elevación: __ m | Voltaje: __ V / __ Hz | Cantidad: __
+  Required Legend:    * Campos obligatorios
+  Submitting Status:  Enviando su consulta confidencial...
+  Success Status:     Consulta enviada con éxito. Redirigiendo a la confirmación...
+
+[AR]
+  WhatsApp (Item):    مرحباً لوكاس، أنا مهتم بـ {item} ({url}). يرجى تقديم عرض سعر: الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.
+  WhatsApp (Generic): مرحباً لوكاس، أتواصل معكم عبر {url} بخصوص معدات رفع صناعية. يرجى تقديم عرض سعر: النوع __، الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.
+  Form Message Tpl:   البحر: __ م | ارتفاع الرفع: __ م | الجهد: __ فولت / __ هرتز | الكمية: __
+  Required Legend:    * حقول مطلوبة
+  Submitting Status:  جارٍ إرسال استفسارك الخاص...
+  Success Status:     تم إرسال الاستفسار بنجاح. جارٍ التحويل إلى صفحة التأكيد...
+
+[RU]
+  WhatsApp (Item):    Здравствуйте, Лукас! Меня интересует {item} ({url}). Прошу рассчитать стоимость: грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __.
+  WhatsApp (Generic): Здравствуйте, Лукас! Пишу с сайта {url} по промышленному грузоподъёмному оборудованию. Прошу рассчитать: тип __, грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __.
+  Form Message Tpl:   Пролёт: __ м | Высота подъёма: __ м | Напряжение: __ В / __ Гц | Кол-во: __
+  Required Legend:    * Обязательные поля
+  Submitting Status:  Отправка вашего конфиденциального запроса...
+  Success Status:     Запрос успешно отправлен. Переход к подтверждению...
+
+[ZH-CN]
+  WhatsApp (Item):    您好 Lucas，我对 {item}（{url}）感兴趣，请报价：起重量 __t，跨度 __m，起升高度 __m，电压 __。
+  WhatsApp (Generic): 您好 Lucas，我通过 {url} 咨询工业起重设备，请报价：设备类型 __，起重量 __t，跨度 __m，起升高度 __m，电压 __。
+  Form Message Tpl:   跨度：__ 米 | 起升高度：__ 米 | 电压：__ V / __ Hz | 数量：__ 项
+  Required Legend:    * 为必填项
+  Submitting Status:  正在提交您的私密询盘...
+  Success Status:     询盘提交成功，正在跳转确认页...
+
+--- 2. DATA FLYWHEEL GOOGLE SHEETS (Leads TAB) FIELD MAPPING ---
+  * A: Date  <--  (Web3Forms submit timestamp)  (Auto timestamp at submission)
+  * B: Country  <--  country  (Required user input (localized placeholder))
+  * C: Locale  <--  locale  (Hidden field (en / fr / es / ar / ru / zh-cn))
+  * D: Product  <--  equipment  (Auto-prefilled on Product/Category & /contact/?product=...)
+  * E: Source URL  <--  source_url  (Hidden field (?from= originating Product/Category URL, else current page URL))
+  * F: UTM  <--  utm_summary (+ utm_source, utm_medium, utm_campaign, referrer, landing_page)  (Session first-touch UTMs; when no UTM, records ref:<referrer> | landing:<landing_page>)
+  * G–J: Status / Owner / Quote USD / Outcome  <--  (Sales ops columns)  (Updated by Lucas during quotation follow-up)
+  * K: Notes  <--  name, contact, message, wheel_load_reference  (Buyer contact details + prefilled/edited span/height/voltage specs)
+
+--- 3. LIVE 5-LOCALE WHATSAPP PREFILL DECODING (9/9 PASS — HEADER / FOOTER / STICKY / PAGE CTA) ---
+  * [PASS] EN (product) | https://export.transhoists.com/products/ld-single-girder-overhead-crane/
+      Header decoded:   Hello Lucas, I am interested in LD Single Girder Crane (1–20T) (https://export.transhoists.com/products/ld-single-girder-overhead-crane/). Please quote: capacity __t, span __m, lifting height __m, voltage __.
+      Page CTA decoded: Hello Lucas, I am interested in LD Single Girder Crane (1–20T) (https://export.transhoists.com/products/ld-single-girder-overhead-crane/). Please quote: capacity __t, span __m, lifting height __m, voltage __.
+  * [PASS] FR (product) | https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/
+      Header decoded:   Bonjour Lucas, je suis intéressé par Pont Roulant Monopoutre LD (1–20T) (https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.
+      Page CTA decoded: Bonjour Lucas, je suis intéressé par Pont Roulant Monopoutre LD (1–20T) (https://export.transhoists.com/fr/products/ld-single-girder-overhead-crane/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.
+  * [PASS] ES (product) | https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/
+      Header decoded:   Hola Lucas, me interesa Puente Grúa Monorraíl LD (1–20T) (https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/). Por favor cotizar: capacidad __t, luz __m, altura de elevación __m, voltaje __.
+      Page CTA decoded: Hola Lucas, me interesa Puente Grúa Monorraíl LD (1–20T) (https://export.transhoists.com/es/products/ld-single-girder-overhead-crane/). Por favor cotizar: capacidad __t, luz __m, altura de elevación __m, voltaje __.
+  * [PASS] AR (product) | https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/
+      Header decoded:   مرحباً لوكاس، أنا مهتم بـ رافعة جسرية LD بعارضة واحدة (1–20T) (https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/). يرجى تقديم عرض سعر: الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.
+      Page CTA decoded: مرحباً لوكاس، أنا مهتم بـ رافعة جسرية LD بعارضة واحدة (1–20T) (https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/). يرجى تقديم عرض سعر: الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.
+  * [PASS] RU (product) | https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/
+      Header decoded:   Здравствуйте, Лукас! Меня интересует Однобалочный кран LD (1–20T) (https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/). Прошу рассчитать стоимость: грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __.
+      Page CTA decoded: Здравствуйте, Лукас! Меня интересует Однобалочный кран LD (1–20T) (https://export.transhoists.com/ru/products/ld-single-girder-overhead-crane/). Прошу рассчитать стоимость: грузоподъёмность __ т, пролёт __ м, высота подъёма __ м, напряжение __.
+  * [PASS] EN (category) | https://export.transhoists.com/products/gantry-cranes/
+      Header decoded:   Hello Lucas, I am interested in Industrial Gantry Cranes (https://export.transhoists.com/products/gantry-cranes/). Please quote: capacity __t, span __m, lifting height __m, voltage __.
+      Page CTA decoded: Hello Lucas, I am interested in Industrial Gantry Cranes (https://export.transhoists.com/products/gantry-cranes/). Please quote: capacity __t, span __m, lifting height __m, voltage __.
+  * [PASS] FR (category) | https://export.transhoists.com/fr/products/gantry-cranes/
+      Header decoded:   Bonjour Lucas, je suis intéressé par Portiques Industriels (https://export.transhoists.com/fr/products/gantry-cranes/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.
+      Page CTA decoded: Bonjour Lucas, je suis intéressé par Portiques Industriels (https://export.transhoists.com/fr/products/gantry-cranes/). Merci de me faire un devis : capacité __t, portée __m, hauteur de levage __m, tension __.
+  * [PASS] EN (home) | https://export.transhoists.com/
+      Header decoded:   Hello Lucas, I am inquiring via https://export.transhoists.com/ for industrial lifting equipment. Please quote: crane type __, capacity __t, span __m, lifting height __m, voltage __.
+      Page CTA decoded: Hello Lucas, I am interested in Workshop & Factory (https://export.transhoists.com/). Please quote: capacity __t, span __m, lifting height __m, voltage __.
+  * [PASS] AR (contact) | https://export.transhoists.com/ar/contact/
+      Header decoded:   مرحباً لوكاس، أتواصل معكم عبر https://export.transhoists.com/ar/contact/ بخصوص معدات رفع صناعية. يرجى تقديم عرض سعر: النوع __، الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.
+      Page CTA decoded: مرحباً لوكاس، أتواصل معكم عبر https://export.transhoists.com/ar/contact/ بخصوص معدات رفع صناعية. يرجى تقديم عرض سعر: النوع __، الحمولة __ طن، البحر __ م، ارتفاع الرفع __ م، الجهد __.
+
+--- 4. LIVE FORM PREFILL & UTM / REFERRER ATTRIBUTION FLOWS (2/2 PASS, MOCK WEB3FORMS) ---
+  * [PASS] Flow A: EN Product (with UTM) -> Header Get Quote -> Contact Prefill -> Mock Submit (POSTs=1)
+      Prefilled Equipment: LD Single Girder Crane (1–20T)
+      Prefilled Message:   Span: __ m | Lifting height: __ m | Voltage: __ V / __ Hz | Quantity: __
+      Adaptive inputmode:  {'init': 'email', 'phone': 'tel', 'email': 'email'}
+      Submitted FormData Attribution: {"locale": "en", "country": "Zimbabwe", "equipment": "LD Single Girder Crane (1–20T)", "source_url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/", "utm_source": "google", "utm_medium": "cpc", "utm_campaign": "sea_crane_2026", "utm_summary": "utm_source=google&utm_medium=cpc&utm_campaign=sea_crane_2026", "referrer": "direct", "landing_page": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/?utm_source=google&utm_medium=cpc&utm_campaign=sea_crane_2026"}
+  * [PASS] Flow B: FR Category (NO UTM -> referrer/landing_page fallback) -> Header Devis -> Mock Submit (POSTs=1)
+      Prefilled Equipment: Portiques Industriels
+      Prefilled Message:   Portée : __ m | Hauteur de levage : __ m | Tension : __ V / __ Hz | Quantité : __
+      Submitted FormData Attribution: {"locale": "fr", "country": "Cameroun", "equipment": "Portiques Industriels", "source_url": "https://export.transhoists.com/fr/products/gantry-cranes/", "utm_source": "", "utm_medium": "", "utm_campaign": "", "utm_summary": "ref:https://www.google.fr/ | landing:https://export.transhoists.com/fr/products/gantry-cranes/", "referrer": "https://www.google.fr/", "landing_page": "https://export.transhoists.com/fr/products/gantry-cranes/"}
+
+--- 5. FULL TC01-TC15 REGRESSION SUITE ON LIVE SNAPSHOT 454c7cca (15/15 PASS, 0 REAL EMAILS) ---
+  * [PASS] TC01 | POSTs=0 | blockedReason=honeypot
+  * [PASS] TC02 | POSTs=0 | blockedReason=honeypot
+  * [PASS] TC03 | POSTs=0 | blockedReason=timelock
+  * [PASS] TC04 | POSTs=0 | blockedReason=validation_contact
+  * [PASS] TC05 | POSTs=0 | blockedReason=validation_name
+  * [PASS] TC06 | POSTs=0 | blockedReason=validation_message_len
+  * [PASS] TC07 | POSTs=0 | blockedReason=spam_filter
+  * [PASS] TC08 | POSTs=0 | blockedReason=validation_country
+  * [PASS] TC09 | POSTs=1 | url=https://export.transhoists.com/thank-you/
+  * [PASS] TC10 | POSTs=1 | url=https://export.transhoists.com/thank-you/
+  * [PASS] TC11 | POSTs=1 | url=https://export.transhoists.com/thank-you/
+  * [PASS] TC12 | POSTs=1 | url=https://export.transhoists.com/ar/thank-you/
+  * [PASS] TC13 | POSTs=1 | posts=1, url=https://export.transhoists.com/thank-you/
+  * [PASS] TC14 | POSTs=0 | alert=Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien).
+  * [PASS] TC15 | POSTs=1 | ph=Казахстан, Узбекистан, Беларусь, Кыргызстан, url=https://export.transhoists.com/ru/thank-you/
+
+--- 6. LOCAL VALIDATORS (ALL EXIT=0) & SECTION 11 GUARD ---
+  * check_i18n: EXIT=0
+  * audit_site: EXIT=0
+  * validate_seo: EXIT=0
+  * audit_en_chinglish: EXIT=0
+    === 11. INQUIRY PREFILL & ATTRIBUTION GUARD (WHATSAPP + FORM + UTM/REFERRER) ===
+      WhatsApp 5-locale prefill checks (20 representative pages across 5 locales): fails = 0
+      Form prefill & attribution hidden-field checks (20 pages): fails = 0
+    
+    ALL AUDITS PASSED (0 errors).
+
+--- 7. CHANGED FILES ---
+  - src/data/inquiry-prefill.ts (NEW — 5-locale + zh-cn WhatsApp item/generic/eng_hook/cert_pack templates, form message templates, required legend & status messages)
+  - src/i18n/config.ts (routed buildBilingualWhatsAppMessage/Url & buildScenarioWhatsAppUrl to inquiry-prefill.ts with mandatory pageUrl)
+  - src/layouts/BaseLayout.astro (added quoteHref prop, passed canonicalUrl to all Header/Footer/Sticky WhatsApp URLs, added first-touch sessionStorage th_attr_v1 UTM/referrer/landing_page capture)
+  - src/components/QuoteForm.astro (reordered Equipment+Country -> Name+Contact -> Message; adaptive inputmode email<->tel; required legend & aria-required; 5-locale submitting/success/error states; ?product=&capacity=&from= prefill; 8 hidden attribution fields aligned to Sheets Leads tab; dedup submitting lock)
+  - src/views/ProductDetailView.astro (prefillEquip = shortTitle + capacityBadge; Header Get Quote -> /contact/?product=...&from=...#quote-form; embedded form prefilled with equipment + message template; all WhatsApp URLs carry product name + canonicalUrl)
+  - src/views/CategoryView.astro (Header Get Quote -> /contact/?product=...&from=...#quote-form; embedded form prefilled with category + message template; all WhatsApp URLs carry category name + canonicalUrl)
+  - src/views/HomeView.astro, ContactView.astro, AboutView.astro, DeliveriesView.astro, ProductsView.astro, ThankYouView.astro (all WhatsApp URLs upgraded to localized templates + exact canonicalUrl; ThankYou handoff carries sourceUrl & utmSummary)
+  - scripts/audit-site.mjs (added permanent Section 11 Inquiry Prefill & Attribution Guard: 20 representative pages across 5 locales)
+
+--- 8. SCREENSHOTS ---
+  * 06_shots/69_prefill_en_contact_desktop.jpg (1280x900) -> EN /contact/ after clicking Header Get Quote from LD Product: prefilled Equipment (LD Single Girder Crane (1–20T)) + Message template + required legend + optimized field order
+  * 06_shots/70_prefill_en_contact_mobile_360.jpg (360x840) -> EN /contact/ prefilled form on 360px mobile (0px overflow, clear required markers & adaptive contact hint)
+  * 06_shots/71_prefill_ar_product_form_desktop.jpg (1280x900 (RTL)) -> AR RTL LD Product embedded form prefilled with Arabic product + capacity + Arabic spec template & WhatsApp button
+  * 06_shots/72_prefill_whatsapp_5locale_decoded.jpg (1280x860) -> Live decoded 5-locale (EN/FR/ES/AR RTL/RU) WhatsApp wa.me/?text=... messages fetched directly from export.transhoists.com (9/9 PASS)

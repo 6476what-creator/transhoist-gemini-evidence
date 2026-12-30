@@ -1,11 +1,11 @@
 === TRANSHOIST EXPORT — ALL 4 LOCAL VALIDATORS (PUBLIC_ALLOW_INDEXING=true) ===
-Timestamp: 2026-12-30 14:33:13 +08:00
-Snapshot: https://e7b4a116.transhoist-export.pages.dev
+Timestamp: 2026-12-30 14:56:07 +08:00
+Snapshot: https://454c7cca.transhoist-export.pages.dev
 
 --- 1. node scripts/check-i18n.mjs (EXIT=0) ---
 [check-i18n] OK: 5/4 active UI locales + 5/4 active static data packs (29 products, 8 catalogs, 6 Q&As) strict PASS; CMS collections: 35 deliveries, 9 certificates (0 pending 3-locale translation).
 
---- 2. node scripts/audit-site.mjs (Sections 1-10 incl. Commercial Terms Guard) (EXIT=0) ---
+--- 2. node scripts/audit-site.mjs (Sections 1-11 incl. Commercial & Inquiry Prefill Guards) (EXIT=0) ---
 === 1. FORBIDDEN STRING AUDIT ===
   "1352371": 0 match(es)
   "1993973": 0 match(es)
@@ -38,11 +38,11 @@ Snapshot: https://e7b4a116.transhoist-export.pages.dev
   Checked 277 pages -> Broken internal links/assets: 0
 
 === 4. DIST SIZE BREAKDOWN ===
-  dist/ total:      94.23 MB
+  dist/ total:      96.53 MB
   dist/_astro/:     0.22 MB
   dist/images/:     20.61 MB
   dist/downloads/:  16.44 MB
-  dist/**/*.html:   56.41 MB (277 pages)
+  dist/**/*.html:   58.72 MB (277 pages)
 
 === 5. GLOBAL TONNAGE CAP CHECK ===
   Checked 32 open-scope targets -> Hardcoded global range hits: 0
@@ -78,6 +78,10 @@ Snapshot: https://e7b4a116.transhoist-export.pages.dev
 === 10. COMMERCIAL TERMS CONSISTENCY GUARD (T/T 30/70, LEAD TIME TIERS, 12-MONTH WARRANTY) ===
   Public 5-locale commercial parity checks (145 products + 40 categories + 5 homes + 5 contacts = 195 pages): fails = 0
   Conflicting payment/warranty/stock/factory-inspection hits across 270 dist HTML pages: 0
+
+=== 11. INQUIRY PREFILL & ATTRIBUTION GUARD (WHATSAPP + FORM + UTM/REFERRER) ===
+  WhatsApp 5-locale prefill checks (20 representative pages across 5 locales): fails = 0
+  Form prefill & attribution hidden-field checks (20 pages): fails = 0
 
 ALL AUDITS PASSED (0 errors).
 

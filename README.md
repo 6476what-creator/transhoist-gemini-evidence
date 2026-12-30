@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://e7b4a116.transhoist-export.pages.dev
+- **Snapshot URL**: https://454c7cca.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -172,6 +172,17 @@
 | 103 | `06_shots/66_commercial_fr_gantry_category_desktop.jpg` | 142.4 KB | FR 门机分类页商务条款条：T/T 30/70 + `20–60+ jours` + `12 mois` | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/66_commercial_fr_gantry_category_desktop.jpg) | [live](https://export.transhoists.com/fr/products/gantry-cranes/) |
 | 104 | `06_shots/67_commercial_ar_contact_faq_desktop.jpg` | 122.3 KB | AR RTL 联系页 FAQ 桌面截图（四档交期 + T/T 30/70 + `12 شهراً` 质保） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/67_commercial_ar_contact_faq_desktop.jpg) | [live](https://export.transhoists.com/ar/contact/) |
 | 105 | `06_shots/68_commercial_ar_contact_faq_mobile.jpg` | 141.7 KB | AR RTL 联系页 FAQ 360px 手机截图（0 溢出，排版清晰） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/68_commercial_ar_contact_faq_mobile.jpg) | [live](https://export.transhoists.com/ar/contact/) |
+| 106 | `24_INQUIRY_PREFILL.txt` | 12.0 KB | **询盘预填与归因优化报告**（五语种 WhatsApp/表单模板原文、Sheets Leads 字段映射、9/9 解码、2/2 UTM/Referrer 实测、TC01–TC15 回归 15/15） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/24_INQUIRY_PREFILL.txt) | [live](https://export.transhoists.com/contact/) |
+| 107 | `24_INQUIRY_PREFILL.json` | 19.5 KB | 询盘预填与归因结构化 JSON（含全量 FormData 归因与 TC01–15 回归结果） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/24_INQUIRY_PREFILL.json) | [live](https://export.transhoists.com/contact/) |
+| 108 | `06_shots/69_prefill_en_contact_desktop.jpg` | 126.2 KB | EN 产品页点 Get Quote 跳 `/contact/` 自动预填设备+消息模板（桌面 1280px） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/69_prefill_en_contact_desktop.jpg) | [live](https://export.transhoists.com/contact/) |
+| 109 | `06_shots/70_prefill_en_contact_mobile_360.jpg` | 112.0 KB | EN `/contact/` 自动预填表单手机 360px 截图（0 溢出，必填标识与键盘提示清晰） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/70_prefill_en_contact_mobile_360.jpg) | [live](https://export.transhoists.com/contact/) |
+| 110 | `06_shots/71_prefill_ar_product_form_desktop.jpg` | 107.8 KB | AR RTL 产品页内嵌预填表单截图（阿语产品名+吨位+阿语参数模板） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/71_prefill_ar_product_form_desktop.jpg) | [live](https://export.transhoists.com/ar/products/ld-single-girder-overhead-crane/) |
+| 111 | `06_shots/72_prefill_whatsapp_5locale_decoded.jpg` | 136.8 KB | 线上 5 语种 WhatsApp `wa.me/?text=` 实时解码核验图（含产品名+页面 URL，9/9 PASS） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/72_prefill_whatsapp_5locale_decoded.jpg) | [live](https://export.transhoists.com/products/ld-single-girder-overhead-crane/) |
+
+## Inquiry Pre-fill & Attribution Upgrade (Snapshot `454c7cca` — 9/9 WA + 2/2 Flows + 15/15 TC Regression)
+- **5-Locale WhatsApp Pre-fill (`src/data/inquiry-prefill.ts`)**: All Header/Footer/Sticky/Product/Category/Home/Contact/About/Deliveries `wa.me` links carry localized `text` templates with current product/category name + full page URL (`9/9` live decode PASS across `en/fr/es/ar/ru`).
+- **Form Pre-fill & Attribution (`QuoteForm.astro` + `BaseLayout.astro`)**: Product & Category Header Get Quote jumps to `/{lang}/contact/?product=...&from=...#quote-form` auto-prefilling Equipment + localized Message template; embedded Product/Category forms prefill directly; 8 hidden fields (`locale`, `source_url`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_summary`, `referrer`, `landing_page`) map 1:1 to Data Flywheel Sheets `Leads` tab.
+- **UX & TC01–TC15 Regression**: Optimized field order, adaptive mobile `inputmode` (`email` ↔ `tel`), explicit `* Required fields`, 5-locale `submitting`/`success`/`error` states, **`15/15 PASS`** live TC01–TC15 regression (mocked Web3Forms, `0` real emails), permanent `audit-site.mjs` Section 11 guard (`0` fails), IndexNow `220` URLs `HTTP 200`.
 
 ## Unified Commercial Terms — T/T 30/70 + 4-Tier Lead Time + 12-Month Warranty (Snapshot `e7b4a116`)
 - **Single Source of Truth (`src/data/commercial-terms.ts`)**: Shared across Home, 8 Category pages, all 29 Product pages (+ `FAQPage` JSON-LD), and Contact FAQ (`6` Q&As) in all 5 public locales (`en`/`fr`/`es`/`ar`/`ru`) + preview `zh-cn`.
@@ -284,3 +295,9 @@
 ![FR Gantry Category Strip](06_shots/66_commercial_fr_gantry_category_desktop.jpg)
 ![AR RTL Contact FAQ Desktop](06_shots/67_commercial_ar_contact_faq_desktop.jpg)
 ![AR RTL Contact FAQ Mobile](06_shots/68_commercial_ar_contact_faq_mobile.jpg)
+
+### Inquiry Pre-fill & Attribution (WhatsApp 5-Locale Decode + Desktop/Mobile/AR Form Pre-fill)
+![EN Contact Prefill Desktop](06_shots/69_prefill_en_contact_desktop.jpg)
+![EN Contact Prefill Mobile 360](06_shots/70_prefill_en_contact_mobile_360.jpg)
+![AR RTL Product Form Prefill](06_shots/71_prefill_ar_product_form_desktop.jpg)
+![WhatsApp 5-Locale Decoded](06_shots/72_prefill_whatsapp_5locale_decoded.jpg)
