@@ -1,21 +1,117 @@
-=== DUAL-REGION ASEAN (Form E) vs SOUTHERN AFRICA (STANDARD CO ONLY) VERBATIM COPY ===
+=== DUAL-REGION ASEAN (Form E) vs SOUTHERN AFRICA (STANDARD CO ONLY) — TRUE `regional` KEY VERBATIM ===
+Note: Previous extractor mistakenly queried `dualRegionBanner` instead of `regional`. Live rendered pages verified 40/40 (5 locales x 8 categories) in audit-site.mjs Section 8.
 
---- [en] dualRegionBanner (src/data/categories-seo/en.json) ---
-{}
+--- [en] regional (src/data/categories-seo/en.json) ---
+{
+  "badge": "Philippines & SEA English Export Focus",
+  "title": "Built for Southeast Asia: Philippines 60Hz, Typhoon Resistance & CIF Manila / Cebu / Singapore",
+  "intro": "Every export quotation for the Philippines, Singapore, and regional EPC buyers addresses real coastal and electrical requirements upfront:",
+  "bullets": [
+    {
+      "label": "60Hz Electrical Standard",
+      "text": "Motors, brakes, transformers, and VFDs configured directly for 220V / 440V / 460V 3-phase 60Hz (zero field conversion risk)."
+    },
+    {
+      "label": "Typhoon-Resistant Hardware",
+      "text": "Outdoor cranes include storm rail clamps, tie-down anchor pins, anemometer wind-speed alarms, and rain-hooded IP55 enclosures."
+    },
+    {
+      "label": "CIF Manila / Cebu & Form E",
+      "text": "Flexible FOB or CIF Manila, Cebu, Davao, and Singapore delivery with Form E CO, optional load testing as agreed by contract, and SGS/BV/TÜV witness options."
+    }
+  ],
+  "ctaText": "Request 60Hz / CIF Quote"
+}
 
---- [fr] dualRegionBanner (src/data/categories-seo/fr.json) ---
-{}
+--- [fr] regional (src/data/categories-seo/fr.json) ---
+{
+  "badge": "Export ASEAN & Afrique australe",
+  "title": "Documentation et Conception Séparées par Région : ASEAN (Form E & 60Hz) vs Afrique australe (CO Standard)",
+  "intro": "Chaque devis export établi par Xinxiang TransHoist Machinery Co., Ltd. adapte séparément les spécifications électriques, la protection environnementale et les documents d'origine selon la destination réelle :",
+  "bullets": [
+    {
+      "label": "ASEAN — 50/60Hz, Typhons & Certificat Form E",
+      "text": "Réseaux 380V / 400V / 415V 50Hz (Indonésie, Vietnam, Thaïlande, Singapour) ou 220V / 440V / 460V triphasé 60Hz (Philippines). Pinces-rails tempête, goupilles d'ancrage, anémomètres et coffrets IP55 ; expéditions FOB/CIF Manille, Cebu, Davao, Singapour, Jakarta, Surabaya, Hai Phong et Laem Chabang avec certificat d'origine préférentiel ASEAN Form E (pour les marchandises éligibles)."
+    },
+    {
+      "label": "Afrique australe — CO Standard Uniquement (Aucun Form E)",
+      "text": "Pour le Zimbabwe, l'Afrique du Sud et la Zambie : fourniture d'un certificat d'origine standard uniquement (CO standard, sans Form E). Configuration 380V / 400V / 415V 50Hz, protection contre la poussière et la chaleur, expédition CIF/CFR Durban, Beira, Maputo ou Walvis Bay."
+    },
+    {
+      "label": "Essais en Charge Optionnels & Inspection Tierce",
+      "text": "Les essais en charge sont un service optionnel ; leur exécution, leur portée et la documentation associée sont convenues par contrat. Inspection par organisme tiers (SGS, BV, TÜV) possible sur demande à notre base de production partenaire en Chine."
+    }
+  ],
+  "ctaText": "Demander un devis export"
+}
 
---- [es] dualRegionBanner (src/data/categories-seo/es.json) ---
-{}
+--- [es] regional (src/data/categories-seo/es.json) ---
+{
+  "badge": "Exportación Dual: ASEAN (Form E) · África Meridional (Solo CO Estándar)",
+  "title": "Configuración Regional Separada: Redes 50/60Hz, Protección Climática y Documentación de Origen",
+  "intro": "Cada cotización de exportación de Xinxiang TransHoist Machinery Co., Ltd. separa con precisión los requisitos eléctricos, climáticos y aduaneros de cada región (sin mezclar regímenes de certificado de origen):",
+  "bullets": [
+    {
+      "label": "ASEAN / Sudeste Asiático (Form E)",
+      "text": "Para Indonesia, Vietnam, Tailandia, Filipinas y Singapur: 380/400V 50Hz o 220/440/460V 60Hz (Filipinas), protección IP55 contra humedad monzónica/tifones y Certificado de Origen Form E para preferencia arancelaria ASEAN (FOB o CIF Manila, Cebú, Yakarta, Surabaya, Hai Phong o Laem Chabang)."
+    },
+    {
+      "label": "África Meridional (Solo CO estándar — SIN Form E)",
+      "text": "Para Sudáfrica, Zimbabue y Zambia: 380/400/525V 50Hz según red industrial local, envolventes IP55 resistentes al polvo y radiación UV. La documentación aduanera utiliza Certificado de Origen estándar únicamente (NO aplica Form E)."
+    },
+    {
+      "label": "Ingeniería, Inspección y Pruebas Opcionales",
+      "text": "Respaldados por nuestra base de fabricación asociada en China Lifting Industry Park, ofrecemos selección de ingeniería, inspección previa al envío, carga optimizada en contenedor y pruebas de carga como servicio opcional acordado por contrato (con opción de testigo SGS/BV/TÜV)."
+    }
+  ],
+  "ctaText": "Solicitar Cotización CIF / Exportación"
+}
 
---- [ar] dualRegionBanner (src/data/categories-seo/ar.json) ---
-{}
+--- [ar] regional (src/data/categories-seo/ar.json) ---
+{
+  "badge": "التصدير الإقليمي: رابطة آسيان (Form E) وجنوب أفريقيا (CO قياسية فقط)",
+  "title": "فصل واضح بين متطلبات آسيان وجنوب أفريقيا: الجهد الكهربائي، الحماية البيئية، ووثائق المنشأ",
+  "intro": "تراعي كل تسعيرة تصدير تصدرها Xinxiang TransHoist Machinery Co., Ltd. انطلاقاً من موارد التصنيع في مجمع الصين الصناعي للرافعات الفروق الفعلية بين الإقليمين:",
+  "bullets": [
+    {
+      "label": "أسواق رابطة آسيان (إندونيسيا، فيتنام، تايلاند، الفلبين، سنغافورة) — Form E",
+      "text": "تجهيز كهربائي مطابق لـ 380/400V 50Hz (إندونيسيا وفيتنام وتايلاند) أو 220/440/460V 60Hz (الفلبين)، وحماية استوائية IP55 ومثبتات رياح للأعاصير، مع شهادة المنشأ التفضيلية Form E للموانئ المؤهلة مثل مانيلا وسيبو وجاكرتا وهايفونغ."
+    },
+    {
+      "label": "أسواق جنوب أفريقيا (جنوب أفريقيا، زيمبابوي، زامبيا) — شهادة CO قياسية فقط",
+      "text": "تجهيز كهربائي لـ 380/400/415V 50Hz (ضمن نطاق 3AC 220–480V, 50/60Hz)، وحماية من الغبار والرطوبة للورش والساحات الخارجية. تُصدر شهادة المنشأ القياسية (CO) فقط — لا تنطبق شهادة Form E على دول جنوب أفريقيا."
+    },
+    {
+      "label": "الشحن والحاويات والفحص قبل الشحن",
+      "text": "توريد FOB أو CIF بمسارات حاويات 40HC / 40OT مع فحص الأبعاد واللحام والفحص الكهربائي بدون حمل. اختبار الحمل خدمة اختيارية؛ ويُتفق على تنفيذه ونطاقه والوثائق المرتبطة به بموجب العقد، مع الترحيب بفحص الطرف الثالث (SGS/BV/TÜV)."
+    }
+  ],
+  "ctaText": "اطلب تسعيرة تصدير إقليمية"
+}
 
---- [ru] dualRegionBanner (src/data/categories-seo/ru.json) ---
-{}
+--- [ru] regional (src/data/categories-seo/ru.json) ---
+{
+  "badge": "Экспортные рынки: АСЕАН и Южная Африка",
+  "title": "АСЕАН (Form E, 50/60 Гц) и Южная Африка (только стандартный CO, без Form E)",
+  "intro": "В каждом экспортном предложении мы раздельно учитываем требования регионов Юго-Восточной Азии и Южной Африки — от стандартов электросети до сертификатов происхождения:",
+  "bullets": [
+    {
+      "label": "АСЕАН / Юго-Восточная Азия — Form E",
+      "text": "Индонезия, Вьетнам, Таиланд (380/400/415 В, 50 Гц) и Филиппины (220/440/460 В, 60 Гц). Порты Манила, Себу, Давао, Танджунг-Приок, Сурабая, Хайфон, Лаем-Чабанг. Для поставок в страны АСЕАН оформляется преференциальный сертификат происхождения Form E."
+    },
+    {
+      "label": "Южная Африка — только стандартный CO (без Form E)",
+      "text": "ЮАР (380/400/525 В, 50 Гц), Зимбабве и Замбия; основные порты — Дурбан, Бейра, Мапуту, Уолфиш-Бей. Для стран Южной Африки оформляется ТОЛЬКО стандартный сертификат происхождения (CO) — сертификат Form E не применяется."
+    },
+    {
+      "label": "Экспортная поставка и проверка",
+      "text": "Инженерный подбор, предгрузочная проверка и экспортная поставка на условиях FOB / CIF на базе производственных ресурсов China Lifting Industry Park. Испытания под нагрузкой — опциональная услуга; их проведение, объём и документация согласовываются по контракту. Возможна независимая инспекция SGS/BV/TÜV."
+    }
+  ],
+  "ctaText": "Запросить расчёт 50/60 Гц / CIF"
+}
 
-=== FORM PLACEHOLDERS & ERROR MESSAGES (ALL 5 PUBLIC LOCALES) ===
+=== REGIONALIZED FORM PLACEHOLDERS & ERROR MESSAGES (ALL 5 PUBLIC LOCALES) ===
 --- [en] src/i18n/locales/en.json -> form ---
 {
   "heading": "Request a Private Export Quote",
@@ -25,7 +121,7 @@
   "contact": "WhatsApp or Email",
   "contactPh": "+XX XXX or name@company.com",
   "equipment": "Crane Type / Capacity",
-  "equipmentPh": "e.g., 10T Single Girder Overhead Crane",
+  "equipmentPh": "e.g., 10T Overhead Crane",
   "country": "Country",
   "countryPh": "Indonesia, Vietnam, Zimbabwe, South Africa",
   "message": "Message",
@@ -48,7 +144,7 @@
   "errMessageLen": "Message must be 2,000 characters or fewer.",
   "errSpam": "Your message was flagged by our spam filter. Please remove links or promotional terms, or contact Lucas directly on WhatsApp."
 }
---- [en] contact.qaItems[0] (Lead Time fixed!) ---
+--- [en] contact.qaItems[0] ---
 {
   "q": "What is the typical production lead time for a custom crane?",
   "a": "Standard electric hoists and DRS wheel blocks typically ship in 7–15 days; single-girder overhead cranes in 20–30 days; and custom double-girder or gantry cranes in 30–45 days depending on capacity, electrical specs, and the partner manufacturing base schedule. Exact lead times are confirmed in your formal quotation and proforma invoice."
@@ -65,7 +161,7 @@
   "equipment": "Type de grue / Capacité",
   "equipmentPh": "ex. Pont roulant monopoutre 10T",
   "country": "Pays",
-  "countryPh": "Indonésie, Vietnam, Zimbabwe, Afrique du Sud",
+  "countryPh": "Algérie, Maroc, Sénégal, Côte d'Ivoire",
   "message": "Message",
   "messageOpt": "(optionnel : portée, hauteur, tension)",
   "messagePh": "Indiquez la portée, la hauteur de levage, la tension locale (ex. 380V/50Hz ou 440V/60Hz) ou le port de destination...",
@@ -86,7 +182,7 @@
   "errMessageLen": "Le message ne doit pas dépasser 2 000 caractères.",
   "errSpam": "Votre message a été bloqué par notre filtre anti-spam. Veuillez retirer les liens ou contacter Lucas sur WhatsApp."
 }
---- [fr] contact.qaItems[0] (Lead Time fixed!) ---
+--- [fr] contact.qaItems[0] ---
 {
   "q": "Comment est confirmé le délai de production d'un équipement sur mesure ?",
   "a": "Le délai dépend du modèle, du tonnage, de la portée, de la tension locale et des options d'équipement ; il est précisé dans notre devis formel et notre facture proforma après validation technique. La production est lancée à la base partenaire dès réception de l'acompte de 30% T/T."
@@ -103,7 +199,7 @@
   "equipment": "Tipo de grúa / Capacidad",
   "equipmentPh": "ej. Puente grúa monorraíl 10T",
   "country": "País",
-  "countryPh": "Indonesia, Vietnam, Zimbabue, Sudáfrica",
+  "countryPh": "México, Perú, Chile, Colombia",
   "message": "Mensaje",
   "messageOpt": "(opcional: luz, altura, voltaje)",
   "messagePh": "Indique luz, altura de elevación, voltaje local (ej. 380V/50Hz o 440V/60Hz) o puerto de destino...",
@@ -124,7 +220,7 @@
   "errMessageLen": "El mensaje no debe superar los 2.000 caracteres.",
   "errSpam": "Su mensaje fue bloqueado por nuestro filtro antispam. Elimine enlaces o escriba a Lucas por WhatsApp."
 }
---- [es] contact.qaItems[0] (Lead Time fixed!) ---
+--- [es] contact.qaItems[0] ---
 {
   "q": "¿Cuál es el plazo de producción habitual para una grúa a medida?",
   "a": "Los plazos estimados dependen de la configuración y programación de la base de fabricación asociada: polipastos estándar y bloques DRS suelen despacharse en 7–15 días; puentes grúa monorraíl en 20–30 días; y grúas birraíl o pórtico a medida en 30–45 días según capacidad y especificaciones eléctricas."
@@ -141,7 +237,7 @@
   "equipment": "نوع الرافعة / الحمولة",
   "equipmentPh": "مثال: رافعة جسرية 10 طن بعارضة واحدة",
   "country": "الدولة",
-  "countryPh": "إندونيسيا، فيتنام، زيمبابوي، جنوب أفريقيا",
+  "countryPh": "السعودية، الإمارات، مصر، العراق",
   "message": "الرسالة",
   "messageOpt": "(اختياري: البحر، ارتفاع الرفع، الجهد)",
   "messagePh": "اذكر البحر وارتفاع الرفع والجهد المحلي (مثلاً 380V/50Hz أو 440V/60Hz) أو الميناء المستهدف...",
@@ -162,7 +258,7 @@
   "errMessageLen": "يجب ألا تتجاوز الرسالة 2,000 حرف.",
   "errSpam": "تم حجب رسالتك بواسطة مرشح الرسائل المزعجة. يرجى إزالة الروابط أو مراسلة لوكاس عبر واتساب."
 }
---- [ar] contact.qaItems[0] (Lead Time fixed!) ---
+--- [ar] contact.qaItems[0] ---
 {
   "q": "ما مدة التصنيع المعتادة للرافعة المخصصة؟",
   "a": "تعتمد مدة التصنيع على نوع المعدة والحمولة والبحر وتوافر المكوّنات، ويُؤكد الجدول الزمني النهائي في الفاتورة المبدئية والعقد. بعد الفحص قبل الشحن في قاعدة التصنيع الشريكة، نشارك صور اللحام والطلاء والفحص الكهربائي بدون حمل قبل سداد الرصيد (اختبار الحمل خدمة اختيارية؛ ويُتفق على تنفيذه ونطاقه والوثائق المرتبطة به بموجب العقد)، ونرحب بفحص الطرف الثالث (مثل SGS/BV)."
@@ -177,9 +273,9 @@
   "contact": "WhatsApp или Email",
   "contactPh": "+XX XXX или name@company.com",
   "equipment": "Тип крана / Грузоподъёмность",
-  "equipmentPh": "напр., однобалочный мостовой кран 10 т",
+  "equipmentPh": "напр., мостовой кран 10 т",
   "country": "Страна",
-  "countryPh": "Индонезия, Вьетнам, Зимбабве, ЮАР",
+  "countryPh": "Казахстан, Узбекистан, Беларусь, Кыргызстан",
   "message": "Сообщение",
   "messageOpt": "(необязательно: пролёт, высота подъёма, напряжение)",
   "messagePh": "Укажите пролёт, высоту подъёма, напряжение (напр., 380В/50Гц или 440В/60Гц) или порт назначения...",
@@ -200,7 +296,7 @@
   "errMessageLen": "Сообщение не должно превышать 2 000 символов.",
   "errSpam": "Сообщение отклонено антиспам-фильтром. Удалите ссылки или напишите Лукасу в WhatsApp."
 }
---- [ru] contact.qaItems[0] (Lead Time fixed!) ---
+--- [ru] contact.qaItems[0] ---
 {
   "q": "От чего зависит срок изготовления крана на заказ?",
   "a": "Точный срок изготовления зависит от грузоподъёмности, пролёта, комплектации и текущей загрузки партнёрской производственной базы и подтверждается в коммерческом предложении после согласования ТЗ. Стандартные условия экспорта: 30% предоплата T/T для запуска производства и 70% перед отгрузкой после предгрузочной проверки. Испытания под нагрузкой — опциональная услуга; их проведение, объём и документация согласовываются по контракту."

@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://328ada72.transhoist-export.pages.dev
+- **Snapshot URL**: https://8556ff7c.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -42,6 +42,18 @@
 | 24 | `06_shots/11_ar_footer_bidi.jpg` | 89.6 KB | AR 页脚 BiDi 公司全称句点修复截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/11_ar_footer_bidi.jpg) | [live](https://export.transhoists.com/ar/) |
 | 25 | `06_shots/12_en_contact_mobile_360.jpg` | 42.3 KB | EN 360px 窄屏表单占位符截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/12_en_contact_mobile_360.jpg) | [live](https://export.transhoists.com/contact/) |
 
+| 26 | `06_shots/13_fr_contact_mobile_360.jpg` | 43.8 KB | FR 360px 表单区域化占位符截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/13_fr_contact_mobile_360.jpg) | [live](https://export.transhoists.com/fr/contact/) |
+| 27 | `06_shots/14_es_contact_mobile_360.jpg` | 42.6 KB | ES 360px 表单区域化占位符截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/14_es_contact_mobile_360.jpg) | [live](https://export.transhoists.com/es/contact/) |
+| 28 | `06_shots/15_ru_contact_mobile_360.jpg` | 47.8 KB | RU 360px 表单区域化占位符截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/15_ru_contact_mobile_360.jpg) | [live](https://export.transhoists.com/ru/contact/) |
+| 29 | `06_shots/16_fr_gantry_dual_region.jpg` | 145.9 KB | FR 分类页双区域横幅实测截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/16_fr_gantry_dual_region.jpg) | [live](https://export.transhoists.com/fr/products/gantry-cranes/) |
+| 30 | `06_shots/17_ar_gantry_dual_region.jpg` | 136.1 KB | AR 分类页双区域横幅实测截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/17_ar_gantry_dual_region.jpg) | [live](https://export.transhoists.com/ar/products/gantry-cranes/) |
+| 31 | `06_shots/18_ru_gantry_dual_region.jpg` | 140.9 KB | RU 分类页双区域横幅实测截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/18_ru_gantry_dual_region.jpg) | [live](https://export.transhoists.com/ru/products/gantry-cranes/) |
+
+## Hotfix Round (Gemini 76 → 3 Real Bugs Closed, Snapshot `8556ff7c`)
+- **Bug 1**: Regionalized `form.countryPh` for `fr`/`es`/`ar`/`ru` + shortened `en`/`ru` `equipmentPh` (verified at `360×800`, `overflow=0`).
+- **Bug 2**: Confirmed `0` hits for `9 certs/scans` & `0` patent-licensing claims across all 5 public locales; exact 6 non-patent broker/engineer lines & EU statutory `DoC` listed in `02_FIVE_LOCALE_SCAN_COUNTS.txt`. Home badges show **`6`** scans (`3 CQM ISO + 3 ECM CE`).
+- **Bug 3**: Fixed extractor key `dualRegionBanner` → `regional` in `05_DUAL_REGION_FORM_E_AND_PLACEHOLDERS.txt`, added permanent `audit-site.mjs` Section 8 guard (**40/40 PASS**), and added live `fr`/`ar`/`ru` dual-region screenshots (`16`–`18`).
+
 ## Key Visual Evidence Previews
 
 ### Dual-Region Form E / Standard CO Separation (`en` Gantry Category)
@@ -60,3 +72,11 @@
 
 ### RMG Original vs Current Comparison
 ![RMG Comparison](04_rmg_comparison_compressed.jpg)
+
+### Hotfix 360px Regionalized Placeholders & FR/AR/RU Dual-Region Banners
+![FR Contact 360px](06_shots/13_fr_contact_mobile_360.jpg)
+![ES Contact 360px](06_shots/14_es_contact_mobile_360.jpg)
+![RU Contact 360px](06_shots/15_ru_contact_mobile_360.jpg)
+![FR Dual Region](06_shots/16_fr_gantry_dual_region.jpg)
+![AR Dual Region](06_shots/17_ar_gantry_dual_region.jpg)
+![RU Dual Region](06_shots/18_ru_gantry_dual_region.jpg)

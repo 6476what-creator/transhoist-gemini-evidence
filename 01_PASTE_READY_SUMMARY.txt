@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://328ada72.transhoist-export.pages.dev
+Snapshot URL: https://8556ff7c.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -62,3 +62,18 @@ Date: 2026-12-30
    - [ ] Aliyun HiChina DNS: Add _dmarc TXT record (p=none observation) & check DKIM in Aliyun Enterprise Mail console.
    - [ ] Manual Chrome form submit test (1 real submission after >3s) to confirm sales02@transhoists.com receives mail.
    - [ ] Optional: Fill real PUBLIC_META_PIXEL_ID when running Meta Ads; optionally move DNS to Cloudflare for global Zone WAF.
+
+[HOTFIX ROUND — GEMINI 76 -> 3 REAL BUGS CLOSED (Snapshot 8556ff7c)]
+- Bug 1 (Form country placeholders regionalized):
+  * en: Indonesia, Vietnam, Zimbabwe, South Africa (equipmentPh shortened: "e.g., 10T Overhead Crane" -> 0 clip at 360px)
+  * fr: Algérie, Maroc, Sénégal, Côte d'Ivoire (0 clip at 360px)
+  * es: México, Perú, Chile, Colombia (0 clip at 360px)
+  * ar: السعودية، الإمارات، مصر، العراق (0 clip at 360px)
+  * ru: Казахстан, Узбекистан, Беларусь, Кыргызстан (note: 3-char clip "Кыргызс" at 360px, full at >=390px)
+  * zh-cn: 印度尼西亚、越南、津巴布韦、南非
+- Bug 2 (license / 9 certificates):
+  * 9 certs / 9 scans hits in ALL 5 public locales (src & dist): 0/0! All 5 Home badges show 6 scans (3 CQM ISO + 3 ECM CE).
+  * patent_license_claim: 0/0 across ALL 5 public locales. Exact 6 retained src lines are "licensed customs broker" / "licensed structural engineer" (listed in 02_FIVE_LOCALE_SCAN_COUNTS.txt). DoC statutory term documented.
+- Bug 3 (dualRegionBanner empty in evidence file):
+  * Root cause: previous extractor queried `dualRegionBanner` instead of true JSON key `regional`. Live site renders 40/40 (5 locales x 8 categories).
+  * Fixed 05_DUAL_REGION_FORM_E_AND_PLACEHOLDERS.txt with true `regional` verbatim objects + added permanent Section 8 anti-regression check in scripts/audit-site.mjs (40/40 PASS, fails: 0) + added live FR/AR/RU dual-region screenshots (16/17/18).

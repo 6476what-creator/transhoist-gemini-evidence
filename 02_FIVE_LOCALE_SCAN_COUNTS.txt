@@ -1,28 +1,37 @@
-=== FIVE-LOCALE (en / fr / es / ar / ru) VERBATIM SCAN COUNTS ===
-Method: regex case-insensitive scan across locale JSONs + cert-page-copy.ts block (src) and visible body text stripped of non-JSON-LD script/style tags (dist).
+=== FIVE-LOCALE (en / fr / es / ar / ru) VERBATIM SCAN COUNTS (HOTFIX 76) ===
 Scope: {"en": {"src_files": 4, "dist_html_pages": 45}, "fr": {"src_files": 4, "dist_html_pages": 45}, "es": {"src_files": 4, "dist_html_pages": 45}, "ar": {"src_files": 4, "dist_html_pages": 45}, "ru": {"src_files": 4, "dist_html_pages": 45}}
 
-TERM                         | en(s/d)    | fr(s/d)    | es(s/d)    | ar(s/d)    | ru(s/d)   
---------------------------------------------------------------------------------------------
-patent_en_cnipa              | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-patent_fr_brevet             | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-patent_es_patente            | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-patent_ar                    | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-patent_ru                    | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-license_claim                | 2/10       | 0/0        | 0/0        | 0/0        | 0/0       
-load_125_110                 | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-fat_term                     | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-load_report_promise          | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-factory_self_claim           | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-trading_self_claim           | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-registered_factory_label     | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-old_legacy_tokens            | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
-form_e_total_qualified       | 47/196     | 61/141     | 60/140     | 48/124     | 74/155    
-partner_mfg_base_kept        | 10/63      | 11/61      | 17/66      | 16/59      | 2/48      
-asean_export_badge_removed   | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+TERM                           | en(s/d)    | fr(s/d)    | es(s/d)    | ar(s/d)    | ru(s/d)   
+-----------------------------------------------------------------------------------------------
+patent_en_cnipa                | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_fr_brevet               | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_es_patente              | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_ar                      | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_ru                      | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+patent_license_claim           | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+non_patent_license_broker_eng  | 1/9        | 0/0        | 0/0        | 0/0        | 0/8       
+nine_cert_or_scan              | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+load_125_110                   | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+fat_term                       | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+load_report_promise            | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+factory_self_claim             | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+trading_self_claim             | 0/0        | 0/0        | 0/0        | 0/0        | 0/0       
+form_e_total_qualified         | 47/196     | 61/141     | 60/140     | 48/124     | 74/155    
 
-Notes on retained / intentional counts:
-- form_e_total_qualified: ALL occurrences sit inside explicit ASEAN-only vs Non-ASEAN standard CO boundary statements/FAQs (NEVER implying Form E preference for Zimbabwe/South Africa/FR/ES/AR/RU).
-- asean_export_badge_removed: 0 across all 5 locales (replaced by neutral Origin Docs / CO Standard card).
-- partner_mfg_base_kept: intentionally retained balanced-positioning dual-address label.
-- patent_*/license_claim/load_125_110/fat_term/load_report_promise/factory_self_claim/trading_self_claim/registered_factory_label/old_legacy_tokens: ALL 0/0 across ALL 5 public locales.
+--- Retained Non-Patent 'license' Lines (0 patent-licensing claims!) ---
+  - src/data/cert-page-copy.ts:47 -> 'licensed customs broker' (报关行资质)
+  - src/i18n/locales/en.json:483 -> 'licensed structural engineer' (持证结构工程师)
+  - src/i18n/locales/ru.json:483 -> 'лицензированным инженером-строителем' (持证结构工程师)
+  - src/views/CategoryView.astro:398 -> 'лицензированного таможенного брокера' (报关行)
+  - src/views/CategoryView.astro:434 -> 'лицензированного брокера' (报关行)
+  - src/views/CategoryView.astro:437 -> 'licensed customs broker' (报关行)
+
+--- Retained Statutory EU Term ---
+  Declaration of Conformity (DoC) / Déclaration de conformité / Declaración de Conformidad / إعلان المطابقة / Декларация соответствия strictly retained as EU statutory compliance terminology (Directive 2006/42/EC & Regulation (EU) 2023/1230).
+
+--- Home Certificate Count Badges (Exact Live Rendered = 6 scans: 3 CQM ISO + 3 ECM CE) ---
+  - en: View all 6 scans (3 CQM ISO + 3 ECM CE)
+  - fr: Voir les 6 certificats (3 CQM ISO + 3 ECM CE)
+  - es: Ver los 6 certificados (3 CQM ISO + 3 ECM CE)
+  - ar: عرض 6 شهادات (3 CQM ISO + 3 ECM CE)
+  - ru: Все 6 сканов (3 CQM ISO + 3 ECM CE)

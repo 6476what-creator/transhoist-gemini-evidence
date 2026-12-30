@@ -1,4 +1,4 @@
-=== GENERATED: 2026-12-30 10:58:57 +08:00 ===
+=== GENERATED: 2026-12-30 11:23:55 +08:00 ===
 === ENV: PUBLIC_ALLOW_INDEXING=true ===
 
 --- CHECK-I18N ---
@@ -8,7 +8,7 @@
 
 [check-i18n] OK: 5/4 active UI locales + 5/4 active static data packs (29 products, 8 catalogs, 5 Q&As) strict PASS; CMS collections: 35 deliveries, 9 certificates (0 pending 3-locale translation).
 
---- AUDIT-SITE ---
+--- AUDIT-SITE (incl. Section 8 Dual-Region 40/40 & 9-Cert Guard) ---
 
 > transhoist-export-site@1.0.0 audit
 > node scripts/audit-site.mjs
@@ -49,7 +49,7 @@
   dist/_astro/:     0.22 MB
   dist/images/:     27.75 MB
   dist/downloads/:  16.44 MB
-  dist/**/*.html:   53.61 MB (272 pages)
+  dist/**/*.html:   53.60 MB (272 pages)
 
 === 5. GLOBAL TONNAGE CAP CHECK ===
   Checked 32 open-scope targets -> Hardcoded global range hits: 0
@@ -70,6 +70,10 @@
 === 7. LOAD-TEST, FAT, PATENT & TRUTHFULNESS GUARD ===
   Checked 270 dist HTML pages -> Load-test/FAT promise hits: 0
   Checked 270 dist HTML pages -> Truthfulness/patent/old-address hits: 0
+
+=== 8. DUAL-REGION BANNER & 9-CERT GUARD ===
+  Dual-region category banners verified: 40/40 (fails: 0)
+  "9 certs/scans" hits across public 5 locales: 0
 
 ALL AUDITS PASSED (0 errors).
 
