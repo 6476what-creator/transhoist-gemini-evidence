@@ -70,8 +70,8 @@
 | 38 | `13_SCAN_LOGS.txt` | 27.4 KB | 全量线上扫描原始日志（安全头/301/meta/hreflang/GSC/老站） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.txt) | [live](https://export.transhoists.com/) |
 | 39 | `13_SCAN_LOGS.json` | 5.6 KB | 全量线上扫描结构化 JSON（含 347/347 图片结果） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.json) | [live](https://export.transhoists.com/) |
 | 40 | `14_PATENT_404_LOG.txt` | 12.2 KB | 6 张专利图逐个 curl -I 原文 + 全站 347/347 图片 200 扫描日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/14_PATENT_404_LOG.txt) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
-| 41 | `15_FORM_TEST_LOG.txt` | 6.8 KB | 表单三重防护与端到端 Mock 实测用例表（TC01–TC15，15/15 PASS） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
-| 42 | `15_FORM_TEST_LOG.json` | 6.4 KB | 表单三重防护与端到端 Mock 实测原始 JSON（TC01–TC15） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
+| 41 | `15_FORM_TEST_LOG.txt` | 8.2 KB | 表单三重防护与端到端 Mock 实测用例表（TC01–TC15，15/15 PASS · **15/15 截图齐备**） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
+| 42 | `15_FORM_TEST_LOG.json` | 7.6 KB | 表单三重防护与端到端 Mock 实测原始 JSON（TC01–TC15 · 15/15 截图齐备） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
 | 43 | `06_shots/21_patent_img_404_browser.jpg` | 35.8 KB | 浏览器访问专利图返回 HTTP 404 截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/21_patent_img_404_browser.jpg) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
 | 44 | `06_shots/22_form_timelock_error.jpg` | 126.4 KB | 表单 <3s 时间锁拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/22_form_timelock_error.jpg) | [live](https://export.transhoists.com/contact/) |
 | 45 | `06_shots/23_form_spam_blocked.jpg` | 132.4 KB | 表单垃圾词 + 双链接拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/23_form_spam_blocked.jpg) | [live](https://export.transhoists.com/contact/) |
@@ -125,6 +125,19 @@
 ## DDP Audit + Form TC13–TC15 Addendum (Baseline `b39878bc` — No Site Copy Changes, No Redeploy)
 - **DDP Audit (`19_DDP_SCAN.{txt,json}`)**: `0/0` hits across `150` src files + `225` public 5-locale dist HTML pages (FAQ, categories, products, deliveries, about, contact, form, JSON-LD & meta); added permanent `DDP_BAN_RE` guard to `scripts/audit-site.mjs` Section 7 (`EXIT=0`).
 - **Form TC13–TC15 (`15_FORM_TEST_LOG.{txt,json}` → `15/15 PASS`)**: TC13 rapid 3-click dedup (`1` POST only), TC14 `/fr/contact/` French localized validation (`0` POSTs), TC15 `/ru/contact/` Cyrillic placeholder + `/ru/thank-you/` redirect (`1` mocked POST, `0` real emails).
+
+| 76 | `20_EAC_SASO_NOM_SCAN.txt` | 5.0 KB | 五语种 EAC / SASO / NOM 认证宣称与标志图全站扫描原文（0/0 命中）+ `audit-site.mjs` 防回归守卫实测 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/20_EAC_SASO_NOM_SCAN.txt) | [live](https://export.transhoists.com/about/#certificates) |
+| 77 | `20_EAC_SASO_NOM_SCAN.json` | 4.0 KB | 五语种 EAC / SASO / NOM 扫描结构化 JSON（150 src + 225 dist HTML + 619 图） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/20_EAC_SASO_NOM_SCAN.json) | [live](https://export.transhoists.com/about/#certificates) |
+| 78 | `06_shots/47_form_tc01_honeypot1.jpg` | 115 KB | 表单 TC01 蜜罐 #1 (`botcheck`) 静默丢弃 (`posts=0`) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/47_form_tc01_honeypot1.jpg) | [live](https://export.transhoists.com/contact/) |
+| 79 | `06_shots/48_form_tc02_honeypot2.jpg` | 115 KB | 表单 TC02 蜜罐 #2 (`company_website`) 静默丢弃 (`posts=0`) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/48_form_tc02_honeypot2.jpg) | [live](https://export.transhoists.com/contact/) |
+| 80 | `06_shots/49_form_tc04_invalid_contact.jpg` | 118 KB | 表单 TC04 非法邮箱/电话拦截 (`validation_contact`, `posts=0`) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/49_form_tc04_invalid_contact.jpg) | [live](https://export.transhoists.com/contact/) |
+| 81 | `06_shots/50_form_tc05_short_name.jpg` | 118 KB | 表单 TC05 姓名过短 (<2) 拦截 (`validation_name`, `posts=0`) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/50_form_tc05_short_name.jpg) | [live](https://export.transhoists.com/contact/) |
+| 82 | `06_shots/51_form_tc06_msg_over_2000.jpg` | 125 KB | 表单 TC06 消息超 2000 字拦截 (`validation_message_len`, `posts=0`) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/51_form_tc06_msg_over_2000.jpg) | [live](https://export.transhoists.com/contact/) |
+| 83 | `06_shots/52_form_tc08_country_url.jpg` | 118 KB | 表单 TC08 国家字段 URL 注入拦截 (`validation_country`, `posts=0`) | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/52_form_tc08_country_url.jpg) | [live](https://export.transhoists.com/contact/) |
+
+## EAC / SASO / NOM Audit + Form 15/15 Screenshot Completion (Baseline `b39878bc` — 12/12 PASS, No Redeploy)
+- **EAC / SASO / NOM Audit (`20_EAC_SASO_NOM_SCAN.{txt,json}`)**: `0/0` certification claim hits across `150` src files, `225` public 5-locale dist HTML pages (JSON-LD/meta/alt/img src), and `619` image filenames (held certs strictly `3 CQM ISO + 3 ECM CE`; French `'Nom'` & Spanish verb `'saber'` documented as non-cert homographs); added permanent `REG_CERT_ACRONYM_RE` / `REG_CERT_PHRASE_RE` guard to `scripts/audit-site.mjs` Section 7 (`EXIT=0`).
+- **Form Log Complete (`15_FORM_TEST_LOG.{txt,json}`)**: All `15/15` cases (`TC01–TC15`) now have verified 1:1 screenshots (`47`–`52` added for `TC01/02/04/05/06/08`), mocked Web3Forms HTTP 200, `0` real emails; `18_P0_FINAL_SCAN.{txt,json}` updated to **`12/12 PASS`**.
 
 ## Key Visual Evidence Previews
 
@@ -190,3 +203,11 @@
 ![TC13 Dedup](06_shots/44_form_tc13_dedup_ok.jpg)
 ![TC14 FR Validation](06_shots/45_form_tc14_fr_validation.jpg)
 ![TC15 RU Thank You](06_shots/46_form_tc15_ru_thankyou.jpg)
+
+### Form TC01–TC08 Missing Screenshots Completed (15/15 1:1 Coverage)
+![TC01 Honeypot 1](06_shots/47_form_tc01_honeypot1.jpg)
+![TC02 Honeypot 2](06_shots/48_form_tc02_honeypot2.jpg)
+![TC04 Invalid Contact](06_shots/49_form_tc04_invalid_contact.jpg)
+![TC05 Short Name](06_shots/50_form_tc05_short_name.jpg)
+![TC06 Msg Over 2000](06_shots/51_form_tc06_msg_over_2000.jpg)
+![TC08 Country URL](06_shots/52_form_tc08_country_url.jpg)

@@ -1,0 +1,137 @@
+{
+  "timestamp_utc": "2026-12-30T04:35:45Z",
+  "production_url": "https://export.transhoists.com",
+  "snapshot_url": "https://b39878bc.transhoist-export.pages.dev",
+  "policy": "Zero unverified EAC / TR CU / GOST / SASO / SABER / G-Mark / NOM / ANCE / NYCE certification claims or fake badge images. Currently held certificates are strictly 3 CQM ISO (9001/14001/45001) + 3 ECM voluntary CE technical documentation certificates.",
+  "scope": {
+    "all_src_files_scanned": 150,
+    "public_dist_html_pages_scanned": 225,
+    "public_image_files_scanned": 619,
+    "includes": [
+      "FAQ",
+      "categories",
+      "products",
+      "about_certificates",
+      "trust_cards",
+      "JSON-LD",
+      "meta",
+      "img_alt",
+      "img_src",
+      "image_filenames"
+    ]
+  },
+  "homograph_exclusions": [
+    "French form label 'Nom' (meaning 'Name' in src/i18n/locales/fr.json) — NOT Mexican NOM certification.",
+    "Spanish verb 'saber' ('¿Cómo saber si la columna...' in src/data/categories-seo/es.json) — NOT Saudi SABER certification."
+  ],
+  "total_src_hits": 0,
+  "total_dist_hits": 0,
+  "image_badge_hits": 0,
+  "per_locale": {
+    "en": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      },
+      "dist_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      }
+    },
+    "fr": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      },
+      "dist_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      }
+    },
+    "es": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      },
+      "dist_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      }
+    },
+    "ar": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      },
+      "dist_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      }
+    },
+    "ru": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      },
+      "dist_counts": {
+        "eac_trcu_gost_abbr": 0,
+        "eac_ru_phrase": 0,
+        "saso_saber_abbr": 0,
+        "saso_ar_phrase": 0,
+        "nom_mexico_abbr": 0,
+        "nom_es_phrase": 0
+      }
+    }
+  },
+  "src_hits": [],
+  "dist_hits": [],
+  "audit_site_reg_cert_guard_exit_code": 0,
+  "redeploy_required": false,
+  "status": "PASS"
+}

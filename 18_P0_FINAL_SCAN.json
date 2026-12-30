@@ -48,7 +48,7 @@
     {
       "item": "9. Form Triple-Protection & E2E Mock (TC01-TC15)",
       "status": "PASS",
-      "evidence": "15/15 PASS (incl. TC13 dedup, TC14 FR localized err, TC15 RU /ru/thank-you/, 0 real emails)"
+      "evidence": "15/15 PASS + 15/15 screenshots (TC01-TC15 complete; mocked Web3Forms HTTP 200, 0 real emails)"
     },
     {
       "item": "10. 10 Final Live Screenshots (Console/Overflow=0)",
@@ -59,6 +59,11 @@
       "item": "11. Five-Locale DDP / Duty-Paid Audit (19_DDP_SCAN)",
       "status": "PASS",
       "evidence": "src=0, dist=0 across 5 locales (225 dist HTML + 150 src files); DDP_BAN_RE guard added to audit-site.mjs"
+    },
+    {
+      "item": "12. Five-Locale EAC / SASO / NOM Cert Audit (20_EAC_SASO_NOM_SCAN)",
+      "status": "PASS",
+      "evidence": "src=0, dist=0, badge_imgs=0 across 5 locales (held certs strictly 3 ISO + 3 ECM CE); audit-site guard EXIT=0"
     }
   ],
   "five_locale_scope": {
@@ -939,7 +944,7 @@
     }
   ],
   "form_tc01_tc15": {
-    "timestamp_utc": "2026-12-30T04:29:51Z",
+    "timestamp_utc": "2026-12-30T04:36:25Z",
     "target": "https://export.transhoists.com/contact/, https://export.transhoists.com/ar/contact/, https://export.transhoists.com/fr/contact/, https://export.transhoists.com/ru/contact/",
     "mock_method": "Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.",
     "patent_img_browser_404_status": 404,
@@ -951,18 +956,18 @@
         "test": "Honeypot #1 (botcheck)",
         "input": "botcheck='bot-x'",
         "expected": "blocked: honeypot, posts=0",
-        "actual": "reason=honeypot, posts=0",
+        "actual": "reason=honeypot, silent_drop=True, posts=0",
         "pass": true,
-        "screenshot": null
+        "screenshot": "06_shots/47_form_tc01_honeypot1.jpg"
       },
       {
         "id": "TC02",
         "test": "Honeypot #2 (company_website)",
         "input": "company_website='http://bot.tld'",
         "expected": "blocked: honeypot, posts=0",
-        "actual": "reason=honeypot, posts=0",
+        "actual": "reason=honeypot, silent_drop=True, posts=0",
         "pass": true,
-        "screenshot": null
+        "screenshot": "06_shots/48_form_tc02_honeypot2.jpg"
       },
       {
         "id": "TC03",
@@ -978,27 +983,27 @@
         "test": "Invalid email/phone",
         "input": "contact='abc'",
         "expected": "blocked: validation_contact, posts=0",
-        "actual": "reason=validation_contact, posts=0",
+        "actual": "reason=validation_contact, err='Please enter a valid email address or international WhatsApp/phone number.', posts=0",
         "pass": true,
-        "screenshot": null
+        "screenshot": "06_shots/49_form_tc04_invalid_contact.jpg"
       },
       {
         "id": "TC05",
         "test": "Name min length (<2)",
         "input": "name='A'",
         "expected": "blocked: validation_name, posts=0",
-        "actual": "reason=validation_name, posts=0",
+        "actual": "reason=validation_name, err='Please enter your name (2–100 characters, no links).', posts=0",
         "pass": true,
-        "screenshot": null
+        "screenshot": "06_shots/50_form_tc05_short_name.jpg"
       },
       {
         "id": "TC06",
         "test": "Message max length (>2000)",
         "input": "2050 chars",
         "expected": "blocked: validation_message_len, posts=0",
-        "actual": "reason=validation_message_len, posts=0",
+        "actual": "reason=validation_message_len, err='Message must be 2,000 characters or fewer.', posts=0",
         "pass": true,
-        "screenshot": null
+        "screenshot": "06_shots/51_form_tc06_msg_over_2000.jpg"
       },
       {
         "id": "TC07",
@@ -1014,9 +1019,9 @@
         "test": "Country URL injection",
         "input": "country='https://evil.test'",
         "expected": "blocked: validation_country, posts=0",
-        "actual": "reason=validation_country, posts=0",
+        "actual": "reason=validation_country, err='Please enter your destination country (2–80 characters, no links).', posts=0",
         "pass": true,
-        "screenshot": null
+        "screenshot": "06_shots/52_form_tc08_country_url.jpg"
       },
       {
         "id": "TC09",
@@ -1081,12 +1086,20 @@
         "pass": true,
         "screenshot": "06_shots/46_form_tc15_ru_thankyou.jpg"
       }
-    ]
+    ],
+    "screenshot_coverage": "15/15 (100%)"
   },
   "ddp_scan_summary": {
     "status": "PASS",
     "total_src_hits": 0,
     "total_dist_hits": 0,
+    "audit_guard_exit": 0
+  },
+  "eac_saso_nom_summary": {
+    "status": "PASS",
+    "total_src_hits": 0,
+    "total_dist_hits": 0,
+    "image_badge_hits": 0,
     "audit_guard_exit": 0
   }
 }

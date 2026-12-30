@@ -1,19 +1,20 @@
-=== FORM TRIPLE-PROTECTION & E2E MOCK TEST LOG (TC01–TC15) ===
-Timestamp (UTC): 2026-12-30T04:29:51Z
-Targets:         https://export.transhoists.com/contact/, https://export.transhoists.com/ar/contact/, https://export.transhoists.com/fr/contact/, https://export.transhoists.com/ru/contact/
-Mock Method:     Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.
-Result:          15/15 PASS
+=== FORM TRIPLE-PROTECTION & E2E MOCK TEST LOG (TC01–TC15 · 15/15 SCREENSHOTS COMPLETE) ===
+Timestamp (UTC):     2026-12-30T04:36:25Z
+Targets:             https://export.transhoists.com/contact/, https://export.transhoists.com/ar/contact/, https://export.transhoists.com/fr/contact/, https://export.transhoists.com/ru/contact/
+Mock Method:         Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.
+Pass Rate:           15/15 PASS
+Screenshot Coverage: 15/15 (100%)
 
 ID    | TEST                                                     | PASS | SCREENSHOT
-----------------------------------------------------------------------------------------------------------
-TC01  | Honeypot #1 (botcheck)                                   | PASS | -
-TC02  | Honeypot #2 (company_website)                            | PASS | -
+----------------------------------------------------------------------------------------------------------------
+TC01  | Honeypot #1 (botcheck)                                   | PASS | 06_shots/47_form_tc01_honeypot1.jpg
+TC02  | Honeypot #2 (company_website)                            | PASS | 06_shots/48_form_tc02_honeypot2.jpg
 TC03  | Time-lock (< 3000ms)                                     | PASS | 06_shots/22_form_timelock_error.jpg
-TC04  | Invalid email/phone                                      | PASS | -
-TC05  | Name min length (<2)                                     | PASS | -
-TC06  | Message max length (>2000)                               | PASS | -
+TC04  | Invalid email/phone                                      | PASS | 06_shots/49_form_tc04_invalid_contact.jpg
+TC05  | Name min length (<2)                                     | PASS | 06_shots/50_form_tc05_short_name.jpg
+TC06  | Message max length (>2000)                               | PASS | 06_shots/51_form_tc06_msg_over_2000.jpg
 TC07  | Spam filter (kw + 2 URLs)                                | PASS | 06_shots/23_form_spam_blocked.jpg
-TC08  | Country URL injection                                    | PASS | -
+TC08  | Country URL injection                                    | PASS | 06_shots/52_form_tc08_country_url.jpg
 TC09  | Valid submit (mocked Web3Forms)                          | PASS | 06_shots/24_form_mock_thankyou.jpg
 TC10  | Phone/WhatsApp-only valid contact (no email)             | PASS | 06_shots/31_form_tc10_phone_only_ok.jpg
 TC11  | Boundary values (min len=2 for name/equip/country + exac | PASS | 06_shots/32_form_tc11_boundary_2000_ok.jpg
@@ -22,17 +23,17 @@ TC13  | Duplicate-submit prevention (rapid 3x click burst with 4 | PASS | 06_sho
 TC14  | Localized required/short field validation on /fr/contact | PASS | 06_shots/45_form_tc14_fr_validation.jpg
 TC15  | Non-English valid submission on /ru/contact/ (Cyrillic p | PASS | 06_shots/46_form_tc15_ru_thankyou.jpg
 
---- DETAILED CASE RECORDS ---
+--- DETAILED CASE RECORDS (TC01–TC15) ---
 [TC01] Honeypot #1 (botcheck) => PASS
   Input:      botcheck='bot-x'
   Expected:   blocked: honeypot, posts=0
-  Actual:     reason=honeypot, posts=0
-  Screenshot: N/A
+  Actual:     reason=honeypot, silent_drop=True, posts=0
+  Screenshot: 06_shots/47_form_tc01_honeypot1.jpg
 [TC02] Honeypot #2 (company_website) => PASS
   Input:      company_website='http://bot.tld'
   Expected:   blocked: honeypot, posts=0
-  Actual:     reason=honeypot, posts=0
-  Screenshot: N/A
+  Actual:     reason=honeypot, silent_drop=True, posts=0
+  Screenshot: 06_shots/48_form_tc02_honeypot2.jpg
 [TC03] Time-lock (< 3000ms) => PASS
   Input:      submit immediately after load
   Expected:   blocked: timelock, posts=0
@@ -41,18 +42,18 @@ TC15  | Non-English valid submission on /ru/contact/ (Cyrillic p | PASS | 06_sho
 [TC04] Invalid email/phone => PASS
   Input:      contact='abc'
   Expected:   blocked: validation_contact, posts=0
-  Actual:     reason=validation_contact, posts=0
-  Screenshot: N/A
+  Actual:     reason=validation_contact, err='Please enter a valid email address or international WhatsApp/phone number.', posts=0
+  Screenshot: 06_shots/49_form_tc04_invalid_contact.jpg
 [TC05] Name min length (<2) => PASS
   Input:      name='A'
   Expected:   blocked: validation_name, posts=0
-  Actual:     reason=validation_name, posts=0
-  Screenshot: N/A
+  Actual:     reason=validation_name, err='Please enter your name (2–100 characters, no links).', posts=0
+  Screenshot: 06_shots/50_form_tc05_short_name.jpg
 [TC06] Message max length (>2000) => PASS
   Input:      2050 chars
   Expected:   blocked: validation_message_len, posts=0
-  Actual:     reason=validation_message_len, posts=0
-  Screenshot: N/A
+  Actual:     reason=validation_message_len, err='Message must be 2,000 characters or fewer.', posts=0
+  Screenshot: 06_shots/51_form_tc06_msg_over_2000.jpg
 [TC07] Spam filter (kw + 2 URLs) => PASS
   Input:      casino backlinks + 2 URLs
   Expected:   blocked: spam_filter, posts=0
@@ -61,8 +62,8 @@ TC15  | Non-English valid submission on /ru/contact/ (Cyrillic p | PASS | 06_sho
 [TC08] Country URL injection => PASS
   Input:      country='https://evil.test'
   Expected:   blocked: validation_country, posts=0
-  Actual:     reason=validation_country, posts=0
-  Screenshot: N/A
+  Actual:     reason=validation_country, err='Please enter your destination country (2–80 characters, no links).', posts=0
+  Screenshot: 06_shots/52_form_tc08_country_url.jpg
 [TC09] Valid submit (mocked Web3Forms) => PASS
   Input:      valid fields after 3.25s
   Expected:   posts=1, stripped helper fields, /thank-you/

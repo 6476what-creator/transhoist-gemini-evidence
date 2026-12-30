@@ -1,0 +1,104 @@
+=========================================================================================
+TRANSHOIST EXPORT — FIVE-LOCALE EAC / SASO / NOM CERTIFICATION AUDIT (20_EAC_SASO_NOM_SCAN)
+=========================================================================================
+Timestamp (UTC):   2026-12-30T04:35:45Z
+Production Origin: https://export.transhoists.com
+Snapshot Baseline: https://b39878bc.transhoist-export.pages.dev
+Status:            PASS (0/0 HITS)
+Redeploy Needed:   NO (0 site copy/code/image hits; permanent EAC/SASO/NOM guard added to scripts/audit-site.mjs Section 7)
+
+Policy: No unverified EAC / TR CU / GOST / SASO / SABER / G-Mark / NOM / ANCE / NYCE certification claims or counterfeit logos.
+Verified Held Certificates on Site: Strictly 3 CQM ISO (9001/14001/45001) + 3 ECM voluntary CE technical documentation certificates (6 total).
+
+Scope: 150 src files + 225 public 5-locale dist HTML pages (visible text + JSON-LD + meta + alt + img src) + 619 public/images/* filenames.
+
+=== FIVE-LOCALE EAC / SASO / NOM RULE-BY-RULE COUNT TABLE (SRC / DIST) ===
+RULE                     | en(s/d)   | fr(s/d)   | es(s/d)   | ar(s/d)   | ru(s/d)  
+-----------------------------------------------------------------------------------
+eac_trcu_gost_abbr       | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+eac_ru_phrase            | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+saso_saber_abbr          | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+saso_ar_phrase           | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+nom_mexico_abbr          | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+nom_es_phrase            | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+
+Total all-src hits:      0
+Total 5-locale dist:     0
+Badge image filename:    0 (out of 619 files)
+Hit list:                (none — 0 certification claims across all 5 locales & all assets)
+
+Verified Non-Certification Homographs (excluded by case-sensitive acronym matching):
+  1) French form label 'Nom' (meaning 'Name') in fr/contact — NOT Mexican NOM certification.
+  2) Spanish verb 'saber' ('¿Cómo saber si la columna...') in es/products/jib-cranes — NOT Saudi SABER.
+
+=== PERMANENT ANTI-REGRESSION GUARD VERIFICATION (scripts/audit-site.mjs Section 7) ===
+CMD: PUBLIC_ALLOW_INDEXING=true npm run audit (EXIT=0)
+> transhoist-export-site@1.0.0 audit
+> node scripts/audit-site.mjs
+
+=== 1. FORBIDDEN STRING AUDIT ===
+  "1352371": 0 match(es)
+  "1993973": 0 match(es)
+  "sales01": 0 match(es)
+  "199 3973": 0 match(es)
+  "135 2371": 0 match(es)
+  "ICP：": 0 match(es)
+  "ICP:": 0 match(es)
+  "备案号": 0 match(es)
+  "Certificare": 0 match(es)
+  "WhyTransHoist": 0 match(es)
+  "50+ Employees": 0 match(es)
+  "Open-Scope": 0 match(es)
+  "Bulit": 0 match(es)
+  "data-country="Export Dispatch"": 0 match(es)
+  ""country": "Export Dispatch"": 0 match(es)
+
+=== 2. MULTILINGUAL, CONTACT, NOINDEX & RTL CHECK ===
+  Total dist/ files: 930 (CF Pages limit: 20,000)
+  HTML pages (total / marketing): 277 / 270
+  Pages with sales02@transhoists.com: 270/270
+  Pages with 8615103707475: 270/270
+  Pages with noindex, nofollow: 50/270
+  Preview-only zh-cn pages: 45 (missing hardcoded noindex: 0)
+  RTL pages missing dir="rtl": 0
+  dist/admin/index.html present & hardcoded noindex, nofollow: YES
+  dist/robots.txt: "User-agent: *\nAllow: /\nSitemap: https://export.transhoists.com/sitemap-index.xml"
+
+=== 3. INTERNAL LINK & ASSET CHECK ===
+  Checked 277 pages -> Broken internal links/assets: 0
+
+=== 4. DIST SIZE BREAKDOWN ===
+  dist/ total:      92.45 MB
+  dist/_astro/:     0.22 MB
+  dist/images/:     20.61 MB
+  dist/downloads/:  16.44 MB
+  dist/**/*.html:   54.63 MB (277 pages)
+
+=== 5. GLOBAL TONNAGE CAP CHECK ===
+  Checked 32 open-scope targets -> Hardcoded global range hits: 0
+
+=== 6. BRAND VI & CMS ASSETS CHECK ===
+  dist/images/brand/logo-horizontal.webp: OK
+  dist/images/brand/logo-horizontal.png: OK
+  dist/images/brand/logo-mark.webp: OK
+  dist/images/brand/logo-mark.png: OK
+  dist/images/brand/logo-full.webp: OK
+  dist/images/brand/logo-full.png: OK
+  dist/favicon.ico: OK
+  dist/favicon-32x32.png: OK
+  dist/apple-touch-icon.png: OK
+  dist/admin/config.yml: OK
+  dist/index.html uses official horizontal logo lockup: OK
+
+=== 7. LOAD-TEST, FAT, PATENT, DDP & TRUTHFULNESS GUARD ===
+  Checked 270 dist HTML pages -> Load-test/FAT promise hits: 0
+  Checked 270 dist HTML pages -> Truthfulness/patent/old-address hits: 0
+  Checked 270 dist HTML pages -> DDP/duty-paid promise hits: 0
+  Checked 270 dist HTML pages -> EAC/SASO/NOM cert claim hits: 0
+
+=== 8. DUAL-REGION BANNER & 9-CERT GUARD ===
+  Dual-region category banners verified: 40/40 (fails: 0)
+  "9 certs/scans" hits across public 5 locales: 0
+  Patent image refs across public dist HTML: 0
+
+ALL AUDITS PASSED (0 errors).
