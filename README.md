@@ -67,6 +67,19 @@
 - Archived 6 orphaned `patent-*.webp` files out of `public/images/certificates/` + added `patent_img_refs=0` guard in `audit-site.mjs` Section 8.
 - Added **`11_FIVE_LOCALE_RESIDUAL_RATES.{txt,json}`** & live **`Lighthouse Mobile 97–100`** (`12_LIGHTHOUSE_SUMMARY.{txt,json}` + `06_shots/19_lighthouse_mobile_scores.jpg`).
 
+| 38 | `13_SCAN_LOGS.txt` | 27.4 KB | 全量线上扫描原始日志（安全头/301/meta/hreflang/GSC/老站） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.txt) | [live](https://export.transhoists.com/) |
+| 39 | `13_SCAN_LOGS.json` | 5.6 KB | 全量线上扫描结构化 JSON（含 347/347 图片结果） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.json) | [live](https://export.transhoists.com/) |
+| 40 | `14_PATENT_404_LOG.txt` | 12.2 KB | 6 张专利图逐个 curl -I 原文 + 全站 347/347 图片 200 扫描日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/14_PATENT_404_LOG.txt) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
+| 41 | `15_FORM_TEST_LOG.txt` | 2.2 KB | 表单三重防护 9/9 Mock 实测用例表 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
+| 42 | `15_FORM_TEST_LOG.json` | 3.1 KB | 表单三重防护 9/9 Mock 实测原始 JSON | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
+| 43 | `06_shots/21_patent_img_404_browser.jpg` | 35.8 KB | 浏览器访问专利图返回 HTTP 404 截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/21_patent_img_404_browser.jpg) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
+| 44 | `06_shots/22_form_timelock_error.jpg` | 126.4 KB | 表单 <3s 时间锁拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/22_form_timelock_error.jpg) | [live](https://export.transhoists.com/contact/) |
+| 45 | `06_shots/23_form_spam_blocked.jpg` | 132.4 KB | 表单垃圾词 + 双链接拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/23_form_spam_blocked.jpg) | [live](https://export.transhoists.com/contact/) |
+| 46 | `06_shots/24_form_mock_thankyou.jpg` | 71.4 KB | 表单 Mock 提交成功跳 /thank-you/ 截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/24_form_mock_thankyou.jpg) | [live](https://export.transhoists.com/thank-you/) |
+
+## Round 89 Evidence Supplement (Baseline `28aa9f6c` — No Code Bugs Found, No Redeploy)
+- Added verbatim raw logs **`13_SCAN_LOGS.{txt,json}`**, **`14_PATENT_404_LOG.txt`** (`6/6` origin 404, `347/347` site images HTTP 200), **`15_FORM_TEST_LOG.{txt,json}`** (`9/9` PASS mocked), plus 4 browser screenshots (`21`–`24`).
+
 ## Key Visual Evidence Previews
 
 ### Dual-Region Form E / Standard CO Separation (`en` Gantry Category)
@@ -97,3 +110,9 @@
 ### Live Lighthouse Mobile Scorecard & ES América Latina Banner
 ![Lighthouse Mobile Scores](06_shots/19_lighthouse_mobile_scores.jpg)
 ![ES América Latina Dual Region](06_shots/20_es_gantry_dual_region.jpg)
+
+### Patent 404 & Form Triple-Protection Screenshots
+![Patent 404](06_shots/21_patent_img_404_browser.jpg)
+![Form Timelock](06_shots/22_form_timelock_error.jpg)
+![Form Spam Block](06_shots/23_form_spam_blocked.jpg)
+![Form Mock Thank You](06_shots/24_form_mock_thankyou.jpg)

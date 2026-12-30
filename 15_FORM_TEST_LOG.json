@@ -1,0 +1,91 @@
+{
+  "timestamp_utc": "2026-12-30T03:39:10Z",
+  "target": "https://export.transhoists.com/contact/",
+  "mock_method": "Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.",
+  "patent_img_browser_404_status": 404,
+  "pass_count": 9,
+  "total_cases": 9,
+  "cases": [
+    {
+      "id": "TC01",
+      "test": "Honeypot #1 (botcheck)",
+      "input": "botcheck='bot-x'",
+      "expected": "blocked: honeypot, posts=0",
+      "actual": "reason=honeypot, posts=0",
+      "pass": true,
+      "screenshot": null
+    },
+    {
+      "id": "TC02",
+      "test": "Honeypot #2 (company_website)",
+      "input": "company_website='http://bot.tld'",
+      "expected": "blocked: honeypot, posts=0",
+      "actual": "reason=honeypot, posts=0",
+      "pass": true,
+      "screenshot": null
+    },
+    {
+      "id": "TC03",
+      "test": "Time-lock (< 3000ms)",
+      "input": "submit immediately after load",
+      "expected": "blocked: timelock, posts=0",
+      "actual": "reason=timelock, err='Please wait a moment (at least 3 seconds) before submitting your inquiry.', posts=0",
+      "pass": true,
+      "screenshot": "06_shots/22_form_timelock_error.jpg"
+    },
+    {
+      "id": "TC04",
+      "test": "Invalid email/phone",
+      "input": "contact='abc'",
+      "expected": "blocked: validation_contact, posts=0",
+      "actual": "reason=validation_contact, posts=0",
+      "pass": true,
+      "screenshot": null
+    },
+    {
+      "id": "TC05",
+      "test": "Name min length (<2)",
+      "input": "name='A'",
+      "expected": "blocked: validation_name, posts=0",
+      "actual": "reason=validation_name, posts=0",
+      "pass": true,
+      "screenshot": null
+    },
+    {
+      "id": "TC06",
+      "test": "Message max length (>2000)",
+      "input": "2050 chars",
+      "expected": "blocked: validation_message_len, posts=0",
+      "actual": "reason=validation_message_len, posts=0",
+      "pass": true,
+      "screenshot": null
+    },
+    {
+      "id": "TC07",
+      "test": "Spam filter (kw + 2 URLs)",
+      "input": "casino backlinks + 2 URLs",
+      "expected": "blocked: spam_filter, posts=0",
+      "actual": "reason=spam_filter, err='Your message was flagged by our spam filter. Please remove links or promotional terms, or contact Lucas directly on WhatsApp.', posts=0",
+      "pass": true,
+      "screenshot": "06_shots/23_form_spam_blocked.jpg"
+    },
+    {
+      "id": "TC08",
+      "test": "Country URL injection",
+      "input": "country='https://evil.test'",
+      "expected": "blocked: validation_country, posts=0",
+      "actual": "reason=validation_country, posts=0",
+      "pass": true,
+      "screenshot": null
+    },
+    {
+      "id": "TC09",
+      "test": "Valid submit (mocked Web3Forms)",
+      "input": "valid fields after 3.25s",
+      "expected": "posts=1, stripped helper fields, /thank-you/",
+      "actual": "posts=1, landed=https://export.transhoists.com/thank-you/, stripped_hp=True, stripped_ts=True",
+      "pass": true,
+      "screenshot": "06_shots/24_form_mock_thankyou.jpg"
+    }
+  ]
+}

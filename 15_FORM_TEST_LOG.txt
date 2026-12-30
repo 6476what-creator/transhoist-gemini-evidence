@@ -1,0 +1,24 @@
+=== FORM TRIPLE-PROTECTION LIVE TEST LOG (9 CASES, MOCKED WEB3FORMS) ===
+Timestamp UTC: 2026-12-30T03:39:10Z
+Target: https://export.transhoists.com/contact/
+Mock Method: Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.
+Result: 9/9 PASS
+
+ID    | TEST                           | PASS  | ACTUAL                                                       | SCREENSHOT
+-------------------------------------------------------------------------------------------------------------------------------------------------
+TC01  | Honeypot #1 (botcheck)         | PASS  | reason=honeypot, posts=0                                     | -
+TC02  | Honeypot #2 (company_website)  | PASS  | reason=honeypot, posts=0                                     | -
+TC03  | Time-lock (< 3000ms)           | PASS  | reason=timelock, err='Please wait a moment (at least 3 secon | 06_shots/22_form_timelock_error.jpg
+TC04  | Invalid email/phone            | PASS  | reason=validation_contact, posts=0                           | -
+TC05  | Name min length (<2)           | PASS  | reason=validation_name, posts=0                              | -
+TC06  | Message max length (>2000)     | PASS  | reason=validation_message_len, posts=0                       | -
+TC07  | Spam filter (kw + 2 URLs)      | PASS  | reason=spam_filter, err='Your message was flagged by our spa | 06_shots/23_form_spam_blocked.jpg
+TC08  | Country URL injection          | PASS  | reason=validation_country, posts=0                           | -
+TC09  | Valid submit (mocked Web3Forms) | PASS  | posts=1, landed=https://export.transhoists.com/thank-you/, s | 06_shots/24_form_mock_thankyou.jpg
+
+Existing 5-locale 360px contact form placeholder screenshots in 06_shots/:
+  - 12_en_contact_mobile_360.jpg (Indonesia, Vietnam, Zimbabwe, South Africa)
+  - 13_fr_contact_mobile_360.jpg (Algérie, Maroc, Cameroun, Sénégal)
+  - 14_es_contact_mobile_360.jpg (México, Perú, Chile, Colombia)
+  - 06_ar_contact_mobile_360.jpg (السعودية، الإمارات، مصر، العراق)
+  - 15_ru_contact_mobile_360.jpg (Казахстан, Узбекистан, Беларусь, Кыргызстан)

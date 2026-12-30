@@ -1,0 +1,180 @@
+=== PATENT IMAGE 404 VERIFICATION LOG (VERBATIM curl.exe -sS -I, PROXY TUNNEL LINE EXCLUDED FROM SUMMARY) ===
+Timestamp UTC: 2026-12-30T03:43:41Z
+Production Base: https://export.transhoists.com
+Current Deploy Snapshot (Origin): https://28aa9f6c.transhoist-export.pages.dev
+Public disk check: public/images/certificates/ & dist/images/certificates/ contain 0 patent-*.webp files (all 6 archived outside repo).
+
+--- /images/certificates/patent-welding-jig.webp ---
+SUMMARY: prod_bare=404 | prod_cachebust=404 | snapshot_origin=404 | cf_cache=- | age=-
+[PROD BARE]
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:43:42 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A5TqELYuhXlufYsAO6Td0yyQVCSG7AIPFh8W%2FRjqocQ9THAiipWoChz5qHkKPC5Ike1BvQgBXaG06GdIk%2BtkfL%2F7eTCRaN9Dw70S3%2BFltiGCK8bHcEWqS8xWT4iJsLHarG3o8pfBrGCAE"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e0aaf6bc823fc-LAX
+alt-svc: h3=":443"; ma=86400
+[PROD CACHE-BUST]
+HTTP 404
+[SNAPSHOT ORIGIN]
+HTTP 404
+
+--- /images/certificates/patent-drum-brake-lock.webp ---
+SUMMARY: prod_bare=404 | prod_cachebust=404 | snapshot_origin=404 | cf_cache=- | age=-
+[PROD BARE]
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:43:44 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3Arau4It4fLUOBst9rO5nDml53m4S6P6bAMDfOPWpMG6kFAM2gY7%2Bn4WsZKaAddOwTwvGh1c3tbAgzG8BGPI5jhK3ylheU0gWnwgqlivKb0G2jXuZPcq9K2%2Fzodz4p9LtHw%2FHvZF%2BU4Fl2"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e0abf2cb8b54d-LAX
+alt-svc: h3=":443"; ma=86400
+[PROD CACHE-BUST]
+HTTP 404
+[SNAPSHOT ORIGIN]
+HTTP 404
+
+--- /images/certificates/patent-suspension-bridge-crane.webp ---
+SUMMARY: prod_bare=200 | prod_cachebust=404 | snapshot_origin=404 | cf_cache=HIT | age=34855
+[PROD BARE]
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:43:47 GMT
+Content-Type: image/webp
+Content-Length: 32
+Connection: keep-alive
+CF-Ray: a71e0aceac7df039-LAX
+CF-Cache-Status: HIT
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 34855
+Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+ETag: "00de017acc64aef1e20f0128382f97ff"
+Server: cloudflare
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-robots-tag: noindex
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AQaLqSquqKc2a5crHfgqZRw%2FdU12MgY20xX%2BsPfU2LUOUX153FEHmePJdumJUWCrDErg6QINinpTvR2xcwWm71ajcmHR2uyiqARU1%2ByIupqaWTj%2BhHoOrInZzkd%2Bsba%2BYxM2wqaMwOGfLEUbwz7yII2QE%2Fw2Q"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+alt-svc: h3=":443"; ma=86400
+[PROD CACHE-BUST]
+HTTP 404
+[SNAPSHOT ORIGIN]
+HTTP 404
+
+--- /images/certificates/thumbs/patent-welding-jig.webp ---
+SUMMARY: prod_bare=404 | prod_cachebust=404 | snapshot_origin=404 | cf_cache=- | age=-
+[PROD BARE]
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:43:49 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AVaho2%2FdmveRVe3CGGVNzsA9Y0wpX1irACOCPfIskafGlioCDle67U8BPAiCuiCiHk8wRPP%2FGuEatRbdM8cVhmS%2FVtpL3pNWh7%2B5xAmxqONd11OWrX1qFhTxKTg6%2FSC1CQPGTZA8WdD4o"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e0adebd275a75-LAX
+alt-svc: h3=":443"; ma=86400
+[PROD CACHE-BUST]
+HTTP 404
+[SNAPSHOT ORIGIN]
+HTTP 404
+
+--- /images/certificates/thumbs/patent-drum-brake-lock.webp ---
+SUMMARY: prod_bare=404 | prod_cachebust=404 | snapshot_origin=404 | cf_cache=- | age=-
+[PROD BARE]
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:43:52 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AkYPti8Mf0PuKNRGm5l3YeoYhV0hBItaF2cgqL0Jf%2FURDUZJAQIAyRZFV8zhfIvNDb%2BemYYbPlb5unG8Ke0hwun8UiNIWLo3I4G8MyWAFFK4%2FUlGT2CsI6iF1px53OIIH%2BYC07jWgszNLurs6UiBZIA1hdl%2Fq"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e0af07871de8b-LAX
+alt-svc: h3=":443"; ma=86400
+[PROD CACHE-BUST]
+HTTP 404
+[SNAPSHOT ORIGIN]
+HTTP 404
+
+--- /images/certificates/thumbs/patent-suspension-bridge-crane.webp ---
+SUMMARY: prod_bare=404 | prod_cachebust=404 | snapshot_origin=404 | cf_cache=- | age=-
+[PROD BARE]
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 404 Not Found
+Date: Wed, 30 Dec 2026 03:43:54 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: no-store
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3Akhb5OGPfL7lW9oDeNEjcrPtk7U0j9GBXDZNg2gGTXKWR3ye9NRWDsWrJf0IR1Dcv6SvGJrvJQecUuS27FkY6mols3CpOpyewz%2F%2F9CJHjsYYe2YiREJq2z18hWUKCrXvt7KRXNGN7tjNqhbwq%2F11QyTfnryTK"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e0b001bf7f7bf-LAX
+alt-svc: h3=":443"; ma=86400
+[PROD CACHE-BUST]
+HTTP 404
+[SNAPSHOT ORIGIN]
+HTTP 404
+
+=== FULL SITE UNIQUE IMAGE LIVE STATUS SCAN ===
+Command: extract all unique (src|href|content)="/images/*.{webp,png,jpg,jpeg,svg}" from 225 public HTML pages (excluding zh-cn/admin), then HTTP HEAD https://export.transhoists.com<path>.
+Total unique image URLs checked: 347
+HTTP 200 OK: 347
+Non-200 / 404 count: 0
+  ALL UNIQUE SITE IMAGES RETURNED HTTP 200 (0 broken images).

@@ -1,0 +1,199 @@
+{
+  "timestamp_utc": "2026-12-30T03:42:25Z",
+  "base": "https://export.transhoists.com",
+  "snapshot": "https://28aa9f6c.transhoist-export.pages.dev",
+  "patent_6": [
+    {
+      "path": "/images/certificates/patent-welding-jig.webp",
+      "prod_bare": 404,
+      "prod_cachebust": 404,
+      "snapshot_origin": 404,
+      "cf_cache_status": null,
+      "age_sec": null,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/images/certificates/patent-drum-brake-lock.webp",
+      "prod_bare": 404,
+      "prod_cachebust": 404,
+      "snapshot_origin": 404,
+      "cf_cache_status": null,
+      "age_sec": null,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/images/certificates/patent-suspension-bridge-crane.webp",
+      "prod_bare": 200,
+      "prod_cachebust": 404,
+      "snapshot_origin": 404,
+      "cf_cache_status": "HIT",
+      "age_sec": 34855,
+      "cache_control": "public, max-age=2592000, stale-while-revalidate=86400"
+    },
+    {
+      "path": "/images/certificates/thumbs/patent-welding-jig.webp",
+      "prod_bare": 404,
+      "prod_cachebust": 404,
+      "snapshot_origin": 404,
+      "cf_cache_status": null,
+      "age_sec": null,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/images/certificates/thumbs/patent-drum-brake-lock.webp",
+      "prod_bare": 404,
+      "prod_cachebust": 404,
+      "snapshot_origin": 404,
+      "cf_cache_status": null,
+      "age_sec": null,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/images/certificates/thumbs/patent-suspension-bridge-crane.webp",
+      "prod_bare": 404,
+      "prod_cachebust": 404,
+      "snapshot_origin": 404,
+      "cf_cache_status": null,
+      "age_sec": null,
+      "cache_control": "no-store"
+    }
+  ],
+  "unique_images_total": 347,
+  "unique_images_200": 347,
+  "unique_images_non200": [],
+  "meta_checks": {
+    "/": {
+      "status": 200,
+      "dir": "ltr",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/fr/": {
+      "status": 200,
+      "dir": "ltr",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/fr/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/es/": {
+      "status": 200,
+      "dir": "ltr",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/es/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/ar/": {
+      "status": 200,
+      "dir": "rtl",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/ar/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/ru/": {
+      "status": 200,
+      "dir": "ltr",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/ru/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/products/gantry-cranes/": {
+      "status": 200,
+      "dir": "ltr",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/products/gantry-cranes/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/fr/products/gantry-cranes/": {
+      "status": 200,
+      "dir": "ltr",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/fr/products/gantry-cranes/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/ar/products/gantry-cranes/": {
+      "status": 200,
+      "dir": "rtl",
+      "robots": "index, follow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/ar/products/gantry-cranes/",
+      "hreflangs": [
+        "en",
+        "fr",
+        "es",
+        "ar",
+        "ru",
+        "x-default"
+      ]
+    },
+    "/zh-cn/": {
+      "status": 200,
+      "dir": "ltr",
+      "robots": "noindex, nofollow",
+      "gsc_tag": "<meta name=\"google-site-verification\" content=\"R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A\"",
+      "canonical": "https://export.transhoists.com/zh-cn/",
+      "hreflangs": []
+    }
+  },
+  "apex": {
+    "status": 200,
+    "server": "nginx",
+    "title": "Xinxiang Transhoist Machinery Co.,Ltd"
+  }
+}

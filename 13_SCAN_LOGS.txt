@@ -1,0 +1,339 @@
+=== FULL LIVE SCAN LOGS (HEADERS, META, HREFLANG, SITEMAPS, REDIRECTS, APEX) ===
+Timestamp UTC: 2026-12-30T03:42:25Z
+Production Base: https://export.transhoists.com  |  Snapshot: https://28aa9f6c.transhoist-export.pages.dev
+Commands executed:
+  - curl.exe -sS -I https://export.transhoists.com<path>
+  - urllib GET HTML meta/canonical/hreflang/GSC extraction
+  - dist/ 272 HTML full link/asset audit (see 07_AUDIT_AND_VALIDATORS_OUTPUT.txt)
+  - 5-locale src/dist keyword & residual scans (see 02_FIVE_LOCALE_SCAN_COUNTS.{txt,json} & 11_FIVE_LOCALE_RESIDUAL_RATES.{txt,json})
+
+--- 1. LIVE SECURITY HEADERS (VERBATIM curl.exe -sS -I) ---
+
+### https://export.transhoists.com/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:42:56 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "5e52920b56a5473459305fc480240bf6"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AoXaOUdpBH2KyTnHDcg1OjNXHwUxZwhaXSuFVt3jY6oeEDWxwoj9QRw5ItTZTI4cMFQldrknHSJU%2FzqGBSURzN%2FjzrLBdjAZtOJPGDGRoqYiL0Obxy1WNLSWa%2B6lLdzTHqRp23T3Lc5df"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09944cb1b16a-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/fr/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:42:57 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "b7d4cc61f410263738d0c5bce66c3940"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AKY0%2BvA67gYeadYeGHlmqaA84H%2FTvNEpWDJSdtu05Tj%2B7g%2BFFaRLk3C1YyjjAIAEPnNFlrcDjbDQ2aBrNoeu70r5%2FmKHpOfkAGVQMgq4fz9hNB2cRJFh92RSCfmf1ersskl2aB9SoXD04JnxJMF65AjJZzA1d"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09992a7524e3-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/es/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:42:58 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "42ed54591b4d400238e5a6df5795adda"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AMI37sPvxqunc1n6jOZFoXZkQ2lL0Ym4oTJF4YniI0kN%2BHsa%2B5T4UU7Ts%2F5qdry0ORgofoc70GrqZoufTjffAE1XzfLjHzLT5oB2tEqCs5%2Bk5vohcjcrqE5WPARRViCbyn51jW7kzeJXk"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e099f0d1ab728-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/ar/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:42:59 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "61aee5f6b8f21907cbe5086e7c3d4cdd"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AbijHpfFeRY8jq%2Fk4BwcuKGnzPUGYfnEwO32%2B%2B629CzNtGubS3ZzFrB26cQOh2cQAiuECACJqOFuBJRiM0eANipd9nhqzWYkqGczSe%2FQvMiXqgxl63EOwo4KUAuQ3%2F18aPZ8eUI%2BYjdZE"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09a42c631ae2-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/ru/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:43:00 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "c256bf79a52d29d4e75b1524d6ec9686"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AVOZ%2FSVAfX10oGx6peJVGD%2Bd6fADvdnBuKb2U%2B7aQtmJtGWALPAcBKrOGIltdE6EoEh6tVSjymfySoDEGYtQvu8fXtwhcGBmUI7DWgtXa%2B3d5hyKvcRC0Ga2EydPRermaNN8J4a1p2BAdZLnJm%2F2oHi9K8rrn"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09a97a69a0bf-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/contact/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:43:00 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "2e129cccf246ac751e8edcf0048eed24"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3APwYoMolJeIrEYPQ2vb15iCkyzImX5FIg3LulwmJ220QNUaX1snXx%2BxDarrwXaI0anOAiBxZa4BjPObVo9yVqmPI0Ywm9Jc3bG4oqFlh2Le4%2FRlR4lrCUlUyD8GW4AQJMUebJyOgkxXY7"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09ae7e28cba4-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/admin/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:43:01 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "783cde27610d61646f48f8cfee6c5fab"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://*.githubusercontent.com https://github.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com https://unpkg.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://github.com
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-robots-tag: noindex, nofollow
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AB5PJy2HP72Mfx7EpOzPjXquamxE9%2FzqWjFiBfNDUyPlvONciYqjNm%2BEgVbvOztM2APYnNk8%2B47RowGFtGxyFJfsy8eoWq5HLlOWg2%2FEDqLRjuCMbPsfTKHtPG9rd%2Fz2YLZ446O%2F6vIVLCPqWioHlisMA1jxm"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09b35b8408fa-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/zh-cn/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:43:02 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+ETag: "b0e56dd6b8e5cd8c95e24e32f32553f5"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-robots-tag: noindex, nofollow
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AlvU%2Fb9NQGZ%2BV7xQkq90Q%2FKqCwfs9uT1wW3PAHr%2Bra8rCSZaEqpczM2Z0%2BXQ%2B3rUd6xc0XGS99uslWPzT2VSvdK7OoKz%2FhWrlOGVueZMfkv%2FZGpIhQGB61bPblKfCV0qUs2B4TiplXAFx"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09b85d1e2f3a-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/robots.txt
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:43:03 GMT
+Content-Type: text/plain; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=3600
+ETag: "2840a6caf33ac8466e52183ca12f1fd5"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3Awi8Cc4%2FvWRg4%2B9%2Bh3K2C23OwrhdKaoFqJ8n9Q9UqQ0ig1meT08ouWm3MYVVPJmBEkVexn%2F2hBS87J7rMIVSwnKpiA1gVE5ci0NIcM5tsQQCSfSTbtGbSU9WYwCHDa%2FPBac%2F%2FqJRoEiU6gFWj3C9wc1sywOny"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09bef8eaa8ca-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/sitemap-index.xml
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 03:43:04 GMT
+Content-Type: application/xml; charset=utf-8
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=3600
+ETag: "57eb1e27f44d110c827e4e8675c61d03"
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AIK17lX9UzCN%2B9TscNzpytNOZb%2FrAuylImL9tL%2BWCZ%2BLtolxwfLbFwiScos%2BOAAXhH10bd7DqBoz2iHSlzvVTZmXmoDNN6DMcRXv0q5Uk9b%2F7wRMgMtws%2B0XeVB4roygzi8i%2FDDPOqbix"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09c4ab5b55a3-LAX
+alt-svc: h3=":443"; ma=86400
+
+
+--- 2. RETIRED LOCALE 301 REDIRECTS (curl.exe -sS -I) ---
+
+### https://export.transhoists.com/id/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 30 Dec 2026 03:43:05 GMT
+Content-Type: text/plain;charset=UTF-8
+Connection: keep-alive
+Location: /
+Access-Control-Allow-Origin: *
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A16A0D4r9AAW75bAAwh%2BsL5UMfzVB9kS5QzVKWjHwIfbaOdKeum8QhM13ENwxYocri5cKFG8ZfuMbLZQyTwz3%2F%2F5pWBQo1yDCHVTL3KuoZ9oF5KjWWiFDrojrCH7ThoGkQaLm4%2B%2F0kHOXwgEx2ahRpeoYkCGe"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09c9a9fab26d-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/id/products/gantry-cranes/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 30 Dec 2026 03:43:06 GMT
+Content-Type: text/plain;charset=UTF-8
+Connection: keep-alive
+Location: /products/gantry-cranes/
+Access-Control-Allow-Origin: *
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AUFG29%2BMqJlX4Z%2B%2BnPOrwzamIJs6qiMwlPTzx%2Fhi4njWJ%2B2dTTXAPoyxgo2tPVEfeMSWsIgDr%2BL%2F75qnLo2k5EeNWPBe9swDSwCDLhgeRUuqUuJfbuvBz6OuJjqoj5uq0E1s0NQo%2BWel6"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09ceef5e2527-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/vi/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 30 Dec 2026 03:43:06 GMT
+Content-Type: text/plain;charset=UTF-8
+Connection: keep-alive
+Location: /
+Access-Control-Allow-Origin: *
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3AsuaxzaiHte2uTMMrRTtWv8W9Z0Nw3YSJg9HtRJUu1E8ZypI5zbPX6EMqFByjWS0dxBinkp8wxTV9K47RQNiq5LXbvw8wl7SuLfRfwBjk%2Fb7qM0zPNHEWZT3FaSO6o5IZlNgIcuAsK3Qpw9FQIKK4qc5V2HTB"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09d3cf5731da-LAX
+alt-svc: h3=":443"; ma=86400
+
+### https://export.transhoists.com/th/
+HTTP/1.1 200 Connection established
+
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 30 Dec 2026 03:43:07 GMT
+Content-Type: text/plain;charset=UTF-8
+Connection: keep-alive
+Location: /
+Access-Control-Allow-Origin: *
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://b.nel.cloudflare.com/report?s=v2%3A%2FWe7pPw1K6gZuFvdzjtqcmiUEqU1ZYwdmEYJLgraRZIBGy85p662FOcerLZ6uLJjnOdlW1BP%2BB%2Fj7LDas0Dsz3Ako2eOQgWnKEcLl84nDU4aMcyIt4XpbOzsyHa%2F3E%2BNo10rnRbBpddk"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a71e09d8afef6770-LAX
+alt-svc: h3=":443"; ma=86400
+
+
+--- 3. LIVE HTML META / CANONICAL / HREFLANG / GSC TAG CHECK ---
+/                                | HTTP 200 | dir=ltr | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/fr/                             | HTTP 200 | dir=ltr | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/es/                             | HTTP 200 | dir=ltr | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/ar/                             | HTTP 200 | dir=rtl | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/ru/                             | HTTP 200 | dir=ltr | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/products/gantry-cranes/         | HTTP 200 | dir=ltr | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/fr/products/gantry-cranes/      | HTTP 200 | dir=ltr | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/ar/products/gantry-cranes/      | HTTP 200 | dir=rtl | robots=index, follow | gsc=OK | hreflang=6 ['en', 'fr', 'es', 'ar', 'ru', 'x-default']
+/zh-cn/                          | HTTP 200 | dir=ltr | robots=noindex, nofollow | gsc=OK | hreflang=0 []
+
+--- 4. LEGACY APEX SITE (UNTOUCHED) ---
+https://transhoists.com/ -> {"status": 200, "server": "nginx", "title": "Xinxiang Transhoist Machinery Co.,Ltd"}
+
+--- 5. SUMMARY COUNTS MATCHING RAW LOGS ---
+Unique live images checked: 347 | 200 OK: 347 | non-200: 0
+Patent 6 URLs snapshot origin status: [404, 404, 404, 404, 404, 404] | prod_bare: [404, 404, 200, 404, 404, 404] | prod_cachebust: [404, 404, 404, 404, 404, 404]

@@ -94,3 +94,12 @@ Date: 2026-12-30
   * FR Gantry: 99 / 100 / 100 / 100 (LCP 1.7s, CLS 0)
   * EN LD Product: 97 / 100 / 100 / 100 (LCP 2.3s, CLS 0)
   * EN Contact: 100 / 100 / 100 / 100 (LCP 1.2s, CLS 0)
+
+[ROUND 89 EVIDENCE SUPPLEMENT (Baseline Snapshot 28aa9f6c — No Code Bugs, No Redeploy)]
+- 13_SCAN_LOGS.{txt,json}: Full verbatim curl -I headers (security headers, 301 redirects, /robots.txt, /sitemap-index.xml), live meta/canonical/hreflang/GSC checks, legacy apex untouched check, matching summary counts.
+- 14_PATENT_404_LOG.txt: Verbatim curl -I for all 6 archived patent-*.webp URLs:
+  * 6/6 return HTTP 404 on BOTH prod cache-bust (?_cb=) AND snapshot origin (28aa9f6c.transhoist-export.pages.dev).
+  * 5/6 return HTTP 404 on prod bare URL; 1/6 (patent-suspension-bridge-crane.webp) hits stale LAX edge cache (CF-Cache-Status: HIT, Age: 34855s, max-age=2592000; 0 site references).
+  * Full-site unique image live HEAD scan: 347/347 HTTP 200 (0 broken images).
+  * Browser 404 screenshot: 06_shots/21_patent_img_404_browser.jpg.
+- 15_FORM_TEST_LOG.{txt,json}: Live Playwright 9/9 PASS (mocked Web3Forms HTTP 200, ZERO real emails sent): dual honeypots, <3s timelock (shot 22), invalid contact, name min len, message >2000 chars, spam kw + 2 URLs (shot 23), country URL injection, valid submit -> /thank-you/ (shot 24).
