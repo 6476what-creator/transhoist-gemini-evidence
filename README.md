@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://8556ff7c.transhoist-export.pages.dev
+- **Snapshot URL**: https://28aa9f6c.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -49,10 +49,23 @@
 | 30 | `06_shots/17_ar_gantry_dual_region.jpg` | 136.1 KB | AR 分类页双区域横幅实测截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/17_ar_gantry_dual_region.jpg) | [live](https://export.transhoists.com/ar/products/gantry-cranes/) |
 | 31 | `06_shots/18_ru_gantry_dual_region.jpg` | 140.9 KB | RU 分类页双区域横幅实测截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/18_ru_gantry_dual_region.jpg) | [live](https://export.transhoists.com/ru/products/gantry-cranes/) |
 
-## Hotfix Round (Gemini 76 → 3 Real Bugs Closed, Snapshot `8556ff7c`)
+## Hotfix Round (Gemini 76 → 3 Real Bugs Closed, Snapshot `28aa9f6c`)
 - **Bug 1**: Regionalized `form.countryPh` for `fr`/`es`/`ar`/`ru` + shortened `en`/`ru` `equipmentPh` (verified at `360×800`, `overflow=0`).
 - **Bug 2**: Confirmed `0` hits for `9 certs/scans` & `0` patent-licensing claims across all 5 public locales; exact 6 non-patent broker/engineer lines & EU statutory `DoC` listed in `02_FIVE_LOCALE_SCAN_COUNTS.txt`. Home badges show **`6`** scans (`3 CQM ISO + 3 ECM CE`).
 - **Bug 3**: Fixed extractor key `dualRegionBanner` → `regional` in `05_DUAL_REGION_FORM_E_AND_PLACEHOLDERS.txt`, added permanent `audit-site.mjs` Section 8 guard (**40/40 PASS**), and added live `fr`/`ar`/`ru` dual-region screenshots (`16`–`18`).
+
+| 32 | `11_FIVE_LOCALE_RESIDUAL_RATES.txt` | 3.8 KB | 五语种残留率统计表（分子/分母/%） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/11_FIVE_LOCALE_RESIDUAL_RATES.txt) | [live](https://export.transhoists.com/) |
+| 33 | `11_FIVE_LOCALE_RESIDUAL_RATES.json` | 6.4 KB | 五语种残留率原始 JSON | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/11_FIVE_LOCALE_RESIDUAL_RATES.json) | [live](https://export.transhoists.com/) |
+| 34 | `12_LIGHTHOUSE_SUMMARY.txt` | 0.7 KB | Lighthouse 移动端 5 页评分表 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/12_LIGHTHOUSE_SUMMARY.txt) | [live](https://export.transhoists.com/) |
+| 35 | `12_LIGHTHOUSE_SUMMARY.json` | 1.7 KB | Lighthouse 移动端 5 页原始摘要 JSON | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/12_LIGHTHOUSE_SUMMARY.json) | [live](https://export.transhoists.com/) |
+| 36 | `06_shots/19_lighthouse_mobile_scores.jpg` | 115.5 KB | Lighthouse 移动端 5 页评分卡截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/19_lighthouse_mobile_scores.jpg) | [live](https://export.transhoists.com/) |
+| 37 | `06_shots/20_es_gantry_dual_region.jpg` | 138.0 KB | ES 拉美双区域横幅实测截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/20_es_gantry_dual_region.jpg) | [live](https://export.transhoists.com/es/products/gantry-cranes/) |
+
+## Round 81 Upgrade (Snapshot `28aa9f6c` — Zero URL Changes)
+- Tailored `fr`/`es`/`ar`/`ru` `regional` & Region B banners to their own target markets (`Afrique Francophone` / `América Latina` / `الخليج والشرق الأوسط` / `Центральная Азия`), removed ASEAN/Form E framing from non-EN pages (`en` keeps ASEAN Form E vs Southern Africa CO).
+- Updated `fr` `form.countryPh` to include **`Cameroun`** (`Algérie, Maroc, Cameroun, Sénégal`).
+- Archived 6 orphaned `patent-*.webp` files out of `public/images/certificates/` + added `patent_img_refs=0` guard in `audit-site.mjs` Section 8.
+- Added **`11_FIVE_LOCALE_RESIDUAL_RATES.{txt,json}`** & live **`Lighthouse Mobile 97–100`** (`12_LIGHTHOUSE_SUMMARY.{txt,json}` + `06_shots/19_lighthouse_mobile_scores.jpg`).
 
 ## Key Visual Evidence Previews
 
@@ -80,3 +93,7 @@
 ![FR Dual Region](06_shots/16_fr_gantry_dual_region.jpg)
 ![AR Dual Region](06_shots/17_ar_gantry_dual_region.jpg)
 ![RU Dual Region](06_shots/18_ru_gantry_dual_region.jpg)
+
+### Live Lighthouse Mobile Scorecard & ES América Latina Banner
+![Lighthouse Mobile Scores](06_shots/19_lighthouse_mobile_scores.jpg)
+![ES América Latina Dual Region](06_shots/20_es_gantry_dual_region.jpg)

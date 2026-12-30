@@ -1,5 +1,5 @@
 === TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
-Snapshot URL: https://8556ff7c.transhoist-export.pages.dev
+Snapshot URL: https://28aa9f6c.transhoist-export.pages.dev
 Production URL: https://export.transhoists.com
 Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
 Date: 2026-12-30
@@ -63,7 +63,7 @@ Date: 2026-12-30
    - [ ] Manual Chrome form submit test (1 real submission after >3s) to confirm sales02@transhoists.com receives mail.
    - [ ] Optional: Fill real PUBLIC_META_PIXEL_ID when running Meta Ads; optionally move DNS to Cloudflare for global Zone WAF.
 
-[HOTFIX ROUND — GEMINI 76 -> 3 REAL BUGS CLOSED (Snapshot 8556ff7c)]
+[HOTFIX ROUND — GEMINI 76 -> 3 REAL BUGS CLOSED (Snapshot 28aa9f6c)]
 - Bug 1 (Form country placeholders regionalized):
   * en: Indonesia, Vietnam, Zimbabwe, South Africa (equipmentPh shortened: "e.g., 10T Overhead Crane" -> 0 clip at 360px)
   * fr: Algérie, Maroc, Sénégal, Côte d'Ivoire (0 clip at 360px)
@@ -77,3 +77,20 @@ Date: 2026-12-30
 - Bug 3 (dualRegionBanner empty in evidence file):
   * Root cause: previous extractor queried `dualRegionBanner` instead of true JSON key `regional`. Live site renders 40/40 (5 locales x 8 categories).
   * Fixed 05_DUAL_REGION_FORM_E_AND_PLACEHOLDERS.txt with true `regional` verbatim objects + added permanent Section 8 anti-regression check in scripts/audit-site.mjs (40/40 PASS, fails: 0) + added live FR/AR/RU dual-region screenshots (16/17/18).
+
+[ROUND 81 IMPROVEMENTS (Snapshot 28aa9f6c — Zero URL Changes)]
+- fr/es/ar/ru `regional` & Region B banners rewritten to their OWN target markets (NO ASEAN/Form E):
+  * fr: Afrique Francophone (Algérie/Maroc/Cameroun/Sénégal/Côte d'Ivoire) + Mines, Ports & Industrie (CO standard)
+  * es: América Latina (México/Perú/Chile/Colombia) + Minería, Puertos e Industria (CO estándar)
+  * ar: الخليج والشرق الأوسط (السعودية/الإمارات/العراق/عُمان) + شمال أفريقيا والمشاريع الصناعية (CO قياسية فقط)
+  * ru: Центральная Азия (Казахстан/Узбекистан/Кыргызстан) + Беларусь и промышленные проекты (стандартный CO)
+  * en: ASEAN Form E vs Southern Africa Standard CO retained.
+- fr form.countryPh updated -> "Algérie, Maroc, Cameroun, Sénégal" (360px overflow=0, zero clip).
+- 6 orphaned patent-*.webp files archived out of public/images/certificates/; patent_img_refs=0 in dist HTML & audit-site.mjs Section 8 guard added.
+- Added 5-locale residual rates table (11_FIVE_LOCALE_RESIDUAL_RATES.{txt,json}): forbidden=0.00%, EN fallback 0.00%–0.87% (pure cognates/standards only), real empty/TODO placeholders=0.00%.
+- Added live Lighthouse Mobile 5-page audit (12_LIGHTHOUSE_SUMMARY.{txt,json} + 06_shots/19_lighthouse_mobile_scores.jpg):
+  * EN Home: 100 / 100 / 100 / 100 (LCP 1.5s, CLS 0)
+  * AR Home RTL: 99 / 100 / 100 / 100 (LCP 1.7s, CLS 0)
+  * FR Gantry: 99 / 100 / 100 / 100 (LCP 1.7s, CLS 0)
+  * EN LD Product: 97 / 100 / 100 / 100 (LCP 2.3s, CLS 0)
+  * EN Contact: 100 / 100 / 100 / 100 (LCP 1.2s, CLS 0)

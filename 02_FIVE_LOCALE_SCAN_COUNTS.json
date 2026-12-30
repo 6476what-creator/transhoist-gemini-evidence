@@ -30,7 +30,7 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 1,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
@@ -46,7 +46,7 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 9,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
@@ -64,14 +64,14 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 0,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 61
+        "form_e_total_qualified": 56
       },
       "dist": {
         "patent_en_cnipa": 0,
@@ -80,14 +80,14 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 0,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 141
+        "form_e_total_qualified": 77
       }
     },
     "es": {
@@ -98,14 +98,14 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 0,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 60
+        "form_e_total_qualified": 55
       },
       "dist": {
         "patent_en_cnipa": 0,
@@ -114,14 +114,14 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 0,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 140
+        "form_e_total_qualified": 76
       }
     },
     "ar": {
@@ -132,14 +132,14 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 0,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 48
+        "form_e_total_qualified": 44
       },
       "dist": {
         "patent_en_cnipa": 0,
@@ -148,14 +148,14 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 0,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 124
+        "form_e_total_qualified": 68
       }
     },
     "ru": {
@@ -166,14 +166,14 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 0,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 74
+        "form_e_total_qualified": 68
       },
       "dist": {
         "patent_en_cnipa": 0,
@@ -182,31 +182,15 @@
         "patent_ar": 0,
         "patent_ru": 0,
         "patent_license_claim": 0,
-        "non_patent_license_broker_eng": 8,
+        "patent_img_refs": 0,
         "nine_cert_or_scan": 0,
         "load_125_110": 0,
         "fat_term": 0,
         "load_report_promise": 0,
         "factory_self_claim": 0,
         "trading_self_claim": 0,
-        "form_e_total_qualified": 155
+        "form_e_total_qualified": 83
       }
     }
-  },
-  "retained_non_patent_license_src": [
-    "src/data/cert-page-copy.ts:47 -> 'licensed customs broker' (报关行资质)",
-    "src/i18n/locales/en.json:483 -> 'licensed structural engineer' (持证结构工程师)",
-    "src/i18n/locales/ru.json:483 -> 'лицензированным инженером-строителем' (持证结构工程师)",
-    "src/views/CategoryView.astro:398 -> 'лицензированного таможенного брокера' (报关行)",
-    "src/views/CategoryView.astro:434 -> 'лицензированного брокера' (报关行)",
-    "src/views/CategoryView.astro:437 -> 'licensed customs broker' (报关行)"
-  ],
-  "retained_statutory_doc_term_note": "Declaration of Conformity (DoC) / Déclaration de conformité / Declaración de Conformidad / إعلان المطابقة / Декларация соответствия strictly retained as EU statutory compliance terminology (Directive 2006/42/EC & Regulation (EU) 2023/1230).",
-  "home_cert_badges": {
-    "en": "View all 6 scans (3 CQM ISO + 3 ECM CE)",
-    "fr": "Voir les 6 certificats (3 CQM ISO + 3 ECM CE)",
-    "es": "Ver los 6 certificados (3 CQM ISO + 3 ECM CE)",
-    "ar": "عرض 6 شهادات (3 CQM ISO + 3 ECM CE)",
-    "ru": "Все 6 сканов (3 CQM ISO + 3 ECM CE)"
   }
 }

@@ -1,0 +1,169 @@
+{
+  "method": {
+    "denominator": "Translatable string leaf keys across src/i18n/locales/{lang}.json + src/i18n/data/{lang}.json + src/data/categories-seo/{lang}.json (excluding structural IDs/slugs/waScenario/URLs).",
+    "english_fallback_rule": "For non-en locales: leaf value === en leaf value AND NOT matching brand/contact/acronym/spec/proper-noun/exact-cognate allowlist.",
+    "placeholder_untranslated_rule": "Empty string or word-boundary TODO/TBD/FIXME/XXX/LOREM/undefined/NaN/{{template}} (note: Spanish 'Todos' is NOT 'TODO').",
+    "forbidden_rule": "Patent/CNIPA/brevet/patente/براءة/اختراع/патент, 125%/110%, FAT, factory-direct/our factory/we manufacture, trading company/middleman, 9 certs/scans."
+  },
+  "locales": {
+    "en": {
+      "total_translatable_keys": 1382,
+      "excluded_structural_keys": 37,
+      "english_fallback": {
+        "numerator": 0,
+        "denominator": 1382,
+        "pct": 0.0,
+        "samples": []
+      },
+      "forbidden_claims": {
+        "numerator": 0,
+        "denominator": 1382,
+        "pct": 0.0,
+        "samples": []
+      },
+      "placeholder_or_empty": {
+        "numerator": 1,
+        "denominator": 1382,
+        "pct": 0.07,
+        "samples": [
+          "ui:form.contactPh='+XX XXX or name@company.com'"
+        ]
+      }
+    },
+    "fr": {
+      "total_translatable_keys": 1382,
+      "excluded_structural_keys": 37,
+      "english_fallback": {
+        "numerator": 12,
+        "denominator": 1382,
+        "pct": 0.87,
+        "samples": [
+          "ui:deliveries.countries.Sri Lanka='Sri Lanka'",
+          "ui:form.message='Message'",
+          "data:products.electric-chain-hoist-1-10-ton.specs[1].label='Suspension'",
+          "data:products.floor-mounted-heavy-duty-jib-crane.specs[1].label='Rotation'",
+          "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+          "data:products.truss-double-girder-beam-launcher.specs[9].label='Structure'",
+          "data:products.drs-wheel-block-system.specs[7].value='QT700 / GJS / Polyamide / Hydropur'",
+          "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+          "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+          "cat_seo:ui.cols[5]='Action'",
+          "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+          "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+        ]
+      },
+      "forbidden_claims": {
+        "numerator": 0,
+        "denominator": 1382,
+        "pct": 0.0,
+        "samples": []
+      },
+      "placeholder_or_empty": {
+        "numerator": 1,
+        "denominator": 1382,
+        "pct": 0.07,
+        "samples": [
+          "ui:form.contactPh='+XX XXX ou nom@societe.com'"
+        ]
+      }
+    },
+    "es": {
+      "total_translatable_keys": 1382,
+      "excluded_structural_keys": 37,
+      "english_fallback": {
+        "numerator": 11,
+        "denominator": 1382,
+        "pct": 0.8,
+        "samples": [
+          "ui:deliveries.countries.Austria='Austria'",
+          "ui:deliveries.countries.Sri Lanka='Sri Lanka'",
+          "ui:deliveries.countries.Mongolia='Mongolia'",
+          "ui:deliveries.countries.China='China'",
+          "ui:legal.legalEyebrow='Legal'",
+          "data:products.truss-double-girder-beam-launcher.specs[2].value='≤ 3% / ≤ 3%'",
+          "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+          "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+          "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+          "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+          "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+        ]
+      },
+      "forbidden_claims": {
+        "numerator": 0,
+        "denominator": 1382,
+        "pct": 0.0,
+        "samples": []
+      },
+      "placeholder_or_empty": {
+        "numerator": 1,
+        "denominator": 1382,
+        "pct": 0.07,
+        "samples": [
+          "ui:form.contactPh='+XX XXX o nombre@empresa.com'"
+        ]
+      }
+    },
+    "ar": {
+      "total_translatable_keys": 1382,
+      "excluded_structural_keys": 37,
+      "english_fallback": {
+        "numerator": 6,
+        "denominator": 1382,
+        "pct": 0.43,
+        "samples": [
+          "data:products.truss-double-girder-beam-launcher.specs[2].value='≤ 3% / ≤ 3%'",
+          "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+          "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+          "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+          "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+          "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+        ]
+      },
+      "forbidden_claims": {
+        "numerator": 0,
+        "denominator": 1382,
+        "pct": 0.0,
+        "samples": []
+      },
+      "placeholder_or_empty": {
+        "numerator": 1,
+        "denominator": 1382,
+        "pct": 0.07,
+        "samples": [
+          "ui:form.contactPh='+XX XXX أو name@company.com'"
+        ]
+      }
+    },
+    "ru": {
+      "total_translatable_keys": 1382,
+      "excluded_structural_keys": 37,
+      "english_fallback": {
+        "numerator": 6,
+        "denominator": 1382,
+        "pct": 0.43,
+        "samples": [
+          "data:products.truss-double-girder-beam-launcher.specs[2].value='≤ 3% / ≤ 3%'",
+          "data:products.truss-double-girder-beam-launcher.specs[3].value='≤ 45°'",
+          "data:products.forged-crane-wheels.specs[1].value='JB/T 6392-2008'",
+          "data:products.crane-wire-rope-drum.badge='Q355B / ZG270-500'",
+          "cat_seo:categories.crane-accessories.comparisonRows[1].duty='JB/T 6392-2008'",
+          "cat_seo:categories.crane-accessories.comparisonRows[2].capacity='Q355B / ZG270-500'"
+        ]
+      },
+      "forbidden_claims": {
+        "numerator": 0,
+        "denominator": 1382,
+        "pct": 0.0,
+        "samples": []
+      },
+      "placeholder_or_empty": {
+        "numerator": 1,
+        "denominator": 1382,
+        "pct": 0.07,
+        "samples": [
+          "ui:form.contactPh='+XX XXX или name@company.com'"
+        ]
+      }
+    }
+  }
+}
