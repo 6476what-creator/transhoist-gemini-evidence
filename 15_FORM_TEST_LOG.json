@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-30T04:10:43Z",
-  "target": "https://export.transhoists.com/contact/ & https://export.transhoists.com/ar/contact/",
+  "timestamp_utc": "2026-12-30T04:29:51Z",
+  "target": "https://export.transhoists.com/contact/, https://export.transhoists.com/ar/contact/, https://export.transhoists.com/fr/contact/, https://export.transhoists.com/ru/contact/",
   "mock_method": "Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.",
   "patent_img_browser_404_status": 404,
-  "pass_count": 12,
-  "total_cases": 12,
+  "pass_count": 15,
+  "total_cases": 15,
   "cases": [
     {
       "id": "TC01",
@@ -113,6 +113,33 @@
       "actual": "countryPh='السعودية، الإمارات، مصر، العراق', posts=1, blocked=None, landed=https://export.transhoists.com/ar/thank-you/, console_errs=0",
       "pass": true,
       "screenshot": "06_shots/33_form_tc12_ar_thankyou.jpg"
+    },
+    {
+      "id": "TC13",
+      "test": "Duplicate-submit prevention (rapid 3x click burst with 450ms delayed mock API)",
+      "input": "valid EN form after 3.3s, 3 rapid clicks on submit button while mock Web3Forms delays 450ms",
+      "expected": "submitBtn.disabled=True synchronously, posts=1 only, redirect -> /thank-you/",
+      "actual": "disabled_immediately=True, posts=1, landed=https://export.transhoists.com/thank-you/, console_errs=0",
+      "pass": true,
+      "screenshot": "06_shots/44_form_tc13_dedup_ok.jpg"
+    },
+    {
+      "id": "TC14",
+      "test": "Localized required/short field validation on /fr/contact/ (equipment & country)",
+      "input": "url=/fr/contact/, noValidate=true after 3.3s; (a) equipment='A'(1 char), (b) country='S'(1 char)",
+      "expected": "posts=0, blocked validation_equipment & validation_country with French error messages",
+      "actual": "posts=0, eq=(validation_equipment: 'Veuillez préciser le type de grue ou la capacité (2 à 150 caractères, sans lien).'), country=(validation_country: 'Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien).'), console_errs=0",
+      "pass": true,
+      "screenshot": "06_shots/45_form_tc14_fr_validation.jpg"
+    },
+    {
+      "id": "TC15",
+      "test": "Non-English valid submission on /ru/contact/ (Cyrillic placeholder & /ru/thank-you/ redirect)",
+      "input": "url=/ru/contact/, Russian fields (Алексей Смирнов / +7 701 555 0199 / Мостовой кран 10 т / Казахстан), waited 3.3s",
+      "expected": "countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан', posts=1 (mocked), redirect -> /ru/thank-you/",
+      "actual": "countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан', posts=1, landed=https://export.transhoists.com/ru/thank-you/, console_errs=0",
+      "pass": true,
+      "screenshot": "06_shots/46_form_tc15_ru_thankyou.jpg"
     }
   ]
 }

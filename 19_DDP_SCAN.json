@@ -1,0 +1,160 @@
+{
+  "timestamp_utc": "2026-12-30T04:29:22Z",
+  "production_url": "https://export.transhoists.com",
+  "snapshot_url": "https://b39878bc.transhoist-export.pages.dev",
+  "policy": "Zero DDP / Delivered Duty Paid / duty-paid / all-inclusive customs promises. Incoterms (FOB/CFR/CIF) agreed per contract; destination customs clearance handled by buyer / licensed customs broker.",
+  "scope": {
+    "all_src_files_scanned": 150,
+    "public_dist_html_pages_scanned": 225,
+    "includes": [
+      "FAQ",
+      "categories",
+      "products",
+      "deliveries",
+      "about",
+      "contact",
+      "form",
+      "JSON-LD",
+      "meta"
+    ]
+  },
+  "total_src_hits": 0,
+  "total_dist_hits": 0,
+  "per_locale": {
+    "en": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      },
+      "dist_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      }
+    },
+    "fr": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      },
+      "dist_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      }
+    },
+    "es": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      },
+      "dist_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      }
+    },
+    "ar": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      },
+      "dist_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      }
+    },
+    "ru": {
+      "src_files": 3,
+      "dist_pages": 45,
+      "src_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      },
+      "dist_counts": {
+        "ddp_abbr": 0,
+        "delivered_duty_paid": 0,
+        "duty_paid": 0,
+        "tax_customs_included_en": 0,
+        "ddp_zh": 0,
+        "ddp_fr": 0,
+        "ddp_es": 0,
+        "ddp_ar": 0,
+        "ddp_ru": 0
+      }
+    }
+  },
+  "src_hits": [],
+  "dist_hits": [],
+  "audit_site_ddp_guard_exit_code": 0,
+  "redeploy_required": false,
+  "status": "PASS"
+}

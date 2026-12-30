@@ -147,3 +147,14 @@ Date: 2026-12-30
      * TC11: Boundary values (min len=2 for name='Li'/equipment='5T'/country='ZW' + exact 2000-char message) -> PASS, not false-blocked, /thank-you/ (06_shots/32_form_tc11_boundary_2000_ok.jpg)
      * TC12: Non-English RTL form (/ar/contact/) regional placeholder ('السعودية، الإمارات، مصر، العراق') + valid submit -> PASS, /ar/thank-you/ (06_shots/33_form_tc12_ar_thankyou.jpg)
   10) 10 Final Live Screenshots (06_shots/34_final_*.jpg..43_final_*.jpg): 10/10 HTTP 200, overflow=0px, console_errors=0, page_errors=0.
+
+[DDP AUDIT + FORM TC13–TC15 ADDENDUM (Baseline b39878bc — 11/11 PASS, No Redeploy Needed)]
+- 19_DDP_SCAN.{txt,json}: Five-locale full DDP / Delivered Duty Paid / duty-paid / all-inclusive customs audit across 150 src files + 225 public dist HTML pages (incl. FAQ, categories, products, deliveries, about, contact, form, JSON-LD & meta):
+  * Total hits: 0/0 across ALL 5 public locales (en/fr/es/ar/ru). Site Incoterms strictly FOB/CFR/CIF per contract; destination import customs & tariff confirmation handled by buyer / licensed customs broker.
+  * Permanent anti-regression DDP_BAN_RE guard added to scripts/audit-site.mjs Section 7 (PUBLIC_ALLOW_INDEXING=true npm run audit -> EXIT=0, 0 hits).
+  * Zero site copy/code changes required -> NO redundant production redeploy needed (snapshot remains b39878bc).
+- Form TC13–TC15 (15_FORM_TEST_LOG.{txt,json} -> 15/15 PASS, mocked Web3Forms HTTP 200, ZERO real emails):
+  * TC13: Duplicate-submit prevention (rapid 3x click burst with 450ms delayed mock API) -> submitBtn.disabled=True immediately, posts=1 only, redirect -> /thank-you/ (06_shots/44_form_tc13_dedup_ok.jpg).
+  * TC14: Localized required/short field validation on /fr/contact/ (equipment='A' & country='S') -> posts=0, blocked with French errors ('Veuillez préciser...' & 'Veuillez indiquer votre pays...') (06_shots/45_form_tc14_fr_validation.jpg).
+  * TC15: Non-English valid submission on /ru/contact/ -> regional placeholder 'Казахстан, Узбекистан, Беларусь, Кыргызстан' verified, posts=1, redirect -> /ru/thank-you/ (06_shots/46_form_tc15_ru_thankyou.jpg).
+- 18_P0_FINAL_SCAN.{txt,json} updated cleanly to 11/11 PASS (incl. row #11 DDP Audit & TC01–TC15).

@@ -5,7 +5,7 @@ Timestamp (UTC):   2026-12-30T04:19:55Z
 Production Origin: https://export.transhoists.com
 Snapshot Baseline: https://b39878bc.transhoist-export.pages.dev
 Legacy Apex Site:  https://transhoists.com/ (HTTP 200, server: nginx — UNTOUCHED)
-Overall Status:    PASS (10/10)
+Overall Status:    PASS (11/11)
 
 === MASTER PASS / FAIL SUMMARY TABLE ===
 CHECK ITEM                                           | STATUS | VERIFIED METRIC
@@ -18,8 +18,9 @@ CHECK ITEM                                           | STATUS | VERIFIED METRIC
 6. Security Headers / WAF / GSC Meta / Legacy Apex   | PASS   | 6/6 security headers, 3/3 WAF probes 403, 5/5 homes GSC+index+6 hreflang, transhoists.com HTTP 200 nginx untouched
 7. Localized True HTTP 404 (5 Public + zh-cn)        | PASS   | 6/6 real HTTP 404 + X-Robots-Tag: noindex, nofollow + ar dir=rtl
 8. Lighthouse Mobile 5 Pages                         | PASS   | Perf 97-99, A11y 100, BP 100, SEO 100, CLS 0, LCP 1.2s-1.9s across all 5 pages
-9. Form Triple-Protection & E2E Mock (TC01-TC12)     | PASS   | 12/12 PASS (TC10 phone-only, TC11 2000-char boundary, TC12 AR RTL /ar/thank-you/, 0 real emails)
+9. Form Triple-Protection & E2E Mock (TC01-TC15)     | PASS   | 15/15 PASS (incl. TC13 dedup, TC14 FR localized err, TC15 RU /ru/thank-you/, 0 real emails)
 10. 10 Final Live Screenshots (Console/Overflow=0)   | PASS   | 10/10 HTTP 200, overflow=0px, console_errors=0, page_errors=0
+11. Five-Locale DDP / Duty-Paid Audit (19_DDP_SCAN)  | PASS   | src=0, dist=0 across 5 locales (225 dist HTML + 150 src files); audit-site DDP guard EXIT=0
 
 === SECTION 1: FIVE-LOCALE FORBIDDEN WORD COUNTS (SRC / DIST) ===
 Scope: 5 public locales (en/fr/es/ar/ru), 15 locale JSON src files + 225 built dist HTML pages.
@@ -292,3 +293,10 @@ Result: 12/12 PASS (Mocked Web3Forms HTTP 200; ZERO real emails sent)
   06_shots/41_final_en_ld_trustcard_1280.jpg   | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 137,059 B
   06_shots/42_final_en_deliveries_pinned_1280.jpg | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 181,163 B
   06_shots/43_final_en_about_6certs_1280.jpg   | 1280x800  | HTTP 200 | ov=0px | cerr=0 | perr=0 | 137,459 B
+
+=== ADDENDUM (SECTION 11): DDP AUDIT (19_DDP_SCAN) & FORM TC13–TC15 ===
+DDP Scan Timestamp (UTC): 2026-12-30T04:29:22Z | src_hits=0, dist_hits=0 | audit-site DDP_BAN_RE EXIT=0
+Form Extended Cases (TC13–TC15): 15/15 PASS (see 15_FORM_TEST_LOG.txt):
+  TC13 | PASS | Duplicate-submit prevention (rapid 3x click burst with 450ms delayed mock API) => disabled_immediately=True, posts=1, landed=https://export.transhoists.com/thank-you/, console_errs=0
+  TC14 | PASS | Localized required/short field validation on /fr/contact/ (equipment & country) => posts=0, eq=(validation_equipment: 'Veuillez préciser le type de grue ou la capacité (2 à 150 caractères, sans lien).'), country=(validation_country: 'Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien).'), console_errs=0
+  TC15 | PASS | Non-English valid submission on /ru/contact/ (Cyrillic placeholder & /ru/thank-you/ redirect) => countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан', posts=1, landed=https://export.transhoists.com/ru/thank-you/, console_errs=0

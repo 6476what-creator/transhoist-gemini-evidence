@@ -1,23 +1,26 @@
-=== FORM TRIPLE-PROTECTION & E2E MOCK TEST LOG (TC01–TC12) ===
-Timestamp (UTC): 2026-12-30T04:10:43Z
-Targets:         https://export.transhoists.com/contact/ (TC01–TC11), https://export.transhoists.com/ar/contact/ (TC12)
+=== FORM TRIPLE-PROTECTION & E2E MOCK TEST LOG (TC01–TC15) ===
+Timestamp (UTC): 2026-12-30T04:29:51Z
+Targets:         https://export.transhoists.com/contact/, https://export.transhoists.com/ar/contact/, https://export.transhoists.com/fr/contact/, https://export.transhoists.com/ru/contact/
 Mock Method:     Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.
-Result:          12/12 PASS
+Result:          15/15 PASS
 
-ID    | TEST                                                 | PASS | SCREENSHOT
-------------------------------------------------------------------------------------------------------
-TC01  | Honeypot #1 (botcheck)                               | PASS | -
-TC02  | Honeypot #2 (company_website)                        | PASS | -
-TC03  | Time-lock (< 3000ms)                                 | PASS | 06_shots/22_form_timelock_error.jpg
-TC04  | Invalid email/phone                                  | PASS | -
-TC05  | Name min length (<2)                                 | PASS | -
-TC06  | Message max length (>2000)                           | PASS | -
-TC07  | Spam filter (kw + 2 URLs)                            | PASS | 06_shots/23_form_spam_blocked.jpg
-TC08  | Country URL injection                                | PASS | -
-TC09  | Valid submit (mocked Web3Forms)                      | PASS | 06_shots/24_form_mock_thankyou.jpg
-TC10  | Phone/WhatsApp-only valid contact (no email)         | PASS | 06_shots/31_form_tc10_phone_only_ok.jpg
-TC11  | Boundary values (min len=2 for name/equip/country +  | PASS | 06_shots/32_form_tc11_boundary_2000_ok.jpg
-TC12  | Non-English RTL form (/ar/contact/) regional placeho | PASS | 06_shots/33_form_tc12_ar_thankyou.jpg
+ID    | TEST                                                     | PASS | SCREENSHOT
+----------------------------------------------------------------------------------------------------------
+TC01  | Honeypot #1 (botcheck)                                   | PASS | -
+TC02  | Honeypot #2 (company_website)                            | PASS | -
+TC03  | Time-lock (< 3000ms)                                     | PASS | 06_shots/22_form_timelock_error.jpg
+TC04  | Invalid email/phone                                      | PASS | -
+TC05  | Name min length (<2)                                     | PASS | -
+TC06  | Message max length (>2000)                               | PASS | -
+TC07  | Spam filter (kw + 2 URLs)                                | PASS | 06_shots/23_form_spam_blocked.jpg
+TC08  | Country URL injection                                    | PASS | -
+TC09  | Valid submit (mocked Web3Forms)                          | PASS | 06_shots/24_form_mock_thankyou.jpg
+TC10  | Phone/WhatsApp-only valid contact (no email)             | PASS | 06_shots/31_form_tc10_phone_only_ok.jpg
+TC11  | Boundary values (min len=2 for name/equip/country + exac | PASS | 06_shots/32_form_tc11_boundary_2000_ok.jpg
+TC12  | Non-English RTL form (/ar/contact/) regional placeholder | PASS | 06_shots/33_form_tc12_ar_thankyou.jpg
+TC13  | Duplicate-submit prevention (rapid 3x click burst with 4 | PASS | 06_shots/44_form_tc13_dedup_ok.jpg
+TC14  | Localized required/short field validation on /fr/contact | PASS | 06_shots/45_form_tc14_fr_validation.jpg
+TC15  | Non-English valid submission on /ru/contact/ (Cyrillic p | PASS | 06_shots/46_form_tc15_ru_thankyou.jpg
 
 --- DETAILED CASE RECORDS ---
 [TC01] Honeypot #1 (botcheck) => PASS
@@ -80,3 +83,18 @@ TC12  | Non-English RTL form (/ar/contact/) regional placeho | PASS | 06_shots/3
   Expected:   countryPh='السعودية، الإمارات، مصر، العراق', posts=1 (mocked), redirect -> /ar/thank-you/
   Actual:     countryPh='السعودية، الإمارات، مصر، العراق', posts=1, blocked=None, landed=https://export.transhoists.com/ar/thank-you/, console_errs=0
   Screenshot: 06_shots/33_form_tc12_ar_thankyou.jpg
+[TC13] Duplicate-submit prevention (rapid 3x click burst with 450ms delayed mock API) => PASS
+  Input:      valid EN form after 3.3s, 3 rapid clicks on submit button while mock Web3Forms delays 450ms
+  Expected:   submitBtn.disabled=True synchronously, posts=1 only, redirect -> /thank-you/
+  Actual:     disabled_immediately=True, posts=1, landed=https://export.transhoists.com/thank-you/, console_errs=0
+  Screenshot: 06_shots/44_form_tc13_dedup_ok.jpg
+[TC14] Localized required/short field validation on /fr/contact/ (equipment & country) => PASS
+  Input:      url=/fr/contact/, noValidate=true after 3.3s; (a) equipment='A'(1 char), (b) country='S'(1 char)
+  Expected:   posts=0, blocked validation_equipment & validation_country with French error messages
+  Actual:     posts=0, eq=(validation_equipment: 'Veuillez préciser le type de grue ou la capacité (2 à 150 caractères, sans lien).'), country=(validation_country: 'Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien).'), console_errs=0
+  Screenshot: 06_shots/45_form_tc14_fr_validation.jpg
+[TC15] Non-English valid submission on /ru/contact/ (Cyrillic placeholder & /ru/thank-you/ redirect) => PASS
+  Input:      url=/ru/contact/, Russian fields (Алексей Смирнов / +7 701 555 0199 / Мостовой кран 10 т / Казахстан), waited 3.3s
+  Expected:   countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан', posts=1 (mocked), redirect -> /ru/thank-you/
+  Actual:     countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан', posts=1, landed=https://export.transhoists.com/ru/thank-you/, console_errs=0
+  Screenshot: 06_shots/46_form_tc15_ru_thankyou.jpg

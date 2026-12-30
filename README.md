@@ -70,8 +70,8 @@
 | 38 | `13_SCAN_LOGS.txt` | 27.4 KB | 全量线上扫描原始日志（安全头/301/meta/hreflang/GSC/老站） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.txt) | [live](https://export.transhoists.com/) |
 | 39 | `13_SCAN_LOGS.json` | 5.6 KB | 全量线上扫描结构化 JSON（含 347/347 图片结果） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.json) | [live](https://export.transhoists.com/) |
 | 40 | `14_PATENT_404_LOG.txt` | 12.2 KB | 6 张专利图逐个 curl -I 原文 + 全站 347/347 图片 200 扫描日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/14_PATENT_404_LOG.txt) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
-| 41 | `15_FORM_TEST_LOG.txt` | 3.6 KB | 表单三重防护与端到端 Mock 实测用例表（TC01–TC12，12/12 PASS） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
-| 42 | `15_FORM_TEST_LOG.json` | 4.8 KB | 表单三重防护与端到端 Mock 实测原始 JSON（TC01–TC12） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
+| 41 | `15_FORM_TEST_LOG.txt` | 6.8 KB | 表单三重防护与端到端 Mock 实测用例表（TC01–TC15，15/15 PASS） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
+| 42 | `15_FORM_TEST_LOG.json` | 6.4 KB | 表单三重防护与端到端 Mock 实测原始 JSON（TC01–TC15） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
 | 43 | `06_shots/21_patent_img_404_browser.jpg` | 35.8 KB | 浏览器访问专利图返回 HTTP 404 截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/21_patent_img_404_browser.jpg) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
 | 44 | `06_shots/22_form_timelock_error.jpg` | 126.4 KB | 表单 <3s 时间锁拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/22_form_timelock_error.jpg) | [live](https://export.transhoists.com/contact/) |
 | 45 | `06_shots/23_form_spam_blocked.jpg` | 132.4 KB | 表单垃圾词 + 双链接拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/23_form_spam_blocked.jpg) | [live](https://export.transhoists.com/contact/) |
@@ -114,7 +114,17 @@
 
 ## P0_FINAL Endgame Verification (Snapshot `b39878bc` — 10/10 PASS)
 - **Hotfix caught & closed before freeze**: Qualified 6 EN category Form E mentions explicitly to ASEAN / standard CO (and tightened 1 lift-platforms FAQ `"Factory test report"` → `"Pre-shipment check record"`), redeployed `b39878bc`, pushed IndexNow (`220` URLs `HTTP 200`).
-- **`18_P0_FINAL_SCAN.{txt,json}`**: **10/10 PASS** across 5-locale forbidden terms (`0/0` incl. `form_e_misuse=0/0`), residual rates (`0.00%` forbidden/placeholder), 4 local validators (`EXIT=0`), `421/421` live unique site images (`HTTP 200`), `6/6` archived patent images (`404`), `6/6` sitemaps (`220/1,320`), `6/6` security headers + `3/3` WAF `403`, `6/6` localized true `HTTP 404`, Lighthouse Mobile (`97–99 / 100 / 100 / 100 / CLS 0`), Form `TC01–TC12` (`12/12 PASS`), and `10/10` final screenshots (`0` console errors, `0px` overflow).
+- **`18_P0_FINAL_SCAN.{txt,json}`**: **11/11 PASS** across 5-locale forbidden terms (`0/0` incl. `form_e_misuse=0/0`), DDP/duty-paid audit (`0/0`), residual rates (`0.00%` forbidden/placeholder), 4 local validators (`EXIT=0`), `421/421` live unique site images (`HTTP 200`), `6/6` archived patent images (`404`), `6/6` sitemaps (`220/1,320`), `6/6` security headers + `3/3` WAF `403`, `6/6` localized true `HTTP 404`, Lighthouse Mobile (`97–99 / 100 / 100 / 100 / CLS 0`), Form `TC01–TC15` (`15/15 PASS`), and `10/10` final screenshots (`0` console errors, `0px` overflow).
+
+| 71 | `19_DDP_SCAN.txt` | 4.5 KB | 五语种 DDP / 包税 / 关税已付全站扫描原文（0/0 命中）+ `audit-site.mjs` DDP 防回归守卫实测 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/19_DDP_SCAN.txt) | [live](https://export.transhoists.com/) |
+| 72 | `19_DDP_SCAN.json` | 3.6 KB | 五语种 DDP 扫描结构化 JSON（150 src + 225 dist HTML） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/19_DDP_SCAN.json) | [live](https://export.transhoists.com/) |
+| 73 | `06_shots/44_form_tc13_dedup_ok.jpg` | 72.8 KB | 表单 TC13 快速连点防重复提交（仅 1 次 POST 跳 `/thank-you/`） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/44_form_tc13_dedup_ok.jpg) | [live](https://export.transhoists.com/contact/) |
+| 74 | `06_shots/45_form_tc14_fr_validation.jpg` | 112.4 KB | 表单 TC14 `/fr/contact/` 必填/过短拦截与法语本地化错误提示 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/45_form_tc14_fr_validation.jpg) | [live](https://export.transhoists.com/fr/contact/) |
+| 75 | `06_shots/46_form_tc15_ru_thankyou.jpg` | 74.0 KB | 表单 TC15 `/ru/contact/` 区域占位符核验 + 合法提交跳 `/ru/thank-you/` | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/46_form_tc15_ru_thankyou.jpg) | [live](https://export.transhoists.com/ru/contact/) |
+
+## DDP Audit + Form TC13–TC15 Addendum (Baseline `b39878bc` — No Site Copy Changes, No Redeploy)
+- **DDP Audit (`19_DDP_SCAN.{txt,json}`)**: `0/0` hits across `150` src files + `225` public 5-locale dist HTML pages (FAQ, categories, products, deliveries, about, contact, form, JSON-LD & meta); added permanent `DDP_BAN_RE` guard to `scripts/audit-site.mjs` Section 7 (`EXIT=0`).
+- **Form TC13–TC15 (`15_FORM_TEST_LOG.{txt,json}` → `15/15 PASS`)**: TC13 rapid 3-click dedup (`1` POST only), TC14 `/fr/contact/` French localized validation (`0` POSTs), TC15 `/ru/contact/` Cyrillic placeholder + `/ru/thank-you/` redirect (`1` mocked POST, `0` real emails).
 
 ## Key Visual Evidence Previews
 
@@ -175,3 +185,8 @@
 ![Final EN LD Trust Card](06_shots/41_final_en_ld_trustcard_1280.jpg)
 ![Final EN Deliveries Pinned](06_shots/42_final_en_deliveries_pinned_1280.jpg)
 ![Final EN About 6 Certs](06_shots/43_final_en_about_6certs_1280.jpg)
+
+### Form TC13–TC15 (Dedup, FR Localized Validation & RU Thank-You)
+![TC13 Dedup](06_shots/44_form_tc13_dedup_ok.jpg)
+![TC14 FR Validation](06_shots/45_form_tc14_fr_validation.jpg)
+![TC15 RU Thank You](06_shots/46_form_tc15_ru_thankyou.jpg)

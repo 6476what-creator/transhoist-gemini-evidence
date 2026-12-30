@@ -1,0 +1,101 @@
+=========================================================================================
+TRANSHOIST EXPORT — FIVE-LOCALE DDP / DUTY-PAID PROMISE AUDIT (19_DDP_SCAN)
+=========================================================================================
+Timestamp (UTC):   2026-12-30T04:29:22Z
+Production Origin: https://export.transhoists.com
+Snapshot Baseline: https://b39878bc.transhoist-export.pages.dev
+Status:            PASS (0/0 HITS)
+Redeploy Needed:   NO (0 site copy/code hits; permanent DDP_BAN_RE added to scripts/audit-site.mjs Section 7)
+
+Policy: No DDP / Delivered Duty Paid / duty-paid / all-inclusive customs promises.
+Site Incoterms Position: FOB / CFR / CIF agreed per contract; destination import customs & tariff confirmation handled by buyer / licensed customs broker.
+
+Scope: 150 src files (src/**/*.{ts,js,mjs,astro,json,md}) + 225 public 5-locale dist HTML pages (visible text + JSON-LD + meta tags).
+
+=== FIVE-LOCALE DDP RULE-BY-RULE COUNT TABLE (SRC / DIST) ===
+RULE                       | en(s/d)   | fr(s/d)   | es(s/d)   | ar(s/d)   | ru(s/d)  
+-------------------------------------------------------------------------------------
+ddp_abbr                   | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+delivered_duty_paid        | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+duty_paid                  | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+tax_customs_included_en    | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+ddp_zh                     | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+ddp_fr                     | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+ddp_es                     | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+ddp_ar                     | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+ddp_ru                     | 0/0       | 0/0       | 0/0       | 0/0       | 0/0      
+
+Total all-src hits:  0
+Total 5-locale dist: 0
+Hit list:            (none — 0 matches across all 5 locales & all src files)
+
+=== PERMANENT ANTI-REGRESSION GUARD VERIFICATION (scripts/audit-site.mjs Section 7) ===
+CMD: PUBLIC_ALLOW_INDEXING=true npm run audit (EXIT=0)
+> transhoist-export-site@1.0.0 audit
+> node scripts/audit-site.mjs
+
+=== 1. FORBIDDEN STRING AUDIT ===
+  "1352371": 0 match(es)
+  "1993973": 0 match(es)
+  "sales01": 0 match(es)
+  "199 3973": 0 match(es)
+  "135 2371": 0 match(es)
+  "ICP：": 0 match(es)
+  "ICP:": 0 match(es)
+  "备案号": 0 match(es)
+  "Certificare": 0 match(es)
+  "WhyTransHoist": 0 match(es)
+  "50+ Employees": 0 match(es)
+  "Open-Scope": 0 match(es)
+  "Bulit": 0 match(es)
+  "data-country="Export Dispatch"": 0 match(es)
+  ""country": "Export Dispatch"": 0 match(es)
+
+=== 2. MULTILINGUAL, CONTACT, NOINDEX & RTL CHECK ===
+  Total dist/ files: 930 (CF Pages limit: 20,000)
+  HTML pages (total / marketing): 277 / 270
+  Pages with sales02@transhoists.com: 270/270
+  Pages with 8615103707475: 270/270
+  Pages with noindex, nofollow: 50/270
+  Preview-only zh-cn pages: 45 (missing hardcoded noindex: 0)
+  RTL pages missing dir="rtl": 0
+  dist/admin/index.html present & hardcoded noindex, nofollow: YES
+  dist/robots.txt: "User-agent: *\nAllow: /\nSitemap: https://export.transhoists.com/sitemap-index.xml"
+
+=== 3. INTERNAL LINK & ASSET CHECK ===
+  Checked 277 pages -> Broken internal links/assets: 0
+
+=== 4. DIST SIZE BREAKDOWN ===
+  dist/ total:      92.45 MB
+  dist/_astro/:     0.22 MB
+  dist/images/:     20.61 MB
+  dist/downloads/:  16.44 MB
+  dist/**/*.html:   54.63 MB (277 pages)
+
+=== 5. GLOBAL TONNAGE CAP CHECK ===
+  Checked 32 open-scope targets -> Hardcoded global range hits: 0
+
+=== 6. BRAND VI & CMS ASSETS CHECK ===
+  dist/images/brand/logo-horizontal.webp: OK
+  dist/images/brand/logo-horizontal.png: OK
+  dist/images/brand/logo-mark.webp: OK
+  dist/images/brand/logo-mark.png: OK
+  dist/images/brand/logo-full.webp: OK
+  dist/images/brand/logo-full.png: OK
+  dist/favicon.ico: OK
+  dist/favicon-32x32.png: OK
+  dist/apple-touch-icon.png: OK
+  dist/admin/config.yml: OK
+  dist/index.html uses official horizontal logo lockup: OK
+
+=== 7. LOAD-TEST, FAT, PATENT, DDP & TRUTHFULNESS GUARD ===
+  Checked 270 dist HTML pages -> Load-test/FAT promise hits: 0
+  Checked 270 dist HTML pages -> Truthfulness/patent/old-address hits: 0
+  Checked 270 dist HTML pages -> DDP/duty-paid promise hits: 0
+
+=== 8. DUAL-REGION BANNER & 9-CERT GUARD ===
+  Dual-region category banners verified: 40/40 (fails: 0)
+  "9 certs/scans" hits across public 5 locales: 0
+  Patent image refs across public dist HTML: 0
+
+ALL AUDITS PASSED (0 errors).
