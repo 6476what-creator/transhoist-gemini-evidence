@@ -1,0 +1,216 @@
+{
+  "scope": {
+    "en": {
+      "src_files": 4,
+      "dist_html_pages": 45
+    },
+    "fr": {
+      "src_files": 4,
+      "dist_html_pages": 45
+    },
+    "es": {
+      "src_files": 4,
+      "dist_html_pages": 45
+    },
+    "ar": {
+      "src_files": 4,
+      "dist_html_pages": 45
+    },
+    "ru": {
+      "src_files": 4,
+      "dist_html_pages": 45
+    }
+  },
+  "counts": {
+    "en": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 2,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 47,
+        "partner_mfg_base_kept": 10,
+        "asean_export_badge_removed": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 10,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 196,
+        "partner_mfg_base_kept": 63,
+        "asean_export_badge_removed": 0
+      }
+    },
+    "fr": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 61,
+        "partner_mfg_base_kept": 11,
+        "asean_export_badge_removed": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 141,
+        "partner_mfg_base_kept": 61,
+        "asean_export_badge_removed": 0
+      }
+    },
+    "es": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 60,
+        "partner_mfg_base_kept": 17,
+        "asean_export_badge_removed": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 140,
+        "partner_mfg_base_kept": 66,
+        "asean_export_badge_removed": 0
+      }
+    },
+    "ar": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 48,
+        "partner_mfg_base_kept": 16,
+        "asean_export_badge_removed": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 124,
+        "partner_mfg_base_kept": 59,
+        "asean_export_badge_removed": 0
+      }
+    },
+    "ru": {
+      "src": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 74,
+        "partner_mfg_base_kept": 2,
+        "asean_export_badge_removed": 0
+      },
+      "dist": {
+        "patent_en_cnipa": 0,
+        "patent_fr_brevet": 0,
+        "patent_es_patente": 0,
+        "patent_ar": 0,
+        "patent_ru": 0,
+        "license_claim": 0,
+        "load_125_110": 0,
+        "fat_term": 0,
+        "load_report_promise": 0,
+        "factory_self_claim": 0,
+        "trading_self_claim": 0,
+        "registered_factory_label": 0,
+        "old_legacy_tokens": 0,
+        "form_e_total_qualified": 155,
+        "partner_mfg_base_kept": 48,
+        "asean_export_badge_removed": 0
+      }
+    }
+  }
+}

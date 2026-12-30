@@ -1,0 +1,208 @@
+=== DUAL-REGION ASEAN (Form E) vs SOUTHERN AFRICA (STANDARD CO ONLY) VERBATIM COPY ===
+
+--- [en] dualRegionBanner (src/data/categories-seo/en.json) ---
+{}
+
+--- [fr] dualRegionBanner (src/data/categories-seo/fr.json) ---
+{}
+
+--- [es] dualRegionBanner (src/data/categories-seo/es.json) ---
+{}
+
+--- [ar] dualRegionBanner (src/data/categories-seo/ar.json) ---
+{}
+
+--- [ru] dualRegionBanner (src/data/categories-seo/ru.json) ---
+{}
+
+=== FORM PLACEHOLDERS & ERROR MESSAGES (ALL 5 PUBLIC LOCALES) ===
+--- [en] src/i18n/locales/en.json -> form ---
+{
+  "heading": "Request a Private Export Quote",
+  "subheading": "Direct to Lucas (sales02@transhoists.com) — private B2B inquiry, never posted publicly.",
+  "name": "Name",
+  "namePh": "Your full name",
+  "contact": "WhatsApp or Email",
+  "contactPh": "+XX XXX or name@company.com",
+  "equipment": "Crane Type / Capacity",
+  "equipmentPh": "e.g., 10T Single Girder Overhead Crane",
+  "country": "Country",
+  "countryPh": "Indonesia, Vietnam, Zimbabwe, South Africa",
+  "message": "Message",
+  "messageOpt": "(optional: span, lifting height, voltage)",
+  "messagePh": "Share span, lifting height, local voltage (e.g., 380V/50Hz or 440V/60Hz), or destination port...",
+  "wheelLoadTitle": "Request free preliminary wheel load & layout reference",
+  "wheelLoadSub": "Helpful for civil & steel-structure runway beam planning before placing an order.",
+  "submit": "Send Private Inquiry",
+  "chatWhatsApp": "Chat with Lucas on WhatsApp",
+  "previewNotice": "Preview mode: Web3Forms key (PUBLIC_WEB3FORMS_KEY) is not yet set. Submitting forwards your brief to the confirmation page with a ready-to-send WhatsApp/email handoff to sales02@transhoists.com.",
+  "consentPrefix": "By submitting, you agree to our",
+  "consentAnd": "and",
+  "consentSuffix": "Your inquiry is kept strictly confidential.",
+  "errorFallback": "Unable to submit right now. Please WhatsApp Lucas at +86 151 0370 7475 or email sales02@transhoists.com.",
+  "errTooFast": "Please wait a moment (at least 3 seconds) before submitting your inquiry.",
+  "errName": "Please enter your name (2–100 characters, no links).",
+  "errContact": "Please enter a valid email address or international WhatsApp/phone number.",
+  "errEquipment": "Please specify the crane type or capacity (2–150 characters, no links).",
+  "errCountry": "Please enter your destination country (2–80 characters, no links).",
+  "errMessageLen": "Message must be 2,000 characters or fewer.",
+  "errSpam": "Your message was flagged by our spam filter. Please remove links or promotional terms, or contact Lucas directly on WhatsApp."
+}
+--- [en] contact.qaItems[0] (Lead Time fixed!) ---
+{
+  "q": "What is the typical production lead time for a custom crane?",
+  "a": "Standard electric hoists and DRS wheel blocks typically ship in 7–15 days; single-girder overhead cranes in 20–30 days; and custom double-girder or gantry cranes in 30–45 days depending on capacity, electrical specs, and the partner manufacturing base schedule. Exact lead times are confirmed in your formal quotation and proforma invoice."
+}
+
+--- [fr] src/i18n/locales/fr.json -> form ---
+{
+  "heading": "Demander un devis export privé",
+  "subheading": "Direct vers Lucas (sales02@transhoists.com) — demande B2B confidentielle, jamais publiée.",
+  "name": "Nom",
+  "namePh": "Votre nom complet",
+  "contact": "WhatsApp ou Email",
+  "contactPh": "+XX XXX ou nom@societe.com",
+  "equipment": "Type de grue / Capacité",
+  "equipmentPh": "ex. Pont roulant monopoutre 10T",
+  "country": "Pays",
+  "countryPh": "Indonésie, Vietnam, Zimbabwe, Afrique du Sud",
+  "message": "Message",
+  "messageOpt": "(optionnel : portée, hauteur, tension)",
+  "messagePh": "Indiquez la portée, la hauteur de levage, la tension locale (ex. 380V/50Hz ou 440V/60Hz) ou le port de destination...",
+  "wheelLoadTitle": "Demander une référence gratuite de charge par roue & implantation",
+  "wheelLoadSub": "Utile pour vérifier les poutres de roulement génie civil ou charpente avant commande.",
+  "submit": "Envoyer la Demande Privée",
+  "chatWhatsApp": "Discuter avec Lucas sur WhatsApp",
+  "previewNotice": "Mode aperçu : la clé Web3Forms (PUBLIC_WEB3FORMS_KEY) n'est pas encore configurée. L'envoi redirige vers la page de confirmation avec un récapitulatif prêt à transférer via WhatsApp ou email à sales02@transhoists.com.",
+  "consentPrefix": "En envoyant, vous acceptez notre",
+  "consentAnd": "et",
+  "consentSuffix": "Votre demande reste strictement confidentielle.",
+  "errorFallback": "Envoi impossible pour le moment. Contactez Lucas au +86 151 0370 7475 ou sales02@transhoists.com.",
+  "errTooFast": "Veuillez patienter un instant (au moins 3 secondes) avant d'envoyer votre demande.",
+  "errName": "Veuillez saisir votre nom (2 à 100 caractères, sans lien).",
+  "errContact": "Veuillez saisir une adresse e-mail valide ou un numéro WhatsApp/téléphone international.",
+  "errEquipment": "Veuillez préciser le type de grue ou la capacité (2 à 150 caractères, sans lien).",
+  "errCountry": "Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien).",
+  "errMessageLen": "Le message ne doit pas dépasser 2 000 caractères.",
+  "errSpam": "Votre message a été bloqué par notre filtre anti-spam. Veuillez retirer les liens ou contacter Lucas sur WhatsApp."
+}
+--- [fr] contact.qaItems[0] (Lead Time fixed!) ---
+{
+  "q": "Comment est confirmé le délai de production d'un équipement sur mesure ?",
+  "a": "Le délai dépend du modèle, du tonnage, de la portée, de la tension locale et des options d'équipement ; il est précisé dans notre devis formel et notre facture proforma après validation technique. La production est lancée à la base partenaire dès réception de l'acompte de 30% T/T."
+}
+
+--- [es] src/i18n/locales/es.json -> form ---
+{
+  "heading": "Solicitar Cotización Privada de Exportación",
+  "subheading": "Directo a Lucas (sales02@transhoists.com) — consulta B2B confidencial, nunca publicada.",
+  "name": "Nombre",
+  "namePh": "Su nombre completo",
+  "contact": "WhatsApp o Correo",
+  "contactPh": "+XX XXX o nombre@empresa.com",
+  "equipment": "Tipo de grúa / Capacidad",
+  "equipmentPh": "ej. Puente grúa monorraíl 10T",
+  "country": "País",
+  "countryPh": "Indonesia, Vietnam, Zimbabue, Sudáfrica",
+  "message": "Mensaje",
+  "messageOpt": "(opcional: luz, altura, voltaje)",
+  "messagePh": "Indique luz, altura de elevación, voltaje local (ej. 380V/50Hz o 440V/60Hz) o puerto de destino...",
+  "wheelLoadTitle": "Solicitar referencia preliminar gratuita de carga por rueda y plano",
+  "wheelLoadSub": "Útil para planificar vigas carrileras y obra civil antes de ordenar.",
+  "submit": "Enviar Consulta Privada",
+  "chatWhatsApp": "Chatear con Lucas por WhatsApp",
+  "previewNotice": "Modo vista previa: aún no se ha configurado PUBLIC_WEB3FORMS_KEY. Al enviar pasará a la página de confirmación con enlace listo para enviar a Lucas por WhatsApp o correo a sales02@transhoists.com.",
+  "consentPrefix": "Al enviar, acepta nuestra",
+  "consentAnd": "y",
+  "consentSuffix": "Su consulta se mantiene estrictamente confidencial.",
+  "errorFallback": "No fue posible enviar ahora. Escriba a Lucas por WhatsApp al +86 151 0370 7475 o a sales02@transhoists.com.",
+  "errTooFast": "Espere un momento (al menos 3 segundos) antes de enviar su consulta.",
+  "errName": "Ingrese su nombre (2 a 100 caracteres, sin enlaces).",
+  "errContact": "Ingrese un correo electrónico válido o un número de WhatsApp/teléfono internacional.",
+  "errEquipment": "Especifique el tipo de grúa o capacidad (2 a 150 caracteres, sin enlaces).",
+  "errCountry": "Ingrese su país de destino (2 a 80 caracteres, sin enlaces).",
+  "errMessageLen": "El mensaje no debe superar los 2.000 caracteres.",
+  "errSpam": "Su mensaje fue bloqueado por nuestro filtro antispam. Elimine enlaces o escriba a Lucas por WhatsApp."
+}
+--- [es] contact.qaItems[0] (Lead Time fixed!) ---
+{
+  "q": "¿Cuál es el plazo de producción habitual para una grúa a medida?",
+  "a": "Los plazos estimados dependen de la configuración y programación de la base de fabricación asociada: polipastos estándar y bloques DRS suelen despacharse en 7–15 días; puentes grúa monorraíl en 20–30 días; y grúas birraíl o pórtico a medida en 30–45 días según capacidad y especificaciones eléctricas."
+}
+
+--- [ar] src/i18n/locales/ar.json -> form ---
+{
+  "heading": "اطلب تسعيرة تصدير خاصة",
+  "subheading": "مباشرة إلى لوكاس (sales02@transhoists.com) — استفسار B2B خاص لا يُنشر علناً.",
+  "name": "الاسم",
+  "namePh": "اسمك الكامل",
+  "contact": "واتساب أو البريد الإلكتروني",
+  "contactPh": "+XX XXX أو name@company.com",
+  "equipment": "نوع الرافعة / الحمولة",
+  "equipmentPh": "مثال: رافعة جسرية 10 طن بعارضة واحدة",
+  "country": "الدولة",
+  "countryPh": "إندونيسيا، فيتنام، زيمبابوي، جنوب أفريقيا",
+  "message": "الرسالة",
+  "messageOpt": "(اختياري: البحر، ارتفاع الرفع، الجهد)",
+  "messagePh": "اذكر البحر وارتفاع الرفع والجهد المحلي (مثلاً 380V/50Hz أو 440V/60Hz) أو الميناء المستهدف...",
+  "wheelLoadTitle": "طلب مرجع مبدئي مجاني لحمل العجلة والمخطط",
+  "wheelLoadSub": "مفيد لتخطيط كمرات المسار المدنية والفولاذية قبل إصدار الطلب.",
+  "submit": "إرسال الاستفسار الخاص",
+  "chatWhatsApp": "دردشة واتساب مع لوكاس",
+  "previewNotice": "وضع المعاينة: لم يتم ضبط مفتاح Web3Forms (PUBLIC_WEB3FORMS_KEY) بعد. عند الإرسال يُحوّل ملخص طلبك إلى صفحة التأكيد مع رابط جاهز لإرساله إلى sales02@transhoists.com أو واتساب.",
+  "consentPrefix": "بإرسال النموذج فإنك توافق على",
+  "consentAnd": "و",
+  "consentSuffix": "تُحفظ بيانات استفسارك بسرية تامة.",
+  "errorFallback": "تعذر الإرسال حالياً. يرجى مراسلة لوكاس عبر واتساب +86 151 0370 7475 أو البريد sales02@transhoists.com.",
+  "errTooFast": "يرجى الانتظار لحظة (3 ثوانٍ على الأقل) قبل إرسال استفسارك.",
+  "errName": "يرجى إدخال اسمك (2–100 حرف بدون روابط).",
+  "errContact": "يرجى إدخال بريد إلكتروني صحيح أو رقم واتساب/هاتف دولي.",
+  "errEquipment": "يرجى تحديد نوع الرافعة أو الحمولة (2–150 حرفاً بدون روابط).",
+  "errCountry": "يرجى إدخال بلد الوجهة (2–80 حرفاً بدون روابط).",
+  "errMessageLen": "يجب ألا تتجاوز الرسالة 2,000 حرف.",
+  "errSpam": "تم حجب رسالتك بواسطة مرشح الرسائل المزعجة. يرجى إزالة الروابط أو مراسلة لوكاس عبر واتساب."
+}
+--- [ar] contact.qaItems[0] (Lead Time fixed!) ---
+{
+  "q": "ما مدة التصنيع المعتادة للرافعة المخصصة؟",
+  "a": "تعتمد مدة التصنيع على نوع المعدة والحمولة والبحر وتوافر المكوّنات، ويُؤكد الجدول الزمني النهائي في الفاتورة المبدئية والعقد. بعد الفحص قبل الشحن في قاعدة التصنيع الشريكة، نشارك صور اللحام والطلاء والفحص الكهربائي بدون حمل قبل سداد الرصيد (اختبار الحمل خدمة اختيارية؛ ويُتفق على تنفيذه ونطاقه والوثائق المرتبطة به بموجب العقد)، ونرحب بفحص الطرف الثالث (مثل SGS/BV)."
+}
+
+--- [ru] src/i18n/locales/ru.json -> form ---
+{
+  "heading": "Запросить конфиденциальное экспортное предложение",
+  "subheading": "Напрямую Лукасу (sales02@transhoists.com) — конфиденциальный B2B-запрос, не публикуется в открытом доступе.",
+  "name": "Имя",
+  "namePh": "Ваше полное имя",
+  "contact": "WhatsApp или Email",
+  "contactPh": "+XX XXX или name@company.com",
+  "equipment": "Тип крана / Грузоподъёмность",
+  "equipmentPh": "напр., однобалочный мостовой кран 10 т",
+  "country": "Страна",
+  "countryPh": "Индонезия, Вьетнам, Зимбабве, ЮАР",
+  "message": "Сообщение",
+  "messageOpt": "(необязательно: пролёт, высота подъёма, напряжение)",
+  "messagePh": "Укажите пролёт, высоту подъёма, напряжение (напр., 380В/50Гц или 440В/60Гц) или порт назначения...",
+  "wheelLoadTitle": "Запросить бесплатную предварительную нагрузку на колёса и схему компоновки",
+  "wheelLoadSub": "Помогает заранее спланировать строительную часть и подкрановые балки до размещения заказа.",
+  "submit": "Отправить конфиденциальный запрос",
+  "chatWhatsApp": "Написать Лукасу в WhatsApp",
+  "previewNotice": "Режим предпросмотра: ключ Web3Forms (PUBLIC_WEB3FORMS_KEY) ещё не задан. После отправки откроется страница подтверждения с готовой передачей заявки Лукасу через WhatsApp или email (sales02@transhoists.com).",
+  "consentPrefix": "Отправляя форму, вы соглашаетесь с",
+  "consentAnd": "и",
+  "consentSuffix": "Ваш запрос строго конфиденциален.",
+  "errorFallback": "Не удалось отправить форму. Напишите Лукасу в WhatsApp +86 151 0370 7475 или на sales02@transhoists.com.",
+  "errTooFast": "Подождите немного (не менее 3 секунд) перед отправкой запроса.",
+  "errName": "Введите ваше имя (2–100 символов, без ссылок).",
+  "errContact": "Укажите корректный email или международный номер WhatsApp/телефона.",
+  "errEquipment": "Укажите тип крана или грузоподъёмность (2–150 символов, без ссылок).",
+  "errCountry": "Укажите страну назначения (2–80 символов, без ссылок).",
+  "errMessageLen": "Сообщение не должно превышать 2 000 символов.",
+  "errSpam": "Сообщение отклонено антиспам-фильтром. Удалите ссылки или напишите Лукасу в WhatsApp."
+}
+--- [ru] contact.qaItems[0] (Lead Time fixed!) ---
+{
+  "q": "От чего зависит срок изготовления крана на заказ?",
+  "a": "Точный срок изготовления зависит от грузоподъёмности, пролёта, комплектации и текущей загрузки партнёрской производственной базы и подтверждается в коммерческом предложении после согласования ТЗ. Стандартные условия экспорта: 30% предоплата T/T для запуска производства и 70% перед отгрузкой после предгрузочной проверки. Испытания под нагрузкой — опциональная услуга; их проведение, объём и документация согласовываются по контракту."
+}
+

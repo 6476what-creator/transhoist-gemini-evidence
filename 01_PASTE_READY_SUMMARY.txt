@@ -1,0 +1,64 @@
+=== TRANSHOIST EXPORT (https://export.transhoists.com) — GEMINI P0 VERBATIM EVIDENCE SUMMARY ===
+Snapshot URL: https://328ada72.transhoist-export.pages.dev
+Production URL: https://export.transhoists.com
+Old Apex Site (UNTOUCHED): https://transhoists.com/ (HTTP 200, nginx, Title: Xinxiang Transhoist Machinery Co.,Ltd)
+Date: 2026-12-30
+
+[ITEM-BY-ITEM VERIFICATION RUBRIC]
+1. Five-Locale Launch & Isolation (en/fr/es/ar/ru public; zh-cn preview noindex; id/vi/th 301)
+   - Status: PASS
+   - Live Check: 220 indexable URLs (44 per locale); zh-cn returns X-Robots-Tag: noindex, nofollow & hidden from production switcher; /id/ -> 301 /; /vi/ -> 301 /; /th/ -> 301 /.
+   - Evidence: 08_SITEMAPS_AND_ROBOTS.txt, 07_AUDIT_AND_VALIDATORS_OUTPUT.txt, 06_shots/01..05_*.jpg
+   - Live URLs: https://export.transhoists.com/, /fr/, /es/, /ar/, /ru/, /zh-cn/
+
+2. Truthfulness, Zero Patents, Zero 125%/110%/FAT, Balanced Positioning
+   - Status: PASS (0/0 across ALL 5 public locales src & dist)
+   - Summary: patents/CNIPA/license=0, 125%/110%/FAT/load-test report=0, factory-direct/our factory/we manufacture=0, trading company/middleman=0, Registered/Factory=0. Patent relationship details intentionally NOT written anywhere on site.
+   - Evidence: 02_FIVE_LOCALE_SCAN_COUNTS.txt, 02_FIVE_LOCALE_SCAN_COUNTS.json, 07_AUDIT_AND_VALIDATORS_OUTPUT.txt
+   - Live URL: https://export.transhoists.com/about/#certificates
+
+3. Form E / Standard CO Strict Regional Separation + Zimbabwe 6 Items
+   - Status: PASS
+   - Summary: Hardcoded ASEAN Export badge removed from ALL 5 locales product trust cards (now neutral CO Standard / Origin Docs). Dual-region module on categories explicitly marks Southern Africa as Standard CO Only — No Form E. All remaining Form E mentions are strictly ASEAN-scoped.
+   - Evidence: 05_DUAL_REGION_FORM_E_AND_PLACEHOLDERS.txt, 06_shots/07_en_gantry_dual_region.jpg, 06_shots/08_ar_ld_trustcard_h1.jpg, 06_shots/09_en_deliveries_pinned.jpg
+   - Live URLs: https://export.transhoists.com/products/gantry-cranes/, https://export.transhoists.com/deliveries/
+
+4. JSON-LD Verbatim Originals (Organization Dual-Address, Product, FAQPage, BreadcrumbList, CollectionPage, WebSite)
+   - Status: PASS (ALL json.loads() valid, dual addresses Export Office + Partner Manufacturing Base, zero patent/FAT/factory-direct claims)
+   - Evidence: 03_JSON_LD_ORIGINALS.txt
+
+5. Flow / RMG Image Fidelity Audit
+   - Status: PASS (6 Flow covers + RMG #2–#5 restored to faithful real originals; only crop/resize/compress)
+   - Evidence: 04_FLOW_RMG_IMAGE_AUDIT.md, 04_rmg_comparison_compressed.jpg
+
+6. Arabic RTL Layout, BiDi Hotfixes & 360px Form Breathing Room
+   - Status: PASS (overflow=0 across 1280x800 & 360x800; honeypot left:-9999px fixed to clip:rect; footer legal name & 6 product H1 model tokens wrapped with Unicode LRI/PDI; sticky first col rightDiff=1px verified)
+   - Minor non-blocking note: en contact 360px Crane Type placeholder truncates 2 chars ("Crar"); desktop 1280px ar footer back-to-top button slightly overlaps bottom-left link at scroll bottom.
+   - Evidence: 06_shots/06_ar_contact_mobile_360.jpg, 06_shots/08_ar_ld_trustcard_h1.jpg, 06_shots/11_ar_footer_bidi.jpg, 06_shots/12_en_contact_mobile_360.jpg
+
+7. Split Per-Locale Sitemaps, Robots, GSC Verification Meta & IndexNow
+   - Status: PASS
+   - 6 Sitemaps ALL HTTP 200 application/xml: sitemap-index.xml (5 children), sitemap-en/fr/es/ar/ru.xml (44 <loc> & 264 xhtml:link each = 220 / 1,320 total, zh-cn=0).
+   - GSC meta verified live across all 5 locale homes: <meta name="google-site-verification" content="R1ahcyQQZmO8z2btI6IlB2bT_3qLyzvInbL8V4Xja7A">
+   - IndexNow: 220 updated URLs pushed -> HTTP 200.
+   - Evidence: 08_SITEMAPS_AND_ROBOTS.txt, 07_AUDIT_AND_VALIDATORS_OUTPUT.txt
+
+8. Security Headers, Edge WAF Equivalent Rules, Form Triple-Protection & Email DNS
+   - Status: PASS (site-side) / EXTERNAL ACTION PENDING (Zone WAF & Aliyun DMARC/DKIM)
+   - All 6 security headers live (incl. enforced CSP with GA4 /td & Meta Pixel domains pre-reserved; 0 CSP console errors).
+   - /.env, /.git/config, /wp-login.php, /xmlrpc.php -> 403 Forbidden; POST /contact/ -> 405 Method Not Allowed.
+   - Form triple protection: dual honeypot + 3s timelock + localized field/spam validation -> Playwright 8/8 PASS, 0 fake emails sent.
+   - SPF PASS (v=spf1 include:spf.qiye.aliyun.com -all); DMARC NXDOMAIN & DKIM pending owner action in Aliyun DNS/Mail.
+   - Evidence: 09_SECURITY_WAF_FORM_DNS.txt
+
+9. Data Flywheel Google Sheets & Meta (Facebook) Pixel Pre-wiring
+   - Status: PASS (Sheet created & populated; Pixel pre-wired with NO fake ID)
+   - Google Sheet: https://docs.google.com/spreadsheets/d/<PRIVATE_GOOGLE_SHEET_ID_REDACTED>/edit (redacted for public repo) (5 tabs, 220 URLs pre-filled in Pages, frozen headers, 4 dropdown validations, [示例] sample rows only).
+   - Meta Pixel: PageView / Contact (whatsapp_click + email_click) / Lead (rfq_form_submit + lead_confirmed) pre-wired, silent when PUBLIC_META_PIXEL_ID unset.
+   - Evidence: 10_FLYWHEEL_SHEETS_AND_PIXEL.txt
+
+10. External Owner Actions (NOT counted as completed!)
+   - [ ] GSC: Verify property (meta tag already live) & submit sitemap-index.xml + 5 per-locale sitemaps.
+   - [ ] Aliyun HiChina DNS: Add _dmarc TXT record (p=none observation) & check DKIM in Aliyun Enterprise Mail console.
+   - [ ] Manual Chrome form submit test (1 real submission after >3s) to confirm sales02@transhoists.com receives mail.
+   - [ ] Optional: Fill real PUBLIC_META_PIXEL_ID when running Meta Ads; optionally move DNS to Cloudflare for global Zone WAF.

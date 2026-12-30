@@ -1,0 +1,608 @@
+=== JSON-LD VERBATIM ORIGINALS (EXTRACTED DIRECTLY FROM BUILT dist/ HTML) ===
+
+### SOURCE: EN Home — https://export.transhoists.com/ (dist/index.html) — 2 JSON-LD block(s), ALL json.loads() VALID
+--- Block 1: @type=Organization ---
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+  "url": "https://export.transhoists.com",
+  "logo": "https://export.transhoists.com/images/brand/logo-full.png",
+  "email": "sales02@transhoists.com",
+  "telephone": "+86 151 0370 7475",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "name": "Lucas - Business Development Manager (Export Department / International Sales Division)",
+    "telephone": "+86 151 0370 7475",
+    "email": "sales02@transhoists.com",
+    "areaServed": "Worldwide"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+    "addressLocality": "Xinxiang",
+    "addressRegion": "Henan",
+    "addressCountry": "CN"
+  },
+  "location": [
+    {
+      "@type": "Place",
+      "name": "Export Office",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Partner Manufacturing Base",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 6, Juren Avenue, Nanpu, Changyuan City",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    }
+  ]
+}
+
+--- Block 2: @type=WebSite ---
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+  "url": "https://export.transhoists.com",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+    "url": "https://export.transhoists.com"
+  }
+}
+
+### SOURCE: AR Home — https://export.transhoists.com/ar/ (dist/ar/index.html) — 2 JSON-LD block(s), ALL json.loads() VALID
+--- Block 1: @type=Organization ---
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+  "url": "https://export.transhoists.com",
+  "logo": "https://export.transhoists.com/images/brand/logo-full.png",
+  "email": "sales02@transhoists.com",
+  "telephone": "+86 151 0370 7475",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "name": "Lucas - Business Development Manager (Export Department / International Sales Division)",
+    "telephone": "+86 151 0370 7475",
+    "email": "sales02@transhoists.com",
+    "areaServed": "Worldwide"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+    "addressLocality": "Xinxiang",
+    "addressRegion": "Henan",
+    "addressCountry": "CN"
+  },
+  "location": [
+    {
+      "@type": "Place",
+      "name": "Export Office",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Partner Manufacturing Base",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 6, Juren Avenue, Nanpu, Changyuan City",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    }
+  ]
+}
+
+--- Block 2: @type=WebSite ---
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+  "url": "https://export.transhoists.com",
+  "inLanguage": "ar",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+    "url": "https://export.transhoists.com"
+  }
+}
+
+### SOURCE: EN Gantry Category — https://export.transhoists.com/products/gantry-cranes/ (dist/products/gantry-cranes/index.html) — 4 JSON-LD block(s), ALL json.loads() VALID
+--- Block 1: @type=Organization ---
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+  "url": "https://export.transhoists.com",
+  "logo": "https://export.transhoists.com/images/brand/logo-full.png",
+  "email": "sales02@transhoists.com",
+  "telephone": "+86 151 0370 7475",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "name": "Lucas - Business Development Manager (Export Department / International Sales Division)",
+    "telephone": "+86 151 0370 7475",
+    "email": "sales02@transhoists.com",
+    "areaServed": "Worldwide"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+    "addressLocality": "Xinxiang",
+    "addressRegion": "Henan",
+    "addressCountry": "CN"
+  },
+  "location": [
+    {
+      "@type": "Place",
+      "name": "Export Office",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Partner Manufacturing Base",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 6, Juren Avenue, Nanpu, Changyuan City",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    }
+  ]
+}
+
+--- Block 2: @type=CollectionPage ---
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Industrial Gantry Cranes",
+  "description": "Industrial gantry cranes for SEA yards & ports: single/double girder, RMG & portable models. 50/60Hz, typhoon clamps, Form E & CIF Manila/Cebu/Singapore.",
+  "url": "https://export.transhoists.com/products/gantry-cranes/",
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 7,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "European Standard Single Girder Gantry Crane",
+        "url": "https://export.transhoists.com/products/europe-standard-single-girder-gantry-crane/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Double Girder Gantry Crane (With Cantilever)",
+        "url": "https://export.transhoists.com/products/double-girder-gantry-crane/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Double Girder Gantry Crane (Without Overhang)",
+        "url": "https://export.transhoists.com/products/double-girder-gantry-crane-without-overhang/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "RMG Rail-Mounted Container Gantry Crane",
+        "url": "https://export.transhoists.com/products/rmg-rail-mounted-container-gantry-crane/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Portable Container Gantry Crane",
+        "url": "https://export.transhoists.com/products/portable-container-gantry-crane/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Mobile Portable Gantry Crane (1–5 Ton)",
+        "url": "https://export.transhoists.com/products/mobile-portable-gantry-crane/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Adjustable Height Aluminum Gantry Crane",
+        "url": "https://export.transhoists.com/products/adjustable-height-aluminum-gantry-crane/"
+      }
+    ]
+  }
+}
+
+--- Block 3: @type=BreadcrumbList ---
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://export.transhoists.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Products",
+      "item": "https://export.transhoists.com/products/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Industrial Gantry Cranes",
+      "item": "https://export.transhoists.com/products/gantry-cranes/"
+    }
+  ]
+}
+
+--- Block 4: @type=FAQPage ---
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What typhoon protection comes with outdoor gantry cranes for the Philippines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We equip outdoor gantries with anemometer wind alarms, hydraulic or electric rail clamps, storm anchor pins at parking stops, rain-hooded IP55 motors, and bolted wind-rated splice joints."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I choose with-cantilever or without-cantilever double girder gantry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose cantilever overhangs when trucks load outside the crane rail span. Choose without-overhang designs when yard walls or adjacent buildings sit tightly against the rails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can outdoor gantries run on cable reels instead of conductor bars?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Spring or motor-driven cable reels are ideal for yard tracks crossed by forklifts and trucks, preventing exposed busbar damage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do portable aluminum and steel gantries require concrete rail foundations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both roll on heavy-duty lockable casters over flat industrial concrete slabs, allowing relocation between workshop bays."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Form E and CIF quotes available to Manila, Davao, Surabaya, and Hai Phong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every quotation can be issued FOB China port or CIF to major Southeast Asia ports with Form E CO and SGS/BV/TÜV witness inspection options."
+      }
+    }
+  ]
+}
+
+### SOURCE: EN LD Product — https://export.transhoists.com/products/ld-single-girder-overhead-crane/ (dist/products/ld-single-girder-overhead-crane/index.html) — 4 JSON-LD block(s), ALL json.loads() VALID
+--- Block 1: @type=Organization ---
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+  "url": "https://export.transhoists.com",
+  "logo": "https://export.transhoists.com/images/brand/logo-full.png",
+  "email": "sales02@transhoists.com",
+  "telephone": "+86 151 0370 7475",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "name": "Lucas - Business Development Manager (Export Department / International Sales Division)",
+    "telephone": "+86 151 0370 7475",
+    "email": "sales02@transhoists.com",
+    "areaServed": "Worldwide"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+    "addressLocality": "Xinxiang",
+    "addressRegion": "Henan",
+    "addressCountry": "CN"
+  },
+  "location": [
+    {
+      "@type": "Place",
+      "name": "Export Office",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Partner Manufacturing Base",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 6, Juren Avenue, Nanpu, Changyuan City",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    }
+  ]
+}
+
+--- Block 2: @type=Product ---
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "LD Model Single Girder Overhead Crane (ISO A3–A5)",
+  "description": "Economical GB-standard single girder crane paired with a CD/MD wire rope hoist for general manufacturing and warehousing.",
+  "sku": "ld-single-girder-overhead-crane",
+  "url": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/",
+  "image": [
+    "https://export.transhoists.com/images/products/ld-single-girder-overhead-crane-flow-2.webp",
+    "https://export.transhoists.com/images/products/ld-single-girder-overhead-crane-flow-1.webp",
+    "https://export.transhoists.com/images/products/ld-single-girder-overhead-crane-flow-3.webp"
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "TRANSHOIST"
+  },
+  "category": "Overhead Cranes",
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Rated Capacity",
+      "value": "1–20t (Standard: 1t, 2t, 3t, 5t, 10t, 16t, 20t)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Span",
+      "value": "6 – 30 m"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Lifting Height",
+      "value": "6 – 20 m"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Lifting Speed",
+      "value": "3.5 – 8 m/min"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Cross Travel Speed",
+      "value": "20 m/min"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Long Travel Speed",
+      "value": "20 m/min"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Power Supply",
+      "value": "3AC 220–480V, 50/60Hz"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Crane Rail",
+      "value": "P24 – P43"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Control Mode",
+      "value": "Pendant / Wireless remote"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Duty Class",
+      "value": "ISO A3 – A5"
+    }
+  ]
+}
+
+--- Block 3: @type=BreadcrumbList ---
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://export.transhoists.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Products",
+      "item": "https://export.transhoists.com/products/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Overhead Cranes",
+      "item": "https://export.transhoists.com/products/overhead-cranes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "LD Single Girder Crane",
+      "item": "https://export.transhoists.com/products/ld-single-girder-overhead-crane/"
+    }
+  ]
+}
+
+--- Block 4: @type=FAQPage ---
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What capacity range and duty class are available for LD Single Girder Crane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both light-duty (1–3T) and industrial mainstream (5–20T) LD cranes are standard (ISO A3–A5). Send span and lifting height for exact drawings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can this equipment be configured for 380V/400V 50Hz and Philippines 220V/440V/460V 60Hz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Motors, brakes, and control transformers are wound for your local grid, while VFDs are configured and parameterized specifically for 380V/400V 50Hz or 220V/440V/460V 60Hz prior to shipment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide Certificate of Origin (CO), Form E, IP55 protection, and anti-corrosion coating?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. For eligible ASEAN orders, we supply a Form E Certificate of Origin. For Zimbabwe, South Africa, and other non-ASEAN destinations, we supply a standard export Certificate of Origin (CO) — Form E does not apply outside ASEAN. Confirm import duties with your local customs broker. IP54/IP55 protection, Class F insulation, and epoxy zinc-rich coatings are available across export builds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the equipment packed for sea freight and supported during installation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Long girders use container-friendly bolted splices sized for 40HC/40OT containers. Shipments include English wiring diagrams and remote WhatsApp/video commissioning. Load testing is an optional service; execution, scope, and documentation are agreed by contract."
+      }
+    }
+  ]
+}
+
+### SOURCE: FR Contact FAQ — https://export.transhoists.com/fr/contact/ (dist/fr/contact/index.html) — 2 JSON-LD block(s), ALL json.loads() VALID
+--- Block 1: @type=Organization ---
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Xinxiang TransHoist Machinery Co., Ltd.",
+  "url": "https://export.transhoists.com",
+  "logo": "https://export.transhoists.com/images/brand/logo-full.png",
+  "email": "sales02@transhoists.com",
+  "telephone": "+86 151 0370 7475",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "name": "Lucas - Business Development Manager (Export Department / International Sales Division)",
+    "telephone": "+86 151 0370 7475",
+    "email": "sales02@transhoists.com",
+    "areaServed": "Worldwide"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+    "addressLocality": "Xinxiang",
+    "addressRegion": "Henan",
+    "addressCountry": "CN"
+  },
+  "location": [
+    {
+      "@type": "Place",
+      "name": "Export Office",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Room 1013, Block D, Xinxiang International Trade Center",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    },
+    {
+      "@type": "Place",
+      "name": "Partner Manufacturing Base",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No. 6, Juren Avenue, Nanpu, Changyuan City",
+        "addressLocality": "Xinxiang",
+        "addressRegion": "Henan",
+        "addressCountry": "CN"
+      }
+    }
+  ]
+}
+
+--- Block 2: @type=FAQPage ---
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment est confirmé le délai de production d'un équipement sur mesure ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le délai dépend du modèle, du tonnage, de la portée, de la tension locale et des options d'équipement ; il est précisé dans notre devis formel et notre facture proforma après validation technique. La production est lancée à la base partenaire dès réception de l'acompte de 30% T/T."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelles sont vos conditions de paiement et étapes d'inspection avant expédition ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Conditions export standard : 30% T/T d'acompte pour lancer l'approvisionnement et la fabrication, solde de 70% avant expédition après inspection avant expédition. Nous transmettons les photos de soudage, peinture et contrôle électrique à vide avant le solde. Les essais en charge sont un service optionnel ; leur exécution, leur portée et la documentation associée sont convenues par contrat. Les inspecteurs tiers (ex. SGS/BV) sont les bienvenus à notre base de production partenaire en Chine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pouvez-vous adapter la tension, les phases et la fréquence locales ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Tous les moteurs, transformateurs de commande et variateurs VVVF sont configurés selon votre réseau industriel local en triphasé 220V–480V, 50Hz ou 60Hz (notamment 380V/50Hz, 400V/50Hz, 415V/50Hz, 440V/60Hz et 480V/60Hz)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment expédier les grandes portées pour réduire le fret maritime ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les poutres principales dépassant 11,5 m peuvent être conçues avec des éclisses boulonnées haute résistance usinées avec précision afin que l'ensemble tienne en conteneur 40' HQ ou Open-Top plutôt qu'en conventionnel plus coûteux. Les armoires électriques et palans sont emballés en caisses contreplaqué export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment obtenir une référence préliminaire gratuite de charge par roue et d'implantation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cochez l'option « Demander une référence gratuite de charge par roue & implantation » dans le formulaire et indiquez capacité, portée et hauteur de levage. Notre équipe technique prépare un schéma d'encombrement et une référence préliminaire de charges par roue pour aider votre bureau d'études génie civil ou charpente."
+      }
+    }
+  ]
+}
+

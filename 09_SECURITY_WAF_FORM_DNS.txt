@@ -1,0 +1,146 @@
+=== SECURITY HEADERS, WAF RULES, FORM TRIPLE-PROTECTION & EMAIL DNS ===
+
+--- 1. public/_headers (Enforced on export.transhoists.com) ---
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://api.web3forms.com; upgrade-insecure-requests
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/downloads/*
+  Cache-Control: public, max-age=604800
+
+/*.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://*.githubusercontent.com https://github.com; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com https://unpkg.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://github.com
+
+/thank-you/*
+  X-Robots-Tag: noindex, nofollow
+
+/zh-cn/*
+  X-Robots-Tag: noindex, nofollow
+
+# Anti-cannibalization: keep *.pages.dev preview URLs permanently noindex even after PUBLIC_ALLOW_INDEXING=true on https://export.transhoists.com
+https://*.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+--- 2. Live Security Test Report (403 scanner blocks, 405 POST reject, 0 CSP violations) ---
+{
+  "/.env": {
+    "status": 403,
+    "body": "Forbidden",
+    "hsts": true
+  },
+  "/.git/config": {
+    "status": 403,
+    "body": "Forbidden",
+    "hsts": true
+  },
+  "/wp-login.php": {
+    "status": 403,
+    "body": "Forbidden",
+    "hsts": true
+  },
+  "/xmlrpc.php": {
+    "status": 403,
+    "body": "Forbidden",
+    "hsts": true
+  },
+  "POST_/contact/_7x": [
+    405,
+    405,
+    405,
+    405,
+    405,
+    405,
+    405
+  ]
+}
+
+NOTE ON CLOUDFLARE ZONE WAF vs PAGES FUNCTIONS MIDDLEWARE:
+- Authoritative DNS for transhoists.com is hosted at Aliyun/HiChina (dns21.hichina.com / dns22.hichina.com), NOT a Cloudflare Zone (Cloudflare MCP returned allZones: []).
+- Equivalent 3 edge rules are LIVE inside functions/_middleware.js (per-PoP isolate soft rate limit for Rules 1/3, hard 403 block for Rule 2 scanners).
+- Global cross-PoP enforcement + cf.client.bot requires onboarding the domain DNS to Cloudflare (keep apex A & MX/SPF unproxied).
+
+--- 3. Form Triple-Protection Playwright Test (8/8 PASS, mocked Web3Forms, 0 fake emails) ---
+{
+  "honeypot_botcheck": {
+    "reason": "honeypot",
+    "posts": 0
+  },
+  "honeypot_decoy": {
+    "reason": "honeypot",
+    "posts": 0
+  },
+  "timelock_under_3s": {
+    "reason": "timelock",
+    "error_text": "Please wait a moment (at least 3 seconds) before submitting your inquiry.",
+    "posts": 0
+  },
+  "invalid_contact": {
+    "reason": "validation_contact",
+    "error_text": "Please enter a valid email address or international WhatsApp/phone number.",
+    "posts": 0
+  },
+  "spam_filter": {
+    "reason": "spam_filter",
+    "error_text": "Your message was flagged by our spam filter. Please remove links or promotional terms, or contact Lucas directly on WhatsApp.",
+    "posts": 0
+  },
+  "invalid_country_url": {
+    "reason": "validation_country",
+    "error_text": "Please enter your destination country (2–80 characters, no links).",
+    "posts": 0
+  },
+  "localized_timelock": {
+    "fr": {
+      "reason": "timelock",
+      "timelock_err": "Veuillez patienter un instant (au moins 3 secondes) avant d'envoyer votre demande."
+    },
+    "es": {
+      "reason": "timelock",
+      "timelock_err": "Espere un momento (al menos 3 segundos) antes de enviar su consulta."
+    },
+    "ar": {
+      "reason": "timelock",
+      "timelock_err": "يرجى الانتظار لحظة (3 ثوانٍ على الأقل) قبل إرسال استفسارك."
+    },
+    "ru": {
+      "reason": "timelock",
+      "timelock_err": "Подождите немного (не менее 3 секунд) перед отправкой запроса."
+    }
+  },
+  "valid_mocked_submit": {
+    "posts": 1,
+    "has_access_key_or_preview": true,
+    "landed_url": "http://127.0.0.1:4393/thank-you/",
+    "stripped_company_website": true,
+    "stripped_form_rendered_at": true
+  }
+}
+
+--- 4. Email DNS Status (SPF / DKIM / DMARC) ---
+NS: dns21.hichina.com / dns22.hichina.com (Aliyun HiChina — NO API edit access)
+MX: 5 mx1.qiye.aliyun.com | 10 mx2.qiye.aliyun.com | 15 mx3.qiye.aliyun.com
+SPF (TXT transhoists.com): v=spf1 include:spf.qiye.aliyun.com -all  [PASS]
+DMARC (TXT _dmarc.transhoists.com): NXDOMAIN  [MISSING - Owner action required]
+Recommended DMARC record to add in Aliyun DNS:
+  Host: _dmarc   Type: TXT   Value: v=DMARC1; p=none; rua=mailto:sales02@transhoists.com; fo=1; adkim=r; aspf=r; pct=100
+DKIM (30+ common selectors probed): NXDOMAIN  [Verify in Aliyun Enterprise Mail admin console]
+Subdomain export.transhoists.com: CNAME -> transhoist-export.pages.dev (does not send mail directly; form uses api.web3forms.com)

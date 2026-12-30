@@ -1,0 +1,30 @@
+=== SPLIT PER-LOCALE SITEMAPS & ROBOTS.TXT (FOR GSC SUBMISSION) ===
+
+--- dist/robots.txt (https://export.transhoists.com/robots.txt) ---
+User-agent: *
+Allow: /
+Sitemap: https://export.transhoists.com/sitemap-index.xml
+
+--- dist/sitemap-index.xml (https://export.transhoists.com/sitemap-index.xml) ---
+<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://export.transhoists.com/sitemap-en.xml</loc></sitemap><sitemap><loc>https://export.transhoists.com/sitemap-fr.xml</loc></sitemap><sitemap><loc>https://export.transhoists.com/sitemap-es.xml</loc></sitemap><sitemap><loc>https://export.transhoists.com/sitemap-ar.xml</loc></sitemap><sitemap><loc>https://export.transhoists.com/sitemap-ru.xml</loc></sitemap></sitemapindex>
+
+--- Per-Sitemap Exact Counts ---
+https://export.transhoists.com/sitemap-index.xml    | bytes=494     | <loc>=5   | xhtml:link=0    | zh-cn=0
+https://export.transhoists.com/sitemap-en.xml       | bytes=35881   | <loc>=44  | xhtml:link=264  | zh-cn=0
+https://export.transhoists.com/sitemap-fr.xml       | bytes=36013   | <loc>=44  | xhtml:link=264  | zh-cn=0
+https://export.transhoists.com/sitemap-es.xml       | bytes=36013   | <loc>=44  | xhtml:link=264  | zh-cn=0
+https://export.transhoists.com/sitemap-ar.xml       | bytes=36013   | <loc>=44  | xhtml:link=264  | zh-cn=0
+https://export.transhoists.com/sitemap-ru.xml       | bytes=36013   | <loc>=44  | xhtml:link=264  | zh-cn=0
+https://export.transhoists.com/sitemap.xml          | bytes=178597  | <loc>=220 | xhtml:link=1320 | zh-cn=0
+
+--- Retired Locales 301 Redirects (public/_redirects) ---
+# 301 redirects for retired public locales (id / vi / th) -> equivalent English URLs
+/id / 301
+/id/ / 301
+/id/* /:splat 301
+/vi / 301
+/vi/ / 301
+/vi/* /:splat 301
+/th / 301
+/th/ / 301
+/th/* /:splat 301

@@ -1,0 +1,157 @@
+=== GENERATED: 2026-12-30 10:58:57 +08:00 ===
+=== ENV: PUBLIC_ALLOW_INDEXING=true ===
+
+--- CHECK-I18N ---
+
+> transhoist-export-site@1.0.0 check-i18n
+> node scripts/check-i18n.mjs
+
+[check-i18n] OK: 5/4 active UI locales + 5/4 active static data packs (29 products, 8 catalogs, 5 Q&As) strict PASS; CMS collections: 35 deliveries, 9 certificates (0 pending 3-locale translation).
+
+--- AUDIT-SITE ---
+
+> transhoist-export-site@1.0.0 audit
+> node scripts/audit-site.mjs
+
+=== 1. FORBIDDEN STRING AUDIT ===
+  "1352371": 0 match(es)
+  "1993973": 0 match(es)
+  "sales01": 0 match(es)
+  "199 3973": 0 match(es)
+  "135 2371": 0 match(es)
+  "ICP：": 0 match(es)
+  "ICP:": 0 match(es)
+  "备案号": 0 match(es)
+  "Certificare": 0 match(es)
+  "WhyTransHoist": 0 match(es)
+  "50+ Employees": 0 match(es)
+  "Open-Scope": 0 match(es)
+  "Bulit": 0 match(es)
+  "data-country="Export Dispatch"": 0 match(es)
+  ""country": "Export Dispatch"": 0 match(es)
+
+=== 2. MULTILINGUAL, CONTACT, NOINDEX & RTL CHECK ===
+  Total dist/ files: 931 (CF Pages limit: 20,000)
+  HTML pages (total / marketing): 272 / 270
+  Pages with sales02@transhoists.com: 270/270
+  Pages with 8615103707475: 270/270
+  Pages with noindex, nofollow: 50/270
+  Preview-only zh-cn pages: 45 (missing hardcoded noindex: 0)
+  RTL pages missing dir="rtl": 0
+  dist/admin/index.html present & hardcoded noindex, nofollow: YES
+  dist/robots.txt: "User-agent: *\nAllow: /\nSitemap: https://export.transhoists.com/sitemap-index.xml"
+
+=== 3. INTERNAL LINK & ASSET CHECK ===
+  Checked 272 pages -> Broken internal links/assets: 0
+
+=== 4. DIST SIZE BREAKDOWN ===
+  dist/ total:      98.56 MB
+  dist/_astro/:     0.22 MB
+  dist/images/:     27.75 MB
+  dist/downloads/:  16.44 MB
+  dist/**/*.html:   53.61 MB (272 pages)
+
+=== 5. GLOBAL TONNAGE CAP CHECK ===
+  Checked 32 open-scope targets -> Hardcoded global range hits: 0
+
+=== 6. BRAND VI & CMS ASSETS CHECK ===
+  dist/images/brand/logo-horizontal.webp: OK
+  dist/images/brand/logo-horizontal.png: OK
+  dist/images/brand/logo-mark.webp: OK
+  dist/images/brand/logo-mark.png: OK
+  dist/images/brand/logo-full.webp: OK
+  dist/images/brand/logo-full.png: OK
+  dist/favicon.ico: OK
+  dist/favicon-32x32.png: OK
+  dist/apple-touch-icon.png: OK
+  dist/admin/config.yml: OK
+  dist/index.html uses official horizontal logo lockup: OK
+
+=== 7. LOAD-TEST, FAT, PATENT & TRUTHFULNESS GUARD ===
+  Checked 270 dist HTML pages -> Load-test/FAT promise hits: 0
+  Checked 270 dist HTML pages -> Truthfulness/patent/old-address hits: 0
+
+ALL AUDITS PASSED (0 errors).
+
+--- VALIDATE-SEO ---
+
+> transhoist-export-site@1.0.0 validate-seo
+> node scripts/validate-seo.mjs
+
+=== SEO VALIDATOR SUMMARY ===
+{
+  "totalHtmlScanned": 272,
+  "pagesCheckedForCanonicalHreflang": 220,
+  "sitemapFiles": [
+    {
+      "file": "sitemap-index.xml",
+      "exists": true,
+      "bytes": 494,
+      "locCount": 5,
+      "xhtmlAltCount": 0
+    },
+    {
+      "file": "sitemap-en.xml",
+      "exists": true,
+      "bytes": 35881,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-fr.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-es.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-ar.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap-ru.xml",
+      "exists": true,
+      "bytes": 36013,
+      "locCount": 44,
+      "xhtmlAltCount": 264
+    },
+    {
+      "file": "sitemap.xml",
+      "exists": true,
+      "bytes": 178597,
+      "locCount": 220,
+      "xhtmlAltCount": 1320
+    }
+  ],
+  "counts": {
+    "missingCanonical": 0,
+    "multipleCanonicals": 0,
+    "canonicalMismatch": 0,
+    "missingXDefault": 0,
+    "missingSelfHreflang": 0,
+    "brokenReciprocalHreflang": 0,
+    "duplicateHreflangLang": 0,
+    "hreflangTargetMissing": 0,
+    "brokenInternalLinks": 0,
+    "sitemapIssues": 0
+  }
+}
+ALL CANONICAL / HREFLANG / LINK / SITEMAP CHECKS PASSED (0 errors).
+
+--- AUDIT-EN-CHINGLISH ---
+=== EN CHINGLISH & AMERICAN ENGLISH AUDIT ===
+Rules active: 77
+EN source files scanned: 7
+EN dist HTML pages scanned: 46
+Total hits: 0
+ALL EN SOURCE & DIST CHECKS PASSED (0 Chinglish hits).

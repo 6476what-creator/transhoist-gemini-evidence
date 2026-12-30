@@ -1,0 +1,31 @@
+=== GEMINI P0 DIRECT UPLOAD CHECKLIST (2026-12-30 | Snapshot 328ada72) ===
+All files are < 500 KB each for direct upload to Gemini without giant zip extraction.
+
+01. 01_PASTE_READY_SUMMARY.txt (5.5 KB) | Order: 1 (先粘贴) | 总评/全部评分项逐项对照
+02. 02_FIVE_LOCALE_SCAN_COUNTS.txt (2.7 KB) | Order: 2 | 零专利/零125/FAT/真实性/Form E 五语种逐词计数表
+03. 02_FIVE_LOCALE_SCAN_COUNTS.json (5.8 KB) | Order: 2 | 五语种逐词扫描原始 JSON
+04. 03_JSON_LD_ORIGINALS.txt (21.4 KB) | Order: 3 | Organization双地址/Product/FAQ/Breadcrumb/WebSite 原文
+05. 04_FLOW_RMG_IMAGE_AUDIT.md (5.2 KB) | Order: 4 | Flow 6组封面 + RMG #2–#5 逐图自查表
+06. 04_rmg_comparison_compressed.jpg (392.4 KB) | Order: 4 | RMG 原图 vs 现用图压缩对比拼图
+07. 05_DUAL_REGION_FORM_E_AND_PLACEHOLDERS.txt (16.0 KB) | Order: 5 | 双区域 Form E/CO 原文 + 五语种表单占位符与 qaItems[0]
+08. 07_AUDIT_AND_VALIDATORS_OUTPUT.txt (4.4 KB) | Order: 6 | check-i18n/audit/validate-seo/chinglish 原始日志
+09. 08_SITEMAPS_AND_ROBOTS.txt (1.8 KB) | Order: 7 | 6个分语种 Sitemap + robots.txt + 301 跳转清单
+10. 09_SECURITY_WAF_FORM_DNS.txt (6.0 KB) | Order: 8 | 安全头/WAF等效规则/表单8项实测/SPF-DMARC-DKIM原文
+11. 10_FLYWHEEL_SHEETS_AND_PIXEL.txt (2.1 KB) | Order: 9 | Google Sheets 数据飞轮链接结构 + FB 像素预埋说明
+12. 06_shots/01_en_home_desktop.jpg (133.3 KB) | Order: 10 | EN 首页桌面截图 (1280x800)
+13. 06_shots/02_fr_home_desktop.jpg (133.7 KB) | Order: 10 | FR 首页桌面截图 (1280x800)
+14. 06_shots/03_es_home_desktop.jpg (137.5 KB) | Order: 10 | ES 首页桌面截图 (1280x800)
+15. 06_shots/04_ar_home_desktop.jpg (129.0 KB) | Order: 10 | AR RTL 首页桌面截图 (1280x800)
+16. 06_shots/05_ru_home_desktop.jpg (141.3 KB) | Order: 10 | RU 首页桌面截图 (1280x800)
+17. 06_shots/06_ar_contact_mobile_360.jpg (39.7 KB) | Order: 11 | AR 360px 窄屏表单 RTL+占位符截图
+18. 06_shots/07_en_gantry_dual_region.jpg (142.9 KB) | Order: 11 | 分类页双区域 ASEAN Form E vs Southern Africa CO 截图
+19. 06_shots/08_ar_ld_trustcard_h1.jpg (140.5 KB) | Order: 11 | AR LD 产品页 CO 中性信任卡 + BiDi H1 截图
+20. 06_shots/09_en_deliveries_pinned.jpg (131.4 KB) | Order: 11 | Deliveries 津巴布韦置顶截图
+21. 06_shots/10_en_about_certs.jpg (100.9 KB) | Order: 11 | About 3 ISO + 3 ECM 证书（零专利）截图
+22. 06_shots/11_ar_footer_bidi.jpg (89.6 KB) | Order: 11 | AR 页脚 BiDi 公司全称句点修复截图
+23. 06_shots/12_en_contact_mobile_360.jpg (42.3 KB) | Order: 11 | EN 360px 窄屏表单占位符截图
+
+Paste Mapping:
+- Message 1: Paste 01_PASTE_READY_SUMMARY.txt + attach 02_*, 03_*, 05_*, 07_*, 08_*, 09_*, 10_*
+- Message 2: Attach 04_FLOW_RMG_IMAGE_AUDIT.md + 04_rmg_comparison_compressed.jpg + 06_shots/01..06_*.jpg
+- Message 3: Attach 06_shots/07..12_*.jpg

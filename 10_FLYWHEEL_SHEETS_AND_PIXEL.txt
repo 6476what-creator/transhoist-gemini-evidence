@@ -1,0 +1,25 @@
+=== DATA FLYWHEEL GOOGLE SHEETS & META (FACEBOOK) PIXEL PRE-WIRING ===
+
+--- 1. Google Sheets Data Flywheel ---
+Title: TransHoist Export Data Flywheel (数据飞轮)
+ID: <PRIVATE_GOOGLE_SHEET_ID_REDACTED>
+URL: https://docs.google.com/spreadsheets/d/<PRIVATE_GOOGLE_SHEET_ID_REDACTED>/edit (redacted for public repo)
+Tabs (row 1 frozen, navy #0F172A header, 4 dropdown validations):
+  1) Leads (11 cols + 1 [示例] row, NO fake inquiries): Date / Country / Locale(dropdown) / Product / Source URL / UTM / Status(dropdown) / Owner / Quote USD / Outcome / Notes
+  2) Keywords (9 cols + 5 [示例] rows): Locale / Keyword / Target URL / Volume / Pos / GSC Clicks / GSC Impr / CTR / Notes
+  3) Pages (9 cols, PRE-FILLED with ALL 220 live indexable URLs: en=44, fr=44, es=44, ar=44, ru=44): URL / Locale / Type / Sitemap File / Indexed Status(dropdown) / Clicks / Impr / Avg Pos / Next Action
+  4) Content (8 cols + 2 [示例] rows): Topic / Locale / Status(dropdown) / Publish Date / URL / Owner / Target KW / Notes
+  5) Weekly Review (8 cols + 2026-W53 action log): Week / Leads / Qualified / Rate / Top Pages / GSC Clicks/Impr / Actions Done / Next Week
+
+--- 2. Meta (Facebook) Pixel Pre-wiring (NO fake Pixel ID) ---
+Env var: PUBLIC_META_PIXEL_ID (currently UNSET -> zero scripts emitted, zero network requests)
+Code locations:
+  - src/config/site.ts -> SITE.env.metaPixelId
+  - src/layouts/BaseLayout.astro L223-233 -> conditional fbevents.js + fbq('init') + fbq('track','PageView')
+  - src/layouts/BaseLayout.astro L786-796 -> event mapping:
+      * whatsapp_click OR email_click -> fbq('track', 'Contact', payload)
+      * rfq_form_submit OR lead_confirmed -> fbq('track', 'Lead', payload)
+      * pdf_download / spec_or_cert_view -> fbq('track', 'ViewContent', ...) + trackCustom('DownloadPDF')
+  - src/layouts/BaseLayout.astro L1405 -> SPA virtual PageView on Astro ClientRouter transitions
+  - public/_headers CSP -> pre-reserved https://connect.facebook.net & https://www.facebook.com
+Activation: set PUBLIC_META_PIXEL_ID=<real_id> in .env or Cloudflare Pages env vars, rebuild & deploy, verify with Meta Pixel Helper.
