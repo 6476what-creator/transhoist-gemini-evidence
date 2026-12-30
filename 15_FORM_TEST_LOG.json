@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-30T04:36:25Z",
+  "timestamp_utc": "2026-12-30T05:41:47Z",
   "target": "https://export.transhoists.com/contact/, https://export.transhoists.com/ar/contact/, https://export.transhoists.com/fr/contact/, https://export.transhoists.com/ru/contact/",
   "mock_method": "Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent to sales02@transhoists.com.",
   "patent_img_browser_404_status": 404,
@@ -119,28 +119,44 @@
       "test": "Duplicate-submit prevention (rapid 3x click burst with 450ms delayed mock API)",
       "input": "valid EN form after 3.3s, 3 rapid clicks on submit button while mock Web3Forms delays 450ms",
       "expected": "submitBtn.disabled=True synchronously, posts=1 only, redirect -> /thank-you/",
-      "actual": "disabled_immediately=True, posts=1, landed=https://export.transhoists.com/thank-you/, console_errs=0",
+      "actual": "Desktop(1280) & Mobile(360): 3 rapid clicks -> submitBtn.disabled=True ('Sending...') immediately, posts=1 only (each), landed=/thank-you/, overflow=0px, console_errs=0",
       "pass": true,
-      "screenshot": "06_shots/44_form_tc13_dedup_ok.jpg"
+      "screenshot": "06_shots/58_form_tc13_dedup_desktop_1280.jpg",
+      "screenshots": [
+        "06_shots/58_form_tc13_dedup_desktop_1280.jpg",
+        "06_shots/59_form_tc13_dedup_mobile_360.jpg",
+        "06_shots/44_form_tc13_dedup_ok.jpg"
+      ]
     },
     {
       "id": "TC14",
       "test": "Localized required/short field validation on /fr/contact/ (equipment & country)",
       "input": "url=/fr/contact/, noValidate=true after 3.3s; (a) equipment='A'(1 char), (b) country='S'(1 char)",
       "expected": "posts=0, blocked validation_equipment & validation_country with French error messages",
-      "actual": "posts=0, eq=(validation_equipment: 'Veuillez préciser le type de grue ou la capacité (2 à 150 caractères, sans lien).'), country=(validation_country: 'Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien).'), console_errs=0",
+      "actual": "Desktop(1280) country='S' -> blocked=validation_country ('Veuillez indiquer votre pays de destination (2 à 80 caractères, sans lien).'), posts=0; Mobile(360) equip='A' -> blocked=validation_equipment ('Veuillez préciser le type de grue ou la capacité (2 à 150 caractères, sans lien).'), posts=0, overflow=0px",
       "pass": true,
-      "screenshot": "06_shots/45_form_tc14_fr_validation.jpg"
+      "screenshot": "06_shots/60_form_tc14_fr_validation_desktop_1280.jpg",
+      "screenshots": [
+        "06_shots/60_form_tc14_fr_validation_desktop_1280.jpg",
+        "06_shots/61_form_tc14_fr_validation_mobile_360.jpg",
+        "06_shots/45_form_tc14_fr_validation.jpg"
+      ]
     },
     {
       "id": "TC15",
       "test": "Non-English valid submission on /ru/contact/ (Cyrillic placeholder & /ru/thank-you/ redirect)",
       "input": "url=/ru/contact/, Russian fields (Алексей Смирнов / +7 701 555 0199 / Мостовой кран 10 т / Казахстан), waited 3.3s",
       "expected": "countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан', posts=1 (mocked), redirect -> /ru/thank-you/",
-      "actual": "countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан', posts=1, landed=https://export.transhoists.com/ru/thank-you/, console_errs=0",
+      "actual": "Desktop(1280) & Mobile(360): countryPh='Казахстан, Узбекистан, Беларусь, Кыргызстан' verified, posts=1 (mocked), landed=/ru/thank-you/, overflow=0px, console_errs=0",
       "pass": true,
-      "screenshot": "06_shots/46_form_tc15_ru_thankyou.jpg"
+      "screenshot": "06_shots/62_form_tc15_ru_submit_desktop_1280.jpg",
+      "screenshots": [
+        "06_shots/62_form_tc15_ru_submit_desktop_1280.jpg",
+        "06_shots/63_form_tc15_ru_submit_mobile_360.jpg",
+        "06_shots/46_form_tc15_ru_thankyou.jpg"
+      ]
     }
   ],
-  "screenshot_coverage": "15/15 (100%)"
+  "screenshot_coverage": "15/15 (100% — TC13-15 include annotated Desktop 1280px + Mobile 360px pairs)",
+  "baseline_snapshot": "https://e2f36ecf.transhoist-export.pages.dev"
 }

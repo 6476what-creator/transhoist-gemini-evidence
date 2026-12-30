@@ -196,3 +196,17 @@ Date: 2026-12-30
   * bfcache pageshow(persisted=true) poisoned '/fr/ar/products/' self-heal: PASS.
   * /ar/ & /ar/products/ -> en/fr/es/ru live switchback: 8/8 PASS (HTTP 200, dir=ltr, 0 double prefixes).
   * Deployed snapshot https://e2f36ecf.transhoist-export.pages.dev + IndexNow 220 URLs HTTP 200; zh-cn noindex & legacy transhoists.com untouched.
+
+[TC13–TC15 DESKTOP (1280px) + MOBILE (360px) HIGH-CLARITY ANNOTATED SCREENSHOTS (Baseline e2f36ecf)]
+- Mock Method: Playwright page.route('**/api.web3forms.com/**') fulfilled locally with HTTP 200 {success:true}; ZERO real emails sent. All 15/15 cases (TC01–TC15) now verified with 100% screenshot coverage and ZERO form bugs.
+- TC13 (Duplicate-Submit Prevention — 3 rapid clicks -> button disabled 'Sending...' mid-flight -> POSTs=1 only -> /thank-you/):
+  * Desktop 1280px (mid-flight disabled button): https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/58_form_tc13_dedup_desktop_1280.jpg
+  * Mobile 360px (mid-flight disabled button):   https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/59_form_tc13_dedup_mobile_360.jpg
+  * Desktop 1280px (landed /thank-you/):         https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/44_form_tc13_dedup_ok.jpg
+- TC14 (FR Localized Validation on /fr/contact/ — country='S' & equipment='A' -> POSTs=0, French alerts cleanly rendered):
+  * Desktop 1280px (country='S' French alert):   https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/60_form_tc14_fr_validation_desktop_1280.jpg
+  * Mobile 360px (equip='A' French alert):       https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/61_form_tc14_fr_validation_mobile_360.jpg
+- TC15 (RU Regional Placeholder 'Казахстан, Узбекистан, Беларусь, Кыргызстан' + Valid Mock Submit -> /ru/thank-you/, POSTs=1):
+  * Desktop 1280px (2-step placeholder+success): https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/62_form_tc15_ru_submit_desktop_1280.jpg
+  * Mobile 360px (2-step placeholder+success):   https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/63_form_tc15_ru_submit_mobile_360.jpg
+- Updated Log: 15_FORM_TEST_LOG.txt / 15_FORM_TEST_LOG.json (15/15 PASS, 15/15 1:1 screenshots + TC13–TC15 Desktop/Mobile pairs).

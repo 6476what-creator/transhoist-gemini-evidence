@@ -70,8 +70,8 @@
 | 38 | `13_SCAN_LOGS.txt` | 27.4 KB | 全量线上扫描原始日志（安全头/301/meta/hreflang/GSC/老站） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.txt) | [live](https://export.transhoists.com/) |
 | 39 | `13_SCAN_LOGS.json` | 5.6 KB | 全量线上扫描结构化 JSON（含 347/347 图片结果） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/13_SCAN_LOGS.json) | [live](https://export.transhoists.com/) |
 | 40 | `14_PATENT_404_LOG.txt` | 12.2 KB | 6 张专利图逐个 curl -I 原文 + 全站 347/347 图片 200 扫描日志 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/14_PATENT_404_LOG.txt) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
-| 41 | `15_FORM_TEST_LOG.txt` | 8.2 KB | 表单三重防护与端到端 Mock 实测用例表（TC01–TC15，15/15 PASS · **15/15 截图齐备**） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
-| 42 | `15_FORM_TEST_LOG.json` | 7.6 KB | 表单三重防护与端到端 Mock 实测原始 JSON（TC01–TC15 · 15/15 截图齐备） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
+| 41 | `15_FORM_TEST_LOG.txt` | 9.5 KB | 表单三重防护与端到端 Mock 实测用例表（TC01–TC15，15/15 PASS · **15/15 全图 + TC13–15 桌面/手机双图**） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.txt) | [live](https://export.transhoists.com/contact/) |
+| 42 | `15_FORM_TEST_LOG.json` | 8.8 KB | 表单三重防护与端到端 Mock 实测原始 JSON（TC01–TC15 · 含桌面/手机双图清单） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/15_FORM_TEST_LOG.json) | [live](https://export.transhoists.com/contact/) |
 | 43 | `06_shots/21_patent_img_404_browser.jpg` | 35.8 KB | 浏览器访问专利图返回 HTTP 404 截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/21_patent_img_404_browser.jpg) | [live](https://export.transhoists.com/images/certificates/patent-welding-jig.webp) |
 | 44 | `06_shots/22_form_timelock_error.jpg` | 126.4 KB | 表单 <3s 时间锁拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/22_form_timelock_error.jpg) | [live](https://export.transhoists.com/contact/) |
 | 45 | `06_shots/23_form_spam_blocked.jpg` | 132.4 KB | 表单垃圾词 + 双链接拦截截图 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/23_form_spam_blocked.jpg) | [live](https://export.transhoists.com/contact/) |
@@ -159,6 +159,21 @@
 - **HTML Cache Headers**: Enforced `Cache-Control: public, max-age=0, no-cache, must-revalidate`, `CDN-Cache-Control: max-age=0, must-revalidate`, `Cloudflare-CDN-Cache-Control: max-age=0, must-revalidate`, `Vary: Accept-Encoding` in `functions/_middleware.js` for all HTML docs (`/_astro/*` hashed JS/CSS remain `immutable`, all 6 security headers intact).
 - **Returning-Visitor State & bfcache**: Bumped `transition:persist` to `site-header-v2-${lang}`, added versioned `th_state_ver='20261230-v2'` migration, clean listener detach (`window.__thChromeListeners`), `pageshow` bfcache self-heal, and click-time href sanitization; verified `8/8` live switchbacks from `/ar/` & `/ar/products/` → `en/fr/es/ru` (`HTTP 200`, `dir="ltr"`).
 
+| 93 | `06_shots/58_form_tc13_dedup_desktop_1280.jpg` | 136.4 KB | **TC13 桌面 1280px**：连点 3 次瞬间按钮置灰 `Sending...`（仅 1 次 POST） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/58_form_tc13_dedup_desktop_1280.jpg) | [live](https://export.transhoists.com/contact/) |
+| 94 | `06_shots/59_form_tc13_dedup_mobile_360.jpg` | 54.8 KB | **TC13 手机 360px**：连点 3 次瞬间按钮置灰 `Sending...`（仅 1 次 POST，0 溢出） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/59_form_tc13_dedup_mobile_360.jpg) | [live](https://export.transhoists.com/contact/) |
+| 95 | `06_shots/60_form_tc14_fr_validation_desktop_1280.jpg` | 143.8 KB | **TC14 桌面 1280px**：`/fr/contact/` `country='S'` 拦截 + 法语报错（POSTs=0） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/60_form_tc14_fr_validation_desktop_1280.jpg) | [live](https://export.transhoists.com/fr/contact/) |
+| 96 | `06_shots/61_form_tc14_fr_validation_mobile_360.jpg` | 58.7 KB | **TC14 手机 360px**：`/fr/contact/` `equipment='A'` 拦截 + 法语报错（POSTs=0） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/61_form_tc14_fr_validation_mobile_360.jpg) | [live](https://export.transhoists.com/fr/contact/) |
+| 97 | `06_shots/62_form_tc15_ru_submit_desktop_1280.jpg` | 103.8 KB | **TC15 桌面 1280px**：`/ru/contact/` 俄语占位符 + Mock 提交跳 `/ru/thank-you/` | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/62_form_tc15_ru_submit_desktop_1280.jpg) | [live](https://export.transhoists.com/ru/contact/) |
+| 98 | `06_shots/63_form_tc15_ru_submit_mobile_360.jpg` | 115.8 KB | **TC15 手机 360px**：`/ru/contact/` 占位符无截断 + `/ru/thank-you/` 成功页 | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/63_form_tc15_ru_submit_mobile_360.jpg) | [live](https://export.transhoists.com/ru/contact/) |
+
+## TC13–TC15 High-Clarity Direct-Read Evidence Links (Desktop 1280px + Mobile 360px)
+- **TC13 (Duplicate-Submit Prevention · 3 clicks → disabled `Sending...` → `POSTs=1` → `/thank-you/`)**:
+  - [Desktop 1280px Mid-Flight](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/58_form_tc13_dedup_desktop_1280.jpg) · [Mobile 360px Mid-Flight](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/59_form_tc13_dedup_mobile_360.jpg) · [Landed `/thank-you/`](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/44_form_tc13_dedup_ok.jpg)
+- **TC14 (FR Localized Validation · `/fr/contact/` · `POSTs=0`)**:
+  - [Desktop 1280px `country='S'`](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/60_form_tc14_fr_validation_desktop_1280.jpg) · [Mobile 360px `equipment='A'`](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/61_form_tc14_fr_validation_mobile_360.jpg)
+- **TC15 (RU Regional Placeholder + Valid Submit → `/ru/thank-you/` · `POSTs=1`)**:
+  - [Desktop 1280px Placeholder + Success](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/62_form_tc15_ru_submit_desktop_1280.jpg) · [Mobile 360px Placeholder + Success](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/63_form_tc15_ru_submit_mobile_360.jpg)
+
 ## Key Visual Evidence Previews
 
 ### Dual-Region Form E / Standard CO Separation (`en` Gantry Category)
@@ -240,3 +255,11 @@
 ### Returning-Visitor Cache Fix (`/ar/products/` Popover & Switchback to `/fr/products/`)
 ![AR Products Popover v2](06_shots/56_cache_ar_products_popover_v2.jpg)
 ![AR Products to FR 200](06_shots/57_cache_ar_products_to_fr_200.jpg)
+
+### TC13–TC15 High-Clarity Annotated Desktop (1280px) & Mobile (360px) Evidence
+![TC13 Dedup Desktop](06_shots/58_form_tc13_dedup_desktop_1280.jpg)
+![TC13 Dedup Mobile 360](06_shots/59_form_tc13_dedup_mobile_360.jpg)
+![TC14 FR Validation Desktop](06_shots/60_form_tc14_fr_validation_desktop_1280.jpg)
+![TC14 FR Validation Mobile 360](06_shots/61_form_tc14_fr_validation_mobile_360.jpg)
+![TC15 RU Submit Desktop](06_shots/62_form_tc15_ru_submit_desktop_1280.jpg)
+![TC15 RU Submit Mobile 360](06_shots/63_form_tc15_ru_submit_mobile_360.jpg)
