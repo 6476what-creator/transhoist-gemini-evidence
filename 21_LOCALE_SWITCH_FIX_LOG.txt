@@ -3,7 +3,7 @@ TRANSHOIST EXPORT — LOCALE SWITCHER DOUBLE-PREFIX BUG FIX & FULL MATRIX VERIFI
 =========================================================================================
 Timestamp (UTC):   2026-12-30T04:56:00Z
 Production Origin: https://export.transhoists.com
-Snapshot URL:      https://c4261449.transhoist-export.pages.dev
+Snapshot URL:      https://6e6bf2ed.transhoist-export.pages.dev
 Overall Status:    PASS
 
 === 1. ROOT CAUSE ===

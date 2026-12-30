@@ -1,7 +1,7 @@
 {
   "timestamp_utc": "2026-12-30T04:56:00Z",
   "production_url": "https://export.transhoists.com",
-  "snapshot_url": "https://c4261449.transhoist-export.pages.dev",
+  "snapshot_url": "https://6e6bf2ed.transhoist-export.pages.dev",
   "root_cause": "Stale hardcoded `var locSet = new Set(['id', 'vi', 'th', 'zh-cn']);` in src/layouts/BaseLayout.astro syncPersistedHeaderState() did not include active locales fr/es/ar/ru. On client page load, barePath kept the leading /ar/ (or /fr/, /es/, /ru/) segment and rewrote all [data-lang-item] hrefs to stacked double prefixes like /fr/ar/... causing HTTP 404.",
   "files_changed": [
     "src/layouts/BaseLayout.astro (injected dynamic data-locale-prefixes from NON_DEFAULT_LOCALES + while-loop prefix strip + query/hash preservation + re-sync on popover open)",

@@ -1,7 +1,7 @@
 # TransHoist Export — P0 Verbatim Evidence Pack (Public Review)
 
 - **Production Site**: https://export.transhoists.com
-- **Snapshot URL**: https://c4261449.transhoist-export.pages.dev
+- **Snapshot URL**: https://6e6bf2ed.transhoist-export.pages.dev
 - **Legacy Apex Site (Untouched)**: https://transhoists.com/
 - **Date**: 2026-12-30
 - **Desensitization**: Publicly verifiable site facts only (no API keys, no Web3Forms access key, no IndexNow key, no Pixel ID, no passwords; private Google Sheets ID redacted).
@@ -145,7 +145,7 @@
 | 87 | `06_shots/54_lang_switch_ar_to_fr_200.jpg` | 155 KB | 阿语首页点击切换法语成功跳 `/fr/`（HTTP 200, `dir="ltr"`） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/54_lang_switch_ar_to_fr_200.jpg) | [live](https://export.transhoists.com/fr/) |
 | 88 | `06_shots/55_lang_switch_ar_prod_to_en_200.jpg` | 145 KB | 阿语产品页切回英语保留同页路径 `/products/ld-.../`（HTTP 200） | [raw](https://raw.githubusercontent.com/6476what-creator/transhoist-gemini-evidence/main/06_shots/55_lang_switch_ar_prod_to_en_200.jpg) | [live](https://export.transhoists.com/products/ld-single-girder-overhead-crane/) |
 
-## Locale Switcher Double-Prefix Hotfix (Snapshot `c4261449` — 100/100 Matrix PASS)
+## Locale Switcher Double-Prefix Hotfix (Snapshot `6e6bf2ed` — 100/100 Matrix PASS)
 - **Root Cause**: Stale `var locSet = new Set(['id', 'vi', 'th', 'zh-cn'])` in `BaseLayout.astro` `syncPersistedHeaderState()` missed `fr/es/ar/ru`, causing client-side JS to leave `/ar/` unstripped and rewrite switcher links to `/fr/ar/...` (`404`).
 - **Fix & Guard**: Injected dynamic `data-locale-prefixes` from `NON_DEFAULT_LOCALES` + `while`-loop prefix stripping + query/hash preservation in `BaseLayout.astro` & `src/i18n/config.ts`, plus permanent `audit-site.mjs` Section 9 guard (`285` dist HTML/sitemap files → `0` double-prefix hits).
 - **Live E2E**: `100/100` 5×5 matrix across home/category/product/contact + `4/4` Arabic click-through switchbacks (`ar → fr/en/es/ru`, HTTP `200`, `dir="ltr"`) + `?query#hash` preservation ALL **PASS** (`21_LOCALE_SWITCH_FIX_LOG.{txt,json}`, IndexNow `220` URLs `HTTP 200`).
